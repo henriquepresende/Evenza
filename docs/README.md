@@ -1,7 +1,7 @@
-# TITULO DO PROJETO
+# Evenza
 
 
-**Nome completo do Aluno 1, email do aluno 1**
+**João Prado Campos, joaopradocampos@gmail.com**
 
 **Nome completo do Aluno 2, email do aluno 2**
 
@@ -17,11 +17,9 @@
 
 Professores:
 
-** Prof. Nome do Prof 1 **
+** Eveline Alonso Veloso **
 
-** Prof. Nome do Prof 2 **
-
-** Prof. Nome do Prof 3 **
+** Juliana Amaral Baroni de Carvalho **
 
 ---
 

@@ -1,19 +1,17 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title: 
+title: Evenza
 authors:
-  - family-names: sobrenome do aluno 1
-    given-names: Nome do aluno 1 
-  - family-names: sobrenome do aluno 2
-    given-names: Nome do aluno 2 
-  - family-names: sobrenome do aluno 3
-    given-names: Nome do aluno 3 
-  - family-names: sobrenome do aluno 4
-    given-names: Nome do aluno 4 
-  - family-names: sobrenome do aluno 5
-    given-names: Nome do aluno 5 
-  - family-names: sobrenome do aluno 6
-    given-names: Nome do aluno 6 
+  - family-names: Prado Campos
+    given-names: Joao
+  - family-names: Henrique Nogueira Ferrreira
+    given-names: Pedro
+  - family-names: Fernando Cunha Maia
+    given-names: Luiz
+  - family-names: Pereira Resende Rocha
+    given-names: Henrique 
+  - family-names: Martins de Almdeida
+    given-names: Davi
   - name-suffix: Professora
     affiliation: PUC Minas
     family-names: Alonso Veloso
@@ -23,9 +21,11 @@ authors:
     family-names: Baroni De Carvalho
     given-names: Juliana Amaral 
 keywords:
-  - 
-  - 
-repository-code: 
+  - Eventos
+  - Ingressos
+  - Gestão
+  - Vendas
+repository-code: https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2025-2-ti2-3687100-ti-evenza.git
 license: CC-BY-4.0
 version: 1.0.0
 date-released:
