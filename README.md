@@ -5,10 +5,10 @@ Escreva um ou dois parágrafos resumindo o objetivo do seu projeto.
 ## Integrantes
 
 * João Prado Campos
-* Pedro Henrique Nogueira Ferrreira
+* Pedro Henrique Nogueira Ferreira
 * Luiz Fernando Cunha Maia
 * Henrique Pereira Resende Rocha
-* Davi Martins de Almdeida
+* Davi Martins de Almeida
 
 ## Professores
 
