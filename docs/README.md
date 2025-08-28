@@ -3,23 +3,21 @@
 
 **João Prado Campos, joaopradocampos@gmail.com**
 
-**Nome completo do Aluno 2, email do aluno 2**
+**Henrique Pereira Resende, ricky1305prr@gmail.com**
 
-**Nome completo do Aluno 3, email do aluno 3**
+**Luiz Fernando Cunha Maia, lf.cunhamaia@gmail.com**
 
-**Nome completo do Aluno 4, email do aluno 4**
+**Davi Martins de Almeida, davimartins0227@gmail.com**
 
-**Nome completo do Aluno 5, email do aluno 5**
-
-**Nome completo do Aluno 6, email do aluno 6**
+**Pedro Henrique Nogueira Ferreira, nogueirapedro651@gmail.com**
 
 ---
 
 Professores:
 
-** Eveline Alonso Veloso **
+**Eveline Alonso Veloso**
 
-** Juliana Amaral Baroni de Carvalho **
+**Juliana Amaral Baroni de Carvalho**
 
 ---
 
@@ -37,39 +35,47 @@ mostrar algum resultado relevante do trabalho (até 10 linhas)._
 
 ## 1. Introdução
 
-_Apresente uma frase introdutória definindo o que será apresentado._
+_Nosso sistema será chamado Evenza e será uma aplicação web de compra e venda de ingressos digitais para os mais diversos tipos de eventos. Desde cursos e palestras, a peças de teatro e festas._
 
 ### 1.1 Contextualização
 
-_Na **contextualização**, o aluno deve dizer do que se trata o trabalho, em que área ou contexto se insere.
-A **contextualização** deve ser desenvolvida de algo mais genérico para algo mais específico. 
-A citação de pesquisas quantitativas é bem aceita aqui (corretamente referenciadas)._
+_Nos últimos anos, a transformação digital impactou fortemente o setor de entretenimento e eventos. Somente no Brasil, o cenário de crescimento é particularmente notável. A Associação Brasileira de Promotores de Eventos (Abrape) projeta que o consumo no setor alcance R$141,1 bilhões em 2025, representando um aumento de 8,4% em relação ao ano anterior[1.1]. Nesse cenário grandes empresas dominam esse mercado, nomes como TicketMaster e Eventim alcançaram US$37,68 bilhões[1.3] e £6,91 bilhões[1.5] em valor de mercado, respectivamente, além delas a empresa brasileira Sympla que não é uma empresa de capital aberto declara já ter vendido mais de 100 milhões de ingressos [1.4].._
 
 ### 1.2 Problema
 
-_Em seguida o aluno deve caminhar a contextualização para descrever o **problema** que o trabalho trata. 
-O **problema** pode ser algo vivido em uma empresa específica. Neste caso, o aluno deve rapidamente apresentar 
-o cenário de problema da empresa. A empresa só deve ser citada explicitamente se o aluno tiver autorização 
-para tal._
+_Após pesquisa e análise das páginas do site Reclame Aqui [1.6] referentes às principais empresas do ramo abordadas acima, nossa equipe constatou um padrão de problemas presentes nessas plataformas. Algumas das reclamações mais frequentes dos usuários são: Falta de transparência sobre taxas cobradas sobre o valor dos ingressos, dificuldades na comunicação com a organização dos eventos, dificuldade de compra em eventos mais disputados, além de casos mais graves como golpes incluindo vendas de ingressos em sites que imitam os sites oficiais.
+ Alguns casos foram parar na justiça, como quando o PROCON-SP notificou a Eventim, questionando a cobrança de uma nova e supostamente abusiva “taxa de processamento” [1.7]._
 
 ### 1.3 Objetivo geral
 
-_O aluno deve escrever um pequeno parágrafo ou frase com o **objetivo geral** do trabalho. 
-O objetivo deve ser bem direto, específico e definido com verbos de ação (elaborar, propor, avaliar, comparar, desenvolver, etc.). No caso específico deste projeto, o objetivo deste trabalho é desenvolver um sistema para automação de processos para um problema específico._
+_Criar um sistema digital para compra de ingressos, além de gestão e avaliação de eventos que facilite a experiência do usuário e auxilie os organizadores na administração dos eventos._
 
 #### 1.3.1 Objetivos específicos
 
-_Apresente também alguns (pelo menos 4) **objetivos específicos** dependendo de onde você vai querer 
-concentrar sua prática investigativa, ou como você irá aprofundar seu trabalho._
+_Cadastro de usuário: Permitir que o usuário crie e gerencie sua conta de forma simples e segura.
+
+Cadastro/gestão de eventos: Disponibilizar ferramentas para organizadores cadastrarem e administrarem seus eventos.
+
+Compra de ingresso: Oferecer um processo rápido, prático e confiável para aquisição de ingressos.
+
+Avaliação ao vivo: Integrar feedback em tempo real para medir a satisfação do público durante os eventos._
 
 ### 1.4 Justificativas
 
-_Mostre também as **justificativas** para o 
-desenvolvimento do seu trabalho e, caso deseje, destaque alguma contribuição do trabalho._
+_A justificativa para o desenvolvimento do Evenza baseia-se na necessidade de oferecer uma solução mais personalizada e eficiente para o setor de eventos, que se encontra em constante crescimento e demanda ferramentas digitais capazes de melhorar a experiência do usuário e otimizar a gestão dos organizadores. Apesar da forte presença de grandes empresas no mercado, ainda existe espaço para novas ideias que promovam inovação, ampliem a competitividade e, consequentemente, elevem a qualidade do produto final entregue aos clientes._
 
 ## 2. Participantes do processo
 
-_Apresente aqui os perfis dos usuários-chave do sistema. Diversas são as informações que podem ser relevantes para a definição dos perfis dos usuários, tais como idade, gênero, aspectos culturais, nível de educação, entre outros. A pesquisa de mercado pode ser uma ferramenta poderosa para se identificar e caracterizar os perfis de usuários. Apresente claramente o papel a ser desempenhado por cada usuário._
+- **Usuário Cliente:**
+  - **Idade média:** 18 a 45 anos  
+  - **Interesse:** shows, festas, palestras, peças de teatro, etc.  
+  - **Necessário:** conhecimento básico de smartphone  
+  - **Papel no sistema:** pesquisar, selecionar, comprar, avaliar eventos e usar QR Code para pagamentos.
+ 
+- **Usuário Organizador:**
+  - **Idade média:** 25 a 50 anos  
+  - **Características:** produtores culturais, empresas, palestrantes e grupos independentes. Geralmente com nível superior ou técnico, focados em otimizar a gestão de seus eventos.  
+  - **Papel no sistema:** cadastrar eventos, gerenciar ingressos, acompanhar métricas de vendas, responder a avaliações e divulgar seus eventos.  
 
 ## 3. Modelagem do processo de negócio
 
@@ -123,15 +129,15 @@ _Verifique no link abaixo como devem ser as referências no padrão ABNT:_
 
 http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
-**[1.1]** - _ELMASRI, Ramez; NAVATHE, Sham. **Sistemas de banco de dados**. 7. ed. São Paulo: Pearson, c2019. E-book. ISBN 9788543025001._
+**[1.1]** - _ABRAPE. ABRAPE prevê R$ 141 bilhões em consumo e forte expansão de empregos no setor de eventos, em 2025. [S. l.], 21 jan. 2025. Disponível em: https://www.abrape.com.br/abrape-preve-r-141-bilhoes-em-consumo-e-forte-expansao-de-empregos-no-setor-de-eventos-em-2025/. _
 
-**[1.2]** - _COPPIN, Ben. **Inteligência artificial**. Rio de Janeiro, RJ: LTC, c2010. E-book. ISBN 978-85-216-2936-8._
+**[1.2]** - _RADAR ECONÔMICO. Setor de ingressos online deve movimentar mais de US$ 100 bilhões até 2029. Veja, [S. l.], 10 jun. 2025. Disponível em: https://veja.abril.com.br/coluna/radar-economico/setor-de-ingressos-online-deve-movimentar-mais-de-us-100-bilhoes-ate-2029/. Acesso em: 26 ago. 2025._
 
-**[1.3]** - _CORMEN, Thomas H. et al. **Algoritmos: teoria e prática**. Rio de Janeiro, RJ: Elsevier, Campus, c2012. xvi, 926 p. ISBN 9788535236996._
+**[1.3]** - _FUSION MEDIA LIMITED. LYV - Cotação Hoje | Ações Live Nation Entertainment - Investing.com. [S. l.], [2025]. Disponível em: https://br.investing.com/equities/live-nation-entertainment-inc. Acesso em: 26 ago. 2025.._
 
-**[1.4]** - _SUTHERLAND, Jeffrey Victor. **Scrum: a arte de fazer o dobro do trabalho na metade do tempo**. 2. ed. rev. São Paulo, SP: Leya, 2016. 236, [4] p. ISBN 9788544104514._
+**[1.4]** - _SYMPLA. Sobre a Sympla. [S. l.], [2025]. Disponível em: https://www.sympla.com.br/sobre-sympla. Acesso em: 26 ago. 2025._
 
-**[1.5]** - _RUSSELL, Stuart J.; NORVIG, Peter. **Inteligência artificial**. Rio de Janeiro: Elsevier, c2013. xxi, 988 p. ISBN 9788535237016._
+**[1.5]** - _GOOGLE FINANÇAS. Preços e notícias sobre as ações CTS Eventim AG & Co. KGaA (EVD). [S. l.], [2025]. Disponível em: https://www.google.com/finance/quote/EVD:ETR?hl=pt. Acesso em: 26 ago. 2025._
 
 
 
