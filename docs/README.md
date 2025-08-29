@@ -81,7 +81,7 @@ _A justificativa para o desenvolvimento do Evenza baseia-se na necessidade de of
 
 ### 3.1. Análise da situação atual
 
-_Apresente uma descrição textual de como os sistemas atuais resolvem o problema que se propõe a resolver.  Caso sua proposta seja inovadora e não existam processos claramente definidos, **apresente como as tarefas que o seu sistema pretende implementar são executadas atualmente**, mesmo que não se utilize tecnologia computacional._
+Nos sistemas atuais de venda de ingressos digitais, o cadastro de usuário é realizado por meio de formulários online, geralmente integrados a autenticações por e-mail, redes sociais ou aplicativos móveis. O cadastro e gestão de eventos é oferecido a organizadores por meio de painéis administrativos, onde podem inserir informações, definir lotes de ingressos e acompanhar relatórios de vendas em tempo real. A compra de ingressos ocorre em ambiente semelhante a plataformas de e-commerce, permitindo pagamento via cartão, Pix ou boleto, com entrega do ingresso digital por QR Code ou e-mail. Já a avaliação dos eventos costuma ocorrer de forma posterior, por meio de pesquisas enviadas por e-mail ou comentários em redes sociais, sem integração em tempo real durante a realização do evento.
 
 ### 3.2. Descrição geral da proposta de solução
 
