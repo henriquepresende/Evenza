@@ -85,7 +85,7 @@ Nos sistemas atuais de venda de ingressos digitais, o cadastro de usuário é re
 
 ### 3.2. Descrição geral da proposta de solução
 
-_Apresente aqui uma descrição da sua proposta abordando seus limites e suas ligações com as estratégias e objetivos do negócio. Apresente aqui as oportunidades de melhorias._
+O Evenza se propõe a tornar mais interativa e viva a experiência do nosso usuário, a partir de quatro processos pré definidos: Cadastro de Usuários, Cadastro de Eventos, Compra e venda de ingressos e Avaliação ao Vivo. O cadastro de usuário seguirá o padrão da industria com formulário exigindo dados básicos para identificação como: nome, sobrenome, email, telefone, senha, cpf, data de nascimento. Para o cadastro de eventos, todos o usuários já cadastrados poderam criar seu evento acessando o menu de organizador, também será exigidos dados para criar o evento e após sua criação o usuário poderá vizualizar estatísticas como ingressos vendidos e vizualizações à pagina. A compra e venda de ingressos acontecerá de forma eficiente, com o sistema solicitando os dados que serão impressos no ingresso, além da forma de pagamento, e por fim dando criando um arquivo PDF para o usuário fazer download. Por fim, o nosso sistema oferecerá ao usuário a possibilidade de avaliar o evento a partir do momento que esse se inicia, assim mostrando para outros usuários como o evento está até aquele momento.
 
 ### 3.3. Modelagem dos processos
 
