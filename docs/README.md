@@ -39,12 +39,12 @@ _Nosso sistema será chamado Evenza e será uma aplicação web de compra e vend
 
 ### 1.1 Contextualização
 
-_Nos últimos anos, a transformação digital impactou fortemente o setor de entretenimento e eventos. Somente no Brasil, o cenário de crescimento é particularmente notável. A Associação Brasileira de Promotores de Eventos (Abrape) projeta que o consumo no setor alcance R$141,1 bilhões em 2025, representando um aumento de 8,4% em relação ao ano anterior[1.1]. Nesse cenário grandes empresas dominam esse mercado, nomes como TicketMaster e Eventim alcançaram US$37,68 bilhões[1.3] e £6,91 bilhões[1.5] em valor de mercado, respectivamente, além delas a empresa brasileira Sympla que não é uma empresa de capital aberto declara já ter vendido mais de 100 milhões de ingressos [1.4].._
+Nos últimos anos, a transformação digital impactou fortemente o setor de entretenimento e eventos. Somente no Brasil, o cenário de crescimento é particularmente notável. A Associação Brasileira de Promotores de Eventos (Abrape) projeta que o consumo no setor alcance R$141,1 bilhões em 2025, representando um aumento de 8,4% em relação ao ano anterior[1]. Nesse cenário grandes empresas dominam esse mercado, nomes como TicketMaster e Eventim alcançaram US$37,68 bilhões[3] e £6,91 bilhões[5] em valor de mercado, respectivamente, além delas a empresa brasileira Sympla que não é uma empresa de capital aberto declara já ter vendido mais de 100 milhões de ingressos [4]..
 
 ### 1.2 Problema
 
-_Após pesquisa e análise das páginas do site Reclame Aqui [1.6] referentes às principais empresas do ramo abordadas acima, nossa equipe constatou um padrão de problemas presentes nessas plataformas. Algumas das reclamações mais frequentes dos usuários são: Falta de transparência sobre taxas cobradas sobre o valor dos ingressos, dificuldades na comunicação com a organização dos eventos, dificuldade de compra em eventos mais disputados, além de casos mais graves como golpes incluindo vendas de ingressos em sites que imitam os sites oficiais.
- Alguns casos foram parar na justiça, como quando o PROCON-SP notificou a Eventim, questionando a cobrança de uma nova e supostamente abusiva “taxa de processamento” [1.7]._
+Após pesquisa e análise das páginas do site Reclame Aqui [6] referentes às principais empresas do ramo abordadas acima, nossa equipe constatou um padrão de problemas presentes nessas plataformas. Algumas das reclamações mais frequentes dos usuários são: Falta de transparência sobre taxas cobradas sobre o valor dos ingressos, dificuldades na comunicação com a organização dos eventos, dificuldade de compra em eventos mais disputados, além de casos mais graves como golpes incluindo vendas de ingressos em sites que imitam os sites oficiais.
+ Alguns casos foram parar na justiça, como quando o PROCON-SP notificou a Eventim, questionando a cobrança de uma nova e supostamente abusiva “taxa de processamento” [7].
 
 ### 1.3 Objetivo geral
 
@@ -129,17 +129,20 @@ _Verifique no link abaixo como devem ser as referências no padrão ABNT:_
 
 http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
-**[1.1]** - _ABRAPE. ABRAPE prevê R$ 141 bilhões em consumo e forte expansão de empregos no setor de eventos, em 2025. [S. l.], 21 jan. 2025. Disponível em: https://www.abrape.com.br/abrape-preve-r-141-bilhoes-em-consumo-e-forte-expansao-de-empregos-no-setor-de-eventos-em-2025/. _
+**[1]** - ABRAPE. ABRAPE prevê R$ 141 bilhões em consumo e forte expansão de empregos no setor de eventos, em 2025. [S. l.], 21 jan. 2025. Disponível em: https://www.abrape.com.br/abrape-preve-r-141-bilhoes-em-consumo-e-forte-expansao-de-empregos-no-setor-de-eventos-em-2025/. 
 
-**[1.2]** - _RADAR ECONÔMICO. Setor de ingressos online deve movimentar mais de US$ 100 bilhões até 2029. Veja, [S. l.], 10 jun. 2025. Disponível em: https://veja.abril.com.br/coluna/radar-economico/setor-de-ingressos-online-deve-movimentar-mais-de-us-100-bilhoes-ate-2029/. Acesso em: 26 ago. 2025._
+**[2]** - RADAR ECONÔMICO. Setor de ingressos online deve movimentar mais de US$ 100 bilhões até 2029. Veja, [S. l.], 10 jun. 2025. Disponível em: https://veja.abril.com.br/coluna/radar-economico/setor-de-ingressos-online-deve-movimentar-mais-de-us-100-bilhoes-ate-2029/. Acesso em: 26 ago. 2025.
 
-**[1.3]** - _FUSION MEDIA LIMITED. LYV - Cotação Hoje | Ações Live Nation Entertainment - Investing.com. [S. l.], [2025]. Disponível em: https://br.investing.com/equities/live-nation-entertainment-inc. Acesso em: 26 ago. 2025.._
+**[3]** - FUSION MEDIA LIMITED. LYV - Cotação Hoje | Ações Live Nation Entertainment - Investing.com. [S. l.], [2025]. Disponível em: https://br.investing.com/equities/live-nation-entertainment-inc. Acesso em: 26 ago. 2025..
 
-**[1.4]** - _SYMPLA. Sobre a Sympla. [S. l.], [2025]. Disponível em: https://www.sympla.com.br/sobre-sympla. Acesso em: 26 ago. 2025._
+**[4]** - SYMPLA. Sobre a Sympla. [S. l.], [2025]. Disponível em: https://www.sympla.com.br/sobre-sympla. Acesso em: 26 ago. 2025.
 
-**[1.5]** - _GOOGLE FINANÇAS. Preços e notícias sobre as ações CTS Eventim AG & Co. KGaA (EVD). [S. l.], [2025]. Disponível em: https://www.google.com/finance/quote/EVD:ETR?hl=pt. Acesso em: 26 ago. 2025._
+**[5]** - GOOGLE FINANÇAS. Preços e notícias sobre as ações CTS Eventim AG & Co. KGaA (EVD). [S. l.], [2025]. Disponível em: https://www.google.com/finance/quote/EVD:ETR?hl=pt. Acesso em: 26 ago. 2025.
 
+**[6]** - RECLAME AQUI. Sobre nós. [s.d.]. Disponível em: [https://www.reclameaqui.com.br/sobre/]. Acesso em: 09 set. 2025.
 
+**[7]** - PALMEIRA, Carlos. Procon notifica Eventim para explicar sobre problemas na venda de ingressos online. TecMundo. 11 ago. 2023. Disponível em: [https://www.tecmundo.com.br/mercado/267496-procon-notifica-eventim-sobre-problemas-venda-ingressos.htm
+]. Acesso em: 09 set. 2025.
 
 # APÊNDICES
 
