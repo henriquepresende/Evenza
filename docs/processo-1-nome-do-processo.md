@@ -1,7 +1,6 @@
 ### 3.3.1 Processo 1 – Gestão de Usuário
 
-_Apresente aqui o nome e as oportunidades de melhoria para o processo 1. 
-Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN._
+Nosso primeiro processo será a gestão de usuários. Contará com telas de Login, Cadastro, Vizualização, Alteração de dados e Exclusão do usuário. Projetamos tornar a experiência mais intuitiva possível para, facilitar a experiência do usuário.
 
 ![BPMN processo 1: Gestão de Usuário](images/BPMNGestaoUsuarios.jpeg "Modelo BPMN do Processo Gestão de Usuário.")
 
