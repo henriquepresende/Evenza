@@ -52,6 +52,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | aqui                 | Início da atividade de cadastro|                   |
 
 **Fazer Cadastro**
+
 ![Protótipo de Tela "Cadastro de Usuário"](images/prototipoTelaCadastro.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
@@ -64,14 +65,21 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | data de nascimento           | Caixa de Texto   | formato de data |           |
 | telefone           | Caixa de Texto   | formato de telefone |                |
 
-**Nome da atividade 2**
+| **Comandos**         |  **Destino**                  | **Tipo** |
+| ---                  | ---                            | ---               |
+| entrar               | Fim da atividadde              | default           |
+
+**Consultar Usuário**
+
+![Protótipo de Tela "Consultar Usuário](image.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| nome            | Caixa de texto   |texto comum     |                   |
+| email           | Caixa de Texto   |formato de e-mail |                 |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| excluir              | Atividade de exclusão de usuário | default         |
+
