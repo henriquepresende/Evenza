@@ -71,7 +71,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Consultar Usuário**
 
-![Protótipo de Tela "Consultar Usuário](image.png)
+![Protótipo de Tela "Consultar Usuário](images/PrototipoTelaConsultarUsuario.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -83,3 +83,41 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 | excluir              | Atividade de exclusão de usuário | default         |
 
+**Excluir Usuário**
+
+![Protótipo de Tela Excluir Usuario](images/PrototipoTelaExcluirConta.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Excluir         | Botão            |                |                   |
+| Sair            | Botão            |                |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| Excluir              | Atividade de exclusão de usuário | default         |
+| Sair                 | Atividade de voltar a tela  de usuário | default         |
+
+**Alterar Dados**
+
+![Protótipo de Tela "Alterar dados do Usuário"](images/PrototipoTelaAlterarDadosUsuario.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| nome           | Caixa de Texto   | texto comum |                |
+| cpf          | Caixa de Texto   | formato de cpf |           |
+| email           | Caixa de Texto   | formato de e-mail |               |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| sexo           | Caixa de Texto   | texto comum |                |
+| data de nascimento           | Caixa de Texto   | formato de data |           |
+| telefone           | Caixa de Texto   | formato de telefone |                |
+| Endereco          | Caixa de Texto   | formato de endereco |                |
+| Bairro          | Caixa de Texto   | formato de bairro |                |
+| Numero         | Caixa de Texto   | texto comum |                |
+| Complemento          | Caixa de Texto   | texto comum |                |
+| cep          | Caixa de Texto   | formato de cep |                |
+
+
+
+| **Comandos**         |  **Destino**                  | **Tipo** |
+| ---                  | ---                            | ---               |
+| Salvar               | Atividade de salvar dados              | default           |
