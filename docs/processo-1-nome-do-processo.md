@@ -51,6 +51,18 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | entrar               | Fim da atividadde              | default           |
 | aqui                 | Início da atividade de cadastro|                   |
 
+**Fazer Cadastro**
+![Protótipo de Tela "Cadastro de Usuário"](images/prototipoTelaCadastro.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| nome           | Caixa de Texto   | texto comum |                |
+| cpf          | Caixa de Texto   | formato de cpf |           |
+| email           | Caixa de Texto   | formato de e-mail |                |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| sexo           | Caixa de Texto   | texto comum |                |
+| data de nascimento           | Caixa de Texto   | formato de data |           |
+| telefone           | Caixa de Texto   | formato de telefone |                |
 
 **Nome da atividade 2**
 

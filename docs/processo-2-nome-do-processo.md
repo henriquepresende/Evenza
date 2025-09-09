@@ -3,8 +3,6 @@
 _Apresente aqui o nome e as oportunidades de melhoria para o processo 2. 
 Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN._
 
-![BPMN processo 1: Gestão de Usuário](images/BPMNGestaoUsuarios.jpeg "Modelo BPMN do Processo Gestão de Usuário.")
-
 
 #### Detalhamento das atividades
 
@@ -36,20 +34,6 @@ _* **Arquivo** - campo de upload de documento_
 _* **Link** - campo que armazena uma URL_
 
 _* **Tabela** - campo formado por uma matriz de valores_
-
-**Fazer Cadastro**
-![Protótipo de Tela "Cadastro de Usuário"](images/prototipoTelaCadastro.png)
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| nome           | Caixa de Texto   | texto comum |                |
-| cpf          | Caixa de Texto   | formato de cpf |           |
-| email           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
-| sexo           | Caixa de Texto   | texto comum |                |
-| data de nascimento           | Caixa de Texto   | formato de data |           |
-| telefone           | Caixa de Texto   | formato de telefone |                |
-
 
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
