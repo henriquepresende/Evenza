@@ -81,7 +81,7 @@ _A justificativa para o desenvolvimento do Evenza baseia-se na necessidade de of
 
 ### 3.1. Análise da situação atual
 
-Nos sistemas atuais de venda de ingressos digitais, o cadastro de usuário é realizado por meio de formulários online, geralmente integrados a autenticações por e-mail, redes sociais ou aplicativos móveis. O cadastro e gestão de eventos é oferecido a organizadores por meio de painéis administrativos, onde podem inserir informações, definir lotes de ingressos e acompanhar relatórios de vendas em tempo real. A compra de ingressos ocorre em ambiente semelhante a plataformas de e-commerce, permitindo pagamento via cartão, Pix ou boleto, com entrega do ingresso digital por QR Code ou e-mail. Já a avaliação dos eventos costuma ocorrer de forma posterior, por meio de pesquisas enviadas por e-mail ou comentários em redes sociais, sem integração em tempo real durante a realização do evento.
+Nos sistemas atuais de venda de ingressos digitais como Eventim [8], Sympla [9] e TicketMaster [10] (previamente citados), o cadastro de usuário é realizado por meio de formulários online, geralmente integrados a autenticações por e-mail, redes sociais ou aplicativos móveis. O cadastro e gestão de eventos é oferecido a organizadores por meio de painéis administrativos, onde podem inserir informações, definir lotes de ingressos e acompanhar relatórios de vendas em tempo real. A compra de ingressos ocorre em ambiente semelhante a plataformas de e-commerce, permitindo pagamento via cartão, Pix ou boleto, com entrega do ingresso digital por QR Code ou e-mail. Já a avaliação dos eventos costuma ocorrer de forma posterior, por meio de pesquisas enviadas por e-mail ou comentários em redes sociais, sem integração em tempo real durante a realização do evento.
 
 ### 3.2. Descrição geral da proposta de solução
 
@@ -143,6 +143,12 @@ http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
 **[7]** - PALMEIRA, Carlos. Procon notifica Eventim para explicar sobre problemas na venda de ingressos online. TecMundo. 11 ago. 2023. Disponível em: [https://www.tecmundo.com.br/mercado/267496-procon-notifica-eventim-sobre-problemas-venda-ingressos.htm
 ]. Acesso em: 09 set. 2025.
+
+**[8]** - EVENTIM. Eventim Brasil. [s.d.]. Disponível em: https://www.eventim.com.br/. Acesso em: 09 set. 2025.
+
+**[9]** - SYMPLA. Sympla. [s.d.]. Disponível em: https://www.sympla.com.br/. Acesso em: 09 set. 2025.
+
+**[10]** - TICKETMASTER. Ticketmaster Brasil. [s.d.]. Disponível em: https://www.ticketmaster.com.br/. Acesso em: 09 set. 2025.
 
 # APÊNDICES
 

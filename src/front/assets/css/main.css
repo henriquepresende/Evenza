@@ -1,0 +1,173 @@
+
+/*geral*/
+*{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+
+}
+body{
+    height: 100vh;
+
+}
+.navbar,.barra-latral,.content{
+  
+   
+    
+
+
+}
+
+/*Organização do Grid*/
+
+#navbar{
+    grid-column: 1/6;
+    grid-row: 1/2;
+    
+}
+#sidebar{
+    grid-column: 1/2;
+    grid-row: 2;
+}
+
+#main-content{
+    grid-column: 2/6;
+    grid-row: 2;
+}
+.wrapper{
+    height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    grid-template-rows: repeat(14,1fr);
+}
+/*navbar*/
+
+#navbar {
+  background-color: #fff;
+  box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+
+  display: grid;
+  grid-template-columns:repeat(5,1fr); /* logo | espaço flexível | login */
+  align-items: center;
+
+  height: 70px;
+  padding: 0;
+}
+
+
+#navbar .logo-img {
+  grid-column: 1;
+  width: 85%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#navbar .logo-img img {
+  width: 64px;
+  display: block;
+}
+
+#navbar .titulo-header{
+    grid-column: 3 / 4;
+}
+
+#navbar .titulo-header h1{
+    text-align: center;
+    color: #54472B;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+}
+
+#navbar .login-area {
+  grid-column: 5;
+  width: 100%;
+  display: flex;
+  justify-content:end;
+  align-items: center;
+  padding: 0 2vw;
+  gap: 1vw;
+  
+}
+#navbar .login-area h1 {
+  font-size: larger;
+  margin: 0;
+  width: auto;
+  color: #1F4061;
+  
+  
+}
+.login-area i{
+    width: 32px;
+    height: 32px;
+    font-size: 1.8rem;
+    color:#1F4061;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+/*Corpo*/
+
+
+.content{
+    background-color: #fcfcfc;
+    width: 100%;
+    height: auto;
+}
+
+
+
+/*------------------------- barra lateral -----------------------*/
+
+.custom-sidebar {
+    background-color: #142031 !important;
+    color: white;
+}
+
+.custom-sidebar a {
+    color: white !important;
+    font-weight: 600;
+    font-size: 1.2rem;
+    padding: 8px 8px;
+    display: flex;
+    justify-content: start;
+    width: 15vw;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 12px;
+}
+.custom-sidebar a i{
+    width: 20px;
+    height: 20px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+
+.custom-sidebar li{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-sidebar a.nav-link.active{
+    background-color: #f3f9ff;
+    color: #454647 !important;
+    font-weight: 600;
+}
+
+.custom-sidebar .nav{
+    gap: 1vw;
+}
+.custom-sidebar a:hover {
+    color: #d1d1d1 !important; 
+}
