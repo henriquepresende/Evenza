@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.tela-login {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 1fr;
+    height: 100%;
+}
+
+#imagem-lateral {
+    grid-column: 1/3;
+    position: relative;
+    overflow: hidden;
+}
+
+#texto-sobre-imagem {
+    position: absolute;
+    top: 40%;
+    left: 80px;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+}
+
+#texto-sobre-imagem h1 {
+    font-size: 1.9em;
+    font-family: "Poppins";
+    color: white;
+    font-weight: 700;
+    line-height: 0;
+    margin-bottom: 1vw;
+}
+
+#texto-sobre-imagem h2 {
+    font-size: 1.5em;
+    font-family: "Poppins";
+    color: white;
+    font-weight: 200;
+    line-height: 0;
+    margin-bottom: 0;
+}
+
+#pelicula {
+    background-color: #142031;
+    opacity: 0.9;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+#imagem-lateral img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+#container-login {
+    grid-column: 3 / 6;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 20px;
+    overflow: hidden;
+}
+
+#container-login form {
+    width: 60%;
+}
+
+#container-superior-login {
+    margin: 0 auto 80px;
+}
+
+#container-superior-login img {
+    width: 200px;
+}
+
+#container-superior-login p {
+    text-align: center;
+    font-family: "Poppins";
+    font-size: 1.1em;
+}
+
+form h2 {
+    font-family: "Poppins";
+    font-weight: 600;
+    font-size: 1.6em;
+    color: #2B3B49;
+}
+
+.input-group-text {
+    background-color: #e9ecef;
+    border-right: none;
+    color: #6c757d;
+}
+
+.form-control {
+    background-color: #e9ecef;
+    border-left: none;
+    color: #495057;
+    height: calc(2.25rem + 2px);
+}
+
+.btn-primary {
+    background-color: #142031;
+    border-radius: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #1c3450
+}
+
+a {
+    color: #343a40;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#nao-cadastrado p {
+    font-family: "Poppins";
+    font-weight: 300;
+    font-size: 1.2em;
+    line-height: 1.1em;
+}
