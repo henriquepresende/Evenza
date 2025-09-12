@@ -3,12 +3,16 @@
 .container{
     margin-top: 10px;
 }
+
 h1,h3{
     color: #1F4061;
 }
 
-.dados-pessoais{
-    margin-top: 35px;
+.dados-cadastrais,.dados-pessoais,.dados-postais{
+    margin-top: 60px;
+}
+.dados-postais{
+    margin-bottom: 150px;
 }
 .dados-pessoais .linha{
     display: flex;
@@ -44,11 +48,18 @@ input[type="text"]{
 #senha{
     flex: 0.4;
 }
+
+.botao{
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 60px;
+    margin-top: 50px;
+}
 #salvar{
     background-color: #1F4061;
     color: #fff;
     border-radius: 5px;
-    padding: 5px 20px;
+    padding: 5px 20px; 
 }
 #salvar:hover {
   background-color: #09508f;
