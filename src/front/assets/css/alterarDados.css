@@ -3,9 +3,13 @@
 .container{
     margin-top: 10px;
 }
+h1,h3{
+    color: #1F4061;
+}
 
-
-
+.dados-pessoais{
+    margin-top: 35px;
+}
 .dados-pessoais .linha{
     display: flex;
     gap: 20px;
