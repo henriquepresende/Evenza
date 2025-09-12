@@ -3,7 +3,14 @@
 .container{
     margin-top: 10px;
 }
-
+#sidebar > div > ul > li.nav-item > a{
+    background-color:#142031 ;
+    color: white !important;
+}
+#sidebar > div > ul > li:nth-child(2) > a{
+    background-color: white;
+    color: rgb(69, 70, 71) !important;
+}
 h1,h3{
     color: #1F4061;
 }
