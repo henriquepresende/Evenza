@@ -44,3 +44,12 @@ input[type="text"]{
 #senha{
     flex: 0.4;
 }
+#salvar{
+    background-color: #1F4061;
+    color: #fff;
+    border-radius: 5px;
+    padding: 5px 20px;
+}
+#salvar:hover {
+  background-color: #09508f;
+}
