@@ -2,6 +2,7 @@
 
 .container{
     margin-top: 10px;
+    margin: 0;
 }
 #sidebar > div > ul > li.nav-item > a{
     background-color:#142031 ;
