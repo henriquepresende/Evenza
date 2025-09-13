@@ -1,0 +1,152 @@
+function exibirErro(mensagem, elemento) {
+    let erro = $('<div>').addClass('mensagem-erro text-danger small').text(mensagem);
+    elemento.closest('.form-group').append(erro);
+}
+
+function validarCadastro() {
+    let nome = $('input[name="nome"]').val().trim();
+    let cpf = $('input[name="cpf"]').val().trim();
+    let email = $('input[name="email"]').val().trim();
+    let sexo = $('select[name="sexo"]').val();
+    let dataNascimento = $('input[name="dataNascimento"]').val();
+    let telefone = $('input[name="telefone"]').val().trim();
+
+    let formularioValido = true;
+    $('.mensagem-erro').remove();
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const cpfRegex = /^\d{11}$/;
+    const telefoneRegex = /^\d{10,11}$/;
+
+    if (nome === '') {
+        exibirErro('O nome é obrigatório.', $('input[name="nome"]'));
+        formularioValido = false;
+    }
+
+    if (!cpfRegex.test(cpf)) {
+        exibirErro('Digite um CPF válido (11 dígitos).', $('input[name="cpf"]'));
+        formularioValido = false;
+    }
+
+    if (!emailRegex.test(email)) {
+        exibirErro('Por favor, insira um e-mail válido.', $('input[name="email"]'));
+        formularioValido = false;
+    }
+
+    if (sexo === '') {
+        exibirErro('Selecione o sexo.', $('select[name="sexo"]'));
+        formularioValido = false;
+    }
+
+    if (dataNascimento === '') {
+        exibirErro('Informe sua data de nascimento.', $('input[name="dataNascimento"]'));
+        formularioValido = false;
+    }
+
+    if (!telefoneRegex.test(telefone)) {
+        exibirErro('Informe um telefone válido (10 ou 11 dígitos).', $('input[name="telefone"]'));
+        formularioValido = false;
+    }
+
+    if (formularioValido) {
+        alert('Cadastro válido! Pronto para enviar.');
+    }
+}
+
+
+function adicionarLogoSuperiorDireita(main) {
+    let containerLogo = $('<div>').attr('id', 'logo-superior-direita');
+    let logoEvenza = $('<img>').attr('src', '../assets/img/LogoEvenza.png').addClass('img-fluid');
+    containerLogo.append(logoEvenza);
+    main.append(containerLogo);
+}
+
+function formatarInput(nome, placeholder, type = 'text', icon = '') {
+    let divContainer = $('<div>').addClass('form-group mb-3');
+    let divInput = $('<div>').addClass('input-group');
+    if (icon) {
+        let spanIcone = $('<span>').addClass('input-group-text').html(icon);
+        divInput.append(spanIcone);
+    }
+    let input = $('<input>').attr({
+        type: type,
+        name: nome,
+        class: 'form-control',
+        placeholder: placeholder
+    });
+    divInput.append(input);
+    return divContainer.append(divInput);
+}
+
+function formatarSelectSexo() {
+    let divContainer = $('<div>').addClass('form-group mb-3');
+    let divInput = $('<div>').addClass('input-group');
+    let spanIcone = $('<span>').addClass('input-group-text').html('<i class="fas fa-venus-mars"></i>');
+    let select = $('<select>').attr({
+        name: 'sexo',
+        class: 'form-control'
+    }).append(
+        $('<option>').attr('value', '').text('Selecione o sexo'),
+        $('<option>').attr('value', 'M').text('Masculino'),
+        $('<option>').attr('value', 'F').text('Feminino'),
+        $('<option>').attr('value', 'O').text('Outro')
+    );
+    divInput.append(spanIcone, select);
+    return divContainer.append(divInput);
+}
+
+function formatarBotaoCadastrar() {
+    let divBotao = $('<div>').addClass('d-grid gap-2 col-3 mx-auto');
+    let botao = $('<button>').attr({
+        type: 'submit',
+        class: 'btn btn-primary btn-lg'
+    }).text('CADASTRAR');
+    return divBotao.append(botao);
+}
+
+function carregarCampoCadastro(main) {
+    let divPrincipal = $('<div>').attr('id', 'container-login');
+
+    let form = $('<form>').attr('novalidate', 'novalidate').on('submit', function (event) {
+        event.preventDefault();
+        validarCadastro();
+    });
+
+    let divNome = formatarInput('nome', 'NOME', 'text', '<i class="fas fa-user"></i>');
+    let divCpf = formatarInput('cpf', 'CPF (somente números)', 'text', '<i class="fas fa-id-card"></i>');
+    let divEmail = formatarInput('email', 'EMAIL', 'email', '<i class="fas fa-envelope"></i>');
+    let divSexo = formatarSelectSexo();
+    let divDataNascimento = formatarInput('dataNascimento', 'DATA DE NASCIMENTO', 'date', '<i class="fas fa-calendar"></i>');
+    let divTelefone = formatarInput('telefone', 'TELEFONE (DDD + número)', 'text', '<i class="fas fa-phone"></i>');
+    let divBotao = formatarBotaoCadastrar();
+
+    form.append(divNome, divCpf, divEmail, divSexo, divDataNascimento, divTelefone, divBotao);
+    divPrincipal.append(form);
+    main.append(divPrincipal);
+}
+
+function carregarImagemLateral(main) {
+    let divPrincipal = $('<div>').attr('id', 'imagem-lateral');
+
+    let textoSobreImagem = $('<div>').attr('id', 'texto-sobre-imagem');
+    let titulo = $('<h1>').text('Crie sua Conta!');
+    let subTitulo = $('<h2>').text('Preencha seus dados para se cadastrar');
+
+    textoSobreImagem.append(titulo, subTitulo);
+    divPrincipal.append(textoSobreImagem);
+    main.append(divPrincipal);
+}
+
+function carregarPaginaCadastro() {
+    if ($('main').hasClass('tela-login')) {
+        let main = $('.tela-login').empty();
+
+        adicionarLogoSuperiorDireita(main); 
+        carregarImagemLateral(main);
+        carregarCampoCadastro(main);
+    }
+}
+
+$(document).ready(function () {
+    carregarPaginaCadastro();
+});
