@@ -11,13 +11,6 @@ body{
     height: 100vh;
 
 }
-.navbar,.barra-latral,.content{
-  
-   
-    
-
-
-}
 
 /*Organização do Grid*/
 
@@ -127,6 +120,7 @@ body{
 .custom-sidebar {
     background-color: #142031 !important;
     color: white;
+    height: 100%;
 }
 
 .custom-sidebar a {
