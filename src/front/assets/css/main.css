@@ -120,6 +120,7 @@ body{
 .custom-sidebar {
     background-color: #142031 !important;
     color: white;
+    height: 100%;
 }
 
 .custom-sidebar a {
