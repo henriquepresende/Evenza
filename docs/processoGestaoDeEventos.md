@@ -121,7 +121,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Pesquisa de Enventos**
 
-![Atividade: Criar Novo Evento](images/BuscarEnvetos.png)
+![Atividade: Buscar Enventos](images/BuscarEventos.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -130,5 +130,5 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Filtrar] | Abre pop-up de opcoes de filtros  | (default/cancel/  ) |
+| [Filtrar] | Abre pop-up de opcoes de filtros  | (default  ) |
 |                      |                                |                   |
