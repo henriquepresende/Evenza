@@ -109,6 +109,34 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
 
+**Editar Evento**
+
+![Atividade: Visualizar Sumário Executivo](images/PrototipoCriarEvento.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Excluir Evento**
+
+![Atividade: Visualizar Sumário Executivo](images/PrototipoExcluirEvento.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
 **Criar Novo Evento**
 
 ![Atividade: Criar Novo Evento](images/PrototipoCriarEvento.png)
