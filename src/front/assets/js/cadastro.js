@@ -56,7 +56,7 @@ function validarCadastro() {
 
 function adicionarLogoSuperiorDireita(main) {
     let containerLogo = $('<div>').attr('id', 'logo-superior-direita');
-    let logoEvenza = $('<img>').attr('src', '../assets/img/LogoEvenza.png').addClass('img-fluid');
+    let logoEvenza = $('<img>').attr('src', '../assets/img/LogoEvenza2.png').addClass('img-fluid');
     containerLogo.append(logoEvenza);
     main.append(containerLogo);
 }
