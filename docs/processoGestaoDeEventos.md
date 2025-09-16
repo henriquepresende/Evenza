@@ -117,3 +117,18 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Fale com o suporte    | Atividade ligar para o suporte  | default           |
 | Politica de cancelamento   | Atividade termos de cancelamento  | default           |
 | Politica de edição de participante| Atividade de instrução a edição do participante | default           |
+
+
+**Pesquisa de Enventos**
+
+![Atividade: Criar Novo Evento](images/BuscarEnvetos.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Buscar] | [Texto]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Filtrar] | Abre pop-up de opcoes de filtros  | (default/cancel/  ) |
+|                      |                                |                   |
