@@ -1,0 +1,125 @@
+main {
+    padding: 20px;
+}
+
+.container-titulo {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+#subtitulos {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+#titulo h1 {
+    font-family: "Montserrat";
+    font-weight: 600;
+    font-size: 1.8em;
+    margin-top: 10px;
+    color: #1F4061;
+}
+
+#subtitulos i {
+    margin-right: 6px;
+    font-size: 1.0em;
+    color: #1F4061;
+}
+
+#subtitulos p {
+    margin-right: 20px;
+    color: #1F4061;
+    font-family: "Montserrat";
+    font-weight: 400;
+}
+
+#botoes {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+#botoes button {
+    height: 30px;
+    font-size: 0.85em;
+}
+
+.salvar {
+    background-color: #1F4061;
+    border-radius: 5px;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.salvar:hover {
+    background-color: #09508f;
+}
+
+.apagar {
+    background: #c62828;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.apagar:hover {
+    background: #b71c1c;
+}
+
+/*--------------------------------------------------------------*/
+#container-detalhes{
+    margin-top: 20px;
+    border-bottom: solid rgba(0,0,0,0.1);
+}
+
+#container-detalhes h2{
+    font-family: "Montserrat";
+    font-weight: 500;
+    font-size: 1.7em;
+    color: #1F4061;
+    margin-bottom: 6px;
+}
+
+#estatisticas-evento {
+    display: flex;
+    flex-direction: row;
+    gap: 90px;
+}
+
+#estatisticas-evento div h3{
+    font-family: "Montserrat";
+    font-weight: 500;
+    font-size: 1.3em;
+    color: #1F4061;
+}
+
+#estatisticas-evento div p{
+    font-family: "Montserrat";
+    font-weight: 400;
+    font-size: 1.1em;
+    color: #1F4061;
+}
+
+#status p::before {
+    content: ''; 
+    display: inline-block; 
+    width: 10px;
+    height: 10px;
+    background-color: green; 
+    border-radius: 50%; 
+    margin-right: 8px; 
+    vertical-align: middle; 
+}
+
+#grafico h2{
+    font-family: "Montserrat";
+    font-weight: 500;
+    font-size: 1.7em;
+    color: #1F4061;
+    margin-top: 10px;
+}
