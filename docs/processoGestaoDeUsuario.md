@@ -47,6 +47,7 @@ Nosso primeiro processo será a gestão de usuários. Contará com telas de Logi
 | nome            | Caixa de texto   |texto comum     |                   |
 | email           | Caixa de Texto   |formato de e-mail |                 |
 | senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| foto            | Upload de arquivo   | apenas imagens (jpeg, png, etc.) |           |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
