@@ -35,46 +35,37 @@ _* **Link** - campo que armazena uma URL_
 
 _* **Tabela** - campo formado por uma matriz de valores_
 
+**Visualizar Próximos Eventos**
 
-**Nome da atividade 2**
+![Atividade: Visualizar Próximos Eventos](images/PrototipoTelaPaginaInicial.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
+| [Barra de Pesquisa] | [Caixa de texto]  |                |                   |
 |                 |                  |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| [Botão Ingressos] | Página Meus Ingressos  | (default/cancel/  ) |
+| [Botão de Mostrar Mapa] | Página de Mapa                   |                                |
+| [Botão Meu Perfil] | Página Meu Perfil  | (default/cancel/  ) |
+| [Botão Icone svg] | Página de Eventos filtrados  | (default/cancel/  ) |
+| [Botão Card] | Página de Descrição do Evento  | (default/cancel/  ) |
 
 
-**Nome da atividade 2**
+**Detalhes do Evento**
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+![Protipo da tela "Detalhes do evento"](images/detalhesEvento.png)
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+| **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
-**Visualizar seus Eventos**
-
-![Atividade: Visualizar seus Eventos](images/PrototipoTelaMeusEventos.png)
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
+| [Adicionar Ingresso]   | Atividade de adicionar ingresso | ---               |
+| [Excluir Ingresso]   | Atividade de excluir ingresso | ---               |
+| [Comprar Ingresso]   | Atividade comprar ingresso      | default           |
+| [Ver no Mapa]        | Atividade abrir Google Maps     | default           |
+| [Fale com o suporte]    | Atividade ligar para o suporte  | default           |
+| [Politica de cancelamento]   | Atividade termos de cancelamento  | default           |
+| [Politica de edição de participante] | Atividade de instrução a edição do participante | default |
 
 **Visualizar Todos os Eventos**
 
@@ -90,6 +81,19 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Filtrar] | Abre pop-up de opcoes de filtros  | (default  ) |
 |                      |                                |                   |
 
+**Visualizar seus Eventos**
+
+![Atividade: Visualizar seus Eventos](images/PrototipoTelaMeusEventos.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
 
 **Visualizar Sumário Executivo**
 
@@ -118,21 +122,3 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
-
-**Detalhes do Evento**
-
-![Protipo da tela "Detalhes do evento"](images/detalhesEvento.png)
-
-
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Adicionar Ingresso]   | Atividade de adicionar ingresso | ---               |
-| [Excluir Ingresso]   | Atividade de excluir ingresso | ---               |
-| [Comprar Ingresso]   | Atividade comprar ingresso      | default           |
-| [Ver no Mapa]        | Atividade abrir Google Maps     | default           |
-| [Fale com o suporte]    | Atividade ligar para o suporte  | default           |
-| [Politica de cancelamento]   | Atividade termos de cancelamento  | default           |
-| [Politica de edição de participante] | Atividade de instrução a edição do participante | default  |
-
-
