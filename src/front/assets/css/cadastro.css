@@ -107,7 +107,7 @@ body {
 
 
 .btn-primary {
-    background-color: #142031;
+    background-color: #1F4061;
     border-radius: 10px;
     border: none;
     transition: background-color 0.3s ease;
@@ -115,7 +115,7 @@ body {
 }
 
 .btn-primary:hover {
-    background-color: #1c3450;
+    background-color: #09508f;
 }
 
 

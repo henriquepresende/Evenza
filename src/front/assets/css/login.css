@@ -123,18 +123,19 @@ form h2 {
 .form-control:focus {
     box-shadow: none !important;
     border-color: initial !important;
-    border: none !important; 
+    border: none !important;
     background-color: #f5f5f5 !important;
     box-shadow: 0 2px 5px rgba(17, 112, 183, 0.4);
 }
 
 .btn-primary {
-    background-color: #142031;
+    background-color: #1F4061;
     border-radius: 10px;
+    transition: background-color 0.3s ease;
 }
 
 .btn-primary:hover {
-    background-color: #1c3450
+    background-color: #09508f;
 }
 
 a {
@@ -155,7 +156,7 @@ a:hover {
 }
 
 .mensagem-erro {
-    color: rgba(255, 0, 0,0.7);
+    color: rgba(255, 0, 0, 0.7);
     font-size: 0.9em;
     margin-top: 5px;
     margin-bottom: 0px;
