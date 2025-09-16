@@ -102,3 +102,18 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
+
+**Detalhes do Evento**
+
+![Protipo da tela "Detalhes do evento"](images/detalhesEvento.png)
+
+
+
+| **Comandos**         |  **Destino**                   | **Tipo** |
+| Adicionar Ingresso   | Atividade de adicionar ingresso| ---               |
+| Excluir Ingresso   | Atividade de excluir ingresso| ---               |
+| Comprar Ingresso    | Atividade comprar ingresso      | default           |
+| Ver no Mapa        | Atividade abrir Google Maps     | default           |
+| Fale com o suporte    | Atividade ligar para o suporte  | default           |
+| Politica de cancelamento   | Atividade termos de cancelamento  | default           |
+| Politica de edição de participante| Atividade de instrução a edição do participante | default           |
