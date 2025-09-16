@@ -2,7 +2,7 @@
 
 Nosso primeiro processo será a gestão de usuários. Contará com telas de Login, Cadastro, Vizualização, Alteração de dados e Exclusão do usuário. Projetamos tornar a experiência mais intuitiva possível para, facilitar a experiência do usuário.
 
-![BPMN processo 1: Gestão de Usuário](images/BPMNGestaoUsuarios.jpeg "Modelo BPMN do Processo Gestão de Usuário.")
+![BPMN processo 1: Gestão de Usuário](images/BPMNGestaoUsuarios.png "Modelo BPMN do Processo Gestão de Usuário.")
 
 #### Detalhamento das atividades
 
