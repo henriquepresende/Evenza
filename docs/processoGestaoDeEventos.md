@@ -75,6 +75,22 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
 
+
+**Visualizar Todos os Eventos**
+
+![Atividade: isualizar Todos os Eventos](images/BuscarEventos.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Buscar] | [Texto]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Filtrar] | Abre pop-up de opcoes de filtros  | (default  ) |
+|                      |                                |                   |
+
+
 **Visualizar Sumário Executivo**
 
 ![Atividade: Visualizar Sumário Executivo](images/PrototipoSumarioExecutivo.png)
@@ -120,16 +136,3 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Politica de edição de participante] | Atividade de instrução a edição do participante | default  |
 
 
-**Pesquisa de Enventos**
-
-![Atividade: Buscar Enventos](images/BuscarEventos.png)
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Buscar] | [Texto]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Filtrar] | Abre pop-up de opcoes de filtros  | (default  ) |
-|                      |                                |                   |
