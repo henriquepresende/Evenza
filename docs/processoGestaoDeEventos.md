@@ -61,7 +61,9 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
 
-**Nome da atividade 2**
+**Visualizar seus Eventos**
+
+![Atividade: Visualizar seus Eventos](images/PrototipoTelaMeusEventos.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
