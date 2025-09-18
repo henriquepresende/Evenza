@@ -36,6 +36,11 @@
   box-shadow: 0px 6px 12px rgba(0,0,0,0.3);
 }
 
+.adicionar-evento{
+  align-items: center;
+  max-width: 100px;
+}
+
 /* Imagem do evento */
 .evento-img {
   width: 50px;
@@ -83,24 +88,35 @@
  font-size: 18px;
 }
 
-/* Botao */
-
-.botao {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 100px;
+.adicionar-evento-card {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  text-align: center;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 10px 15px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+  text-decoration: none; 
+  color: #000; 
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  margin-top: 100px;
+  cursor: pointer;
+  
 }
 
-#adicionar-evento {
-    background-color: #1F4061;
-    border-radius: 5px;
-    padding: 5px 14px;
-    border: none;
-    color: #fff;
-    transition: background-color 0.3s ease;
+.adicionar-evento-card:hover {
+  background-color: #eeee;
+  transition: background-color 0.3s ease;
+  transform: translateY(-3px);
 }
 
-#adicionar-evento:hover {
-    background-color: #09508f;
-    transition: background-color 0.3s ease;
-}
+.evento-adicionar  {  
+  flex: 1;
+  font-size: 24px;
+  font-weight: bold;
+  color:#495057;
+} 
