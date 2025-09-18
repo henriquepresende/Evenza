@@ -142,11 +142,18 @@
                         <input type="text" class="form-control" placeholder="Nome do Evento" aria-label="First name">
                     </div>
                 </div>
-                <div class="row g-3 justify-content-start">
-                    <div class="col-4 mb-3">
-                        <input type="file" class="form-control" placeholder="Nome do Evento" aria-label="First name">
-                    </div>
+
+
+                <div class="row g-3 justify-content-start upload-area">
+                    <input type="file" id="fileInput" multiple accept="image/*">
+                    <label for="fileInput" class="upload-label">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <p>Clique ou arraste a imagem aqui</p>
+                    </label>
                 </div>
+
                 <div class="row g-6 justify-content-start mb-3">
                     <div class="col-4 btn-group dropup">
                         <button type="button" class="btn btn-light text-start dropdown-toggle w-100"
@@ -209,6 +216,7 @@
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
+    <script type="module" src="../assets/js/criarNovoEvento.js"></script>
     <script>
         $(document).ready(function () {
             $('#summernote').summernote({
