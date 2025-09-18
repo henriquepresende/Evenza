@@ -143,11 +143,11 @@ main div h2 {
 }
 
 #container-inputs {
-    width: 50%;
+    width: 30%;
 }
 
 #container-inputs input {
-    width: 300px;
+    width: 296px;
 }
 
 #maps {
@@ -155,11 +155,13 @@ main div h2 {
     width: 30%;
     height: 300px;
     border-radius: 8px;
-    margin-top: 10px;
-    margin-left: 150px;
+    margin-left: 100px;
+    padding: 0;
 }
 
 #container-evento {
     display: flex;
     flex-direction: row;
+    align-items: center;
+    padding: 0;
 }
