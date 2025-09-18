@@ -7,6 +7,7 @@ main>div {
     box-shadow: 0px 2px 6px rgba(69, 69, 69, 0.3);
     padding: 14px;
     border-radius: 8px;
+    padding-left: 30px;
 }
 
 main div h2 {
@@ -52,8 +53,8 @@ main div h2 {
 }
 
 .dropdown-menu {
-  max-height: 200px; 
-  overflow-y: auto;  
+    max-height: 200px;
+    overflow-y: auto;
 }
 
 
@@ -72,7 +73,8 @@ main div h2 {
 
 .upload-area:hover,
 .upload-area.highlight {
-    border-color: #007bff; /* Mude a cor da borda ao passar o mouse ou arrastar */
+    border-color: #007bff;
+
     background-color: #f8f9fa;
 }
 
@@ -90,7 +92,7 @@ main div h2 {
 }
 
 #fileInput {
-    display: none; 
+    display: none;
 }
 
 .close-btn {
@@ -121,7 +123,7 @@ main div h2 {
     width: 80% !important;
 }
 
-.ingressos-evento{
+.ingressos-evento {
     min-height: 220px;
 }
 
@@ -138,4 +140,26 @@ main div h2 {
     background-color: #eeee;
     color: #495057;
     border: solid 1px rgba(0, 0, 0, 0.1);
+}
+
+#container-inputs {
+    width: 50%;
+}
+
+#container-inputs input {
+    width: 300px;
+}
+
+#maps {
+    justify-content: end;
+    width: 30%;
+    height: 300px;
+    border-radius: 8px;
+    margin-top: 10px;
+    margin-left: 150px;
+}
+
+#container-evento {
+    display: flex;
+    flex-direction: row;
 }

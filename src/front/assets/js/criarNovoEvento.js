@@ -1,28 +1,34 @@
-async function initMap(bloco) {
-    
+async function initMap() {
     try {
-      const position = {
-        lat: -19.933584,
-        lng: -43.950435
-      };
+        // Importa as classes necessárias de forma assíncrona
+        const {
+            AdvancedMarkerElement,
+            PinElement
+        } = await google.maps.importLibrary("marker");
 
-      const map = new google.maps.Map(document.getElementById('maps'), {
-        zoom: 15,
-        center: position,
-        mapId: "DEMO_MAP_ID",
-        disableDefaultUI: false
-      });
-      const pin = new PinElement({
-        background: '#FF0000',
-        borderColor: '#FFFFFF',
-        glyphColor: '#FFFFFF',
-        scale: 1.2
-      });
-      
+        const position = {
+            lat: -19.933584,
+            lng: -43.950435
+        };
+
+        const map = new google.maps.Map(document.getElementById('maps'), {
+            zoom: 15,
+            center: position,
+            mapId: "DEMO_MAP_ID",
+            disableDefaultUI: false
+        });
+
+        const pin = new PinElement({
+            background: '#FF0000',
+            borderColor: '#FFFFFF',
+            glyphColor: '#FFFFFF',
+            scale: 1.2
+        });
+
     } catch (error) {
-      console.error('Erro ao inicializar mapa:', error);
+        console.error('Erro ao inicializar mapa:', error);
     }
-  }
+}
 
 
 function removerMiniatura() {
@@ -51,7 +57,7 @@ function restauraUpload(uploadArea) {
         accept: 'image/*'
     });
     let labelUpload = $('<label>').addClass('upload-label').attr('for', 'fileInput')
-    .html(`<div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        .html(`<div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
         <p>Clique ou arraste a imagem aqui</p>
         <p class="text-danger mt-2">Arquivo inválido! Selecione apenas imagens.</p>`);
 
@@ -134,7 +140,8 @@ function formatarSecaoLocalEvento() {
     let section = $('<div>').addClass('local-evento');
     let titulo = $('<h2>').text('1. Local do Evento');
     let container = $('<div>').attr('id', 'container-evento');
-    let mapa = $('<div>').attr('id', 'map');
+    let containerInputs = $('<div>').attr('id', 'container-inputs')
+    let mapa = $('<div>').attr('id','maps');
     let inputs = [
         'Nome do Local', 'CEP', 'Endereço', 'Número', 'Complemento', 'Bairro', 'Cidade'
     ];
@@ -149,9 +156,10 @@ function formatarSecaoLocalEvento() {
         "Rondônia", "Roraima", "Santa Catarina",
         "São Paulo", "Sergipe", "Tocantins"
     ]
+
     inputs.forEach(placeholder => {
         let row = $('<div>').addClass('row mb-3 justify-content-start');
-        let col = $('<div>').addClass('col-3');
+        let col = $('<div>').addClass('col-6');
         let input = $('<input>').attr({
             type: 'text',
             class: 'form-control',
@@ -160,7 +168,7 @@ function formatarSecaoLocalEvento() {
         });
         col.append(input);
         row.append(col);
-        container.append(row);
+        containerInputs.append(row);
     });
 
     let rowEstado = $('<div>').addClass('row mb-3 justify-content-start mb-3');
@@ -177,8 +185,8 @@ function formatarSecaoLocalEvento() {
 
     colEstado.append(dropdownBtn, dropdownMenu);
     rowEstado.append(colEstado);
-    container.append(rowEstado);
-    section.append(titulo, container, mapa);
+    container.append(containerInputs,mapa);
+    section.append(titulo, container, rowEstado);
     return section;
 }
 
@@ -305,14 +313,15 @@ function formatarSecaoIngressos() {
 
 // Função principal para carregar o conteúdo na página
 function carregarPaginaCriarEvento() {
-    if ($('main').attr('id') === 'main-content') {
-        let main = $('#main-content').empty();
+    let main = $('#main-content');
+    if (main.length > 0) {
         main.append(formatarSecaoLocalEvento(), formatarSecaoInfoInicial(), formatarSecaoDescricaoEvento(), formatarSecaoDataEvento(), formatarSecaoIngressos());
     }
+    initMap();
 }
 
 // Quando o documento estiver pronto, execute a função para carregar o conteúdo
 $(document).ready(function () {
     carregarPaginaCriarEvento();
-    initMap();
+
 });
