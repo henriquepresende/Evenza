@@ -1,3 +1,16 @@
+function configurarTodasAsMascaras() {
+
+    VMasker($('.time-input')).maskPattern('99:99');
+
+    VMasker($('.cep-input')).maskPattern('99999-999');
+
+    VMasker($('.money-input')).maskMoney({
+        unit: 'R$',
+        decimal: ',',
+        delimeter: '.'
+    });
+}
+
 async function initMap() {
     try {
         // Importa as classes necessárias de forma assíncrona
@@ -141,10 +154,17 @@ function formatarSecaoLocalEvento() {
     let titulo = $('<h2>').text('1. Local do Evento');
     let container = $('<div>').attr('id', 'container-evento');
     let containerInputs = $('<div>').attr('id', 'container-inputs')
-    let mapa = $('<div>').attr('id','maps');
+    let mapa = $('<div>').attr('id', 'maps');
     let inputs = [
-        'Nome do Local', 'CEP', 'Endereço', 'Número', 'Complemento', 'Bairro', 'Cidade'
+        { placeholder: 'Nome do Local', className: '' },
+        { placeholder: 'CEP', className: 'cep-input' },
+        { placeholder: 'Endereço', className: '' },
+        { placeholder: 'Número', className: '' },
+        { placeholder: 'Complemento', className: '' },
+        { placeholder: 'Bairro', className: '' },
+        { placeholder: 'Cidade', className: '' }
     ];
+
     const estadosBrasil = [
         "Acre", "Alagoas", "Amapá",
         "Amazonas", "Bahia", "Ceará",
@@ -157,15 +177,20 @@ function formatarSecaoLocalEvento() {
         "São Paulo", "Sergipe", "Tocantins"
     ]
 
-    inputs.forEach(placeholder => {
+    inputs.forEach(inputData => {
         let row = $('<div>').addClass('row mb-3 justify-content-start');
         let col = $('<div>').addClass('col-6');
         let input = $('<input>').attr({
             type: 'text',
             class: 'form-control',
-            placeholder: placeholder,
-            'aria-label': placeholder
+            placeholder: inputData.placeholder,
+            'aria-label': inputData.placeholder
         });
+
+        if (inputData.className) {
+            input.addClass(inputData.className);
+        }
+
         col.append(input);
         row.append(col);
         containerInputs.append(row);
@@ -185,7 +210,7 @@ function formatarSecaoLocalEvento() {
 
     colEstado.append(dropdownBtn, dropdownMenu);
     rowEstado.append(colEstado);
-    container.append(containerInputs,mapa);
+    container.append(containerInputs, mapa);
     section.append(titulo, container, rowEstado);
     return section;
 }
@@ -237,29 +262,51 @@ function formatarSecaoInfoInicial() {
     colGenero.append(dropdownBtnGenero, dropdownMenuGenero);
     rowGenero.append(colGenero);
 
-    // Monta toda a seção
     section.append(titulo, rowNomeEvento, rowUpload, rowGenero);
 
     return section;
 }
 
-// Função para criar a seção "3. Descrição do Evento"
+function configurarCampoTextoLivre() {
+    const toolbarOptions = [
+        ['bold', 'italic', 'underline'],
+        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'font': [] }],
+        [{ 'align': [] }],
+
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'list': 'check' }],
+        [{ 'indent': '-1' }, { 'indent': '+1' }],
+
+        ['clean']
+    ];
+
+    const quill = new Quill('#editor', {
+        modules: {
+            toolbar: toolbarOptions
+        },
+        placeholder: 'Descreva seu Evento...',
+        theme: 'snow'
+    });
+}
+
 function formatarSecaoDescricaoEvento() {
     let section = $('<div>').addClass('descricao-evento');
     let titulo = $('<h2>').text('3. Descrição do Evento');
     let row = $('<div>').addClass('row g-3 justify-content-start');
     let form = $('<form>');
     let formGroup = $('<div>').addClass('form-group');
-    let textarea = $('<textarea>').attr('id', 'summernote').attr('name', 'editordata');
+    let editor = $('<div>').attr('id', 'editor');
 
-    formGroup.append(textarea);
+    formGroup.append(editor);
     form.append(formGroup);
     row.append(form);
     section.append(titulo, row);
+
+
     return section;
 }
 
-// Função para criar a seção "4. Data do Evento"
 function formatarSecaoDataEvento() {
     let section = $('<div>').addClass('data-evento');
     let titulo = $('<h2>').text('4. Data do Evento');
@@ -270,14 +317,17 @@ function formatarSecaoDataEvento() {
     }, {
         placeholder: 'Horário Inicio',
         type: 'text',
-        class: 'col-2 mb-3 data-inicio'
+        class: 'col-2 mb-3 data-inicio ',
+        isTimeInput: true
     }, {
         placeholder: 'Data Fim',
         type: 'date'
     }, {
         placeholder: 'Horário Fim',
-        type: 'text'
+        type: 'text',
+        isTimeInput: true
     }];
+
     inputs.forEach(inputData => {
         let col = $('<div>').addClass('col-2 mb-3');
         if (inputData.class) {
@@ -288,14 +338,196 @@ function formatarSecaoDataEvento() {
             class: 'form-control',
             placeholder: inputData.placeholder
         });
+
         if (inputData.type === 'date') {
             input.attr('onfocus', "(this.type='date')");
         }
+        if (inputData.isTimeInput) {
+            input.addClass('time-input');
+        }
+
         col.append(input);
         row.append(col);
     });
     section.append(titulo, row);
     return section;
+}
+function criarCardIngresso(e) {
+    e.preventDefault();
+
+    const tituloIngresso = $('#NomeIngresso').val().trim();
+    const quantidadeIngresso = $('#quantidadeIngresso').val().trim();
+    const valorIngresso = $('#valorIngresso').val().trim();
+    const valorTotalIngresso = $('#valorTotalIngresso').val().trim(); 
+    const dataInicioVenda = $('#formIngresso input[placeholder="Data Inicio"]').val();
+    const horarioInicioVenda = $('#formIngresso input[placeholder="Horário Inicio"]').val();
+    const dataFimVenda = $('#formIngresso input[placeholder="Data Fim"]').val();
+    const horarioFimVenda = $('#formIngresso input[placeholder="Horário Fim"]').val();
+
+    if (!tituloIngresso || !quantidadeIngresso || !valorIngresso || !dataInicioVenda || !horarioInicioVenda || !dataFimVenda || !horarioFimVenda) {
+        alert('Por favor, preencha todos os campos do ingresso.');
+        return;
+    }
+
+
+
+    const sectionIngressos = $('.ingressos-evento'); // Adicionado
+    const cardIngresso = $('<div>').addClass('card mb-3 col-7');
+    const cardBody = $('<div>').addClass('card-body row justify-content-between align-items-start');
+
+    // Conteúdo do card
+    const cardContent = $('<div>').addClass('d-flex flex-row col-11 justify-content-between');
+    const titulo = $('<h5>').addClass('card-title').text(tituloIngresso);
+    const quantidade = $('<h5>').addClass('card-text').text(`Quantidade: ${quantidadeIngresso}`);
+    const valor = $('<h5>').addClass('card-text').text(`Valor: ${valorTotalIngresso}`);
+
+    cardContent.append(titulo,quantidade,valor);
+
+    const deleteButton = $('<button>').addClass('btn-close justify-self-end').attr('type', 'button').attr('aria-label', 'Close');
+    deleteButton.on('click', function() {
+        $(this).closest('.card').remove();
+    });
+
+    cardBody.append(cardContent, deleteButton);
+    cardIngresso.append(cardBody);
+
+    const botaoAdicionar = sectionIngressos.find('button.btn-primary').parent().parent();
+
+    botaoAdicionar.before(cardIngresso);
+
+    $('#modalIngresso').modal('hide');
+
+    $('#formIngresso')[0].reset();
+    $('#valorTotalIngresso').val('R$ 0,00');
+}
+
+
+function formatarModalIngresso() {
+    const modal = $('<div>').addClass('modal fade').attr({
+        'id': 'modalIngresso',
+        'tabindex': '-1',
+        'aria-labelledby': 'modalIngressoLabel',
+        'aria-hidden': 'true'
+    });
+
+    const modalDialog = $('<div>').addClass('modal-dialog modal-xl modal-dialog-centered');
+    const modalContent = $('<div>').addClass('modal-content');
+    const modalHeader = $('<div>').addClass('modal-header');
+    const modalBody = $('<div>').addClass('modal-body');
+    const modalFooter = $('<div>').addClass('modal-footer');
+
+    const modalTitle = $('<h3>').addClass('modal-title').attr('id', 'modalIngressoLabel').text('Criar ingresso');
+    const closeBtnHeader = $('<button>').addClass('btn-close').attr({
+        'type': 'button',
+        'data-bs-dismiss': 'modal',
+        'aria-label': 'Close'
+    });
+
+    const form = $('<form>').attr('id', 'formIngresso');
+
+    // Primeira linha de inputs (título, quantidade, valor)
+    const rowInputsPrincipais = $('<div>').addClass('row gx-2 mb-5');
+    const formGroupNome = $('<div>').addClass('mb-3 col-5');
+    const labelNome = $('<label>').addClass('form-label').attr('for', 'NomeIngresso').text('Título do ingresso');
+    const inputNome = $('<input>').addClass('form-control').attr({
+        'type': 'text',
+        'id': 'NomeIngresso',
+        'placeholder': 'Ingresso único, Meia-Entrada, VIP, etc.'
+    });
+    formGroupNome.append(labelNome, inputNome);
+
+    const formGroupQuantidade = $('<div>').addClass('mb-3 col-3');
+    const labelQuantidade = $('<label>').addClass('form-label').attr('for', 'quantidadeIngresso').text('Quantidade Ingressos');
+    const inputQuantidade = $('<input>').addClass('form-control').attr({
+        'type': 'text',
+        'id': 'quantidadeIngresso',
+        'placeholder': 'Ex: 100'
+    });
+    formGroupQuantidade.append(labelQuantidade, inputQuantidade);
+
+    const formGroupValor = $('<div>').addClass('mb-3 col-2');
+    const labelValor = $('<label>').addClass('form-label').attr('for', 'valorIngresso').text('Valor do Ingresso');
+    const inputValor = $('<input>').addClass('form-control money-input').attr({
+        'type': 'text',
+        'id': 'valorIngresso',
+        'placeholder': 'R$',
+    });
+    formGroupValor.append(labelValor, inputValor);
+
+    const divValorTotalIngresso = $('<div>').addClass('mb-3 col-2 d-flex flex-column justify-content-end');
+    const labelValorTotal = $('<label>').addClass('form-label').text('Total do Ingresso');
+    const valorTotalIngresso = $('<input>').addClass('form-control').attr({
+        'id': 'valorTotalIngresso',
+        'type': 'text',
+        'readonly': true,
+        'placeholder': 'R$ 0,00'
+    });
+    divValorTotalIngresso.append(labelValorTotal, valorTotalIngresso);
+    rowInputsPrincipais.append(formGroupNome, formGroupQuantidade, formGroupValor, divValorTotalIngresso);
+    
+    // Segunda linha de inputs (datas e horários) - Agora dentro de uma div
+    const rowPeriodoVenda = $('<div>').addClass('row g-4 justify-content-start');
+    const tituloDuracaoIngressos = $('<h5>').attr('id', 'titulo-segunda-secao-modal').text('Período de Venda do Ingresso: ');
+
+    const inputsPeriodo = [{
+        placeholder: 'Data Inicio',
+        type: 'date'
+    }, {
+        placeholder: 'Horário Inicio',
+        type: 'text',
+        class: 'col-2 mb-3 data-inicio ',
+        isTimeInput: true
+    }, {
+        placeholder: 'Data Fim',
+        type: 'date'
+    }, {
+        placeholder: 'Horário Fim',
+        type: 'text',
+        isTimeInput: true
+    }];
+
+    inputsPeriodo.forEach(inputData => {
+        let col = $('<div>').addClass('col-2 mb-3');
+        if (inputData.class) {
+            col.addClass(inputData.class);
+        }
+        let input = $('<input>').attr({
+            type: 'text',
+            class: 'form-control',
+            placeholder: inputData.placeholder
+        });
+
+        if (inputData.type === 'date') {
+            input.attr('onfocus', "(this.type='date')");
+        }
+        if (inputData.isTimeInput) {
+            input.addClass('time-input');
+        }
+
+        col.append(input);
+        rowPeriodoVenda.append(col);
+    });
+
+    form.append(rowInputsPrincipais, tituloDuracaoIngressos, rowPeriodoVenda);
+    modalBody.append(form);
+
+    inputValor.on('change', function () {
+        let valor = $(this).val();
+        let valorNumerico = parseFloat(valor.replace('R$', '').replace('.', '').replace(',', '.')) || 0;
+        let valorTotal = valorNumerico * 1.05;
+        valorTotalIngresso.val(`R$ ${valorTotal.toFixed(2).replace('.', ',').replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')}`);
+    });
+
+    const closeBtnFooter = $('<button>').addClass('btn btn-secondary').attr('data-bs-dismiss', 'modal').text('Cancelar');
+    const saveBtnFooter = $('<button>').addClass('btn btn-primary').attr('type', 'button').text('Criar ingresso').on('click',criarCardIngresso);
+
+    modalHeader.append(modalTitle, closeBtnHeader);
+    modalFooter.append(closeBtnFooter, saveBtnFooter);
+    modalContent.append(modalHeader, modalBody, modalFooter);
+    modalDialog.append(modalContent);
+    modal.append(modalDialog);
+
+    return modal;
 }
 
 // Função para criar a seção "5. Ingressos"
@@ -304,20 +536,44 @@ function formatarSecaoIngressos() {
     let titulo = $('<h2>').text('5. Ingressos');
     let row = $('<div>').addClass('row g-3 justify-content-start');
     let col = $('<div>').addClass('d-grid gap-2 col-2');
-    let button = $('<button>').addClass('btn btn-primary').attr('type', 'submit').html('<i class="fa-solid fa-plus"></i> Adicionar Ingresso');
+    let button = $('<button>')
+        .addClass('btn btn-primary')
+        .attr({
+            'type': 'button',
+            'data-bs-toggle': 'modal',
+            'data-bs-target': '#modalIngresso'
+        })
+        .html('<i class="fa-solid fa-plus"></i> Adicionar Ingresso');
     col.append(button);
     row.append(col);
     section.append(titulo, row);
     return section;
 }
 
+function formatarBotaoSalvar() {
+    let divBotao = $('<section>').addClass('d-grid gap-2 col-2 mx-auto');
+    let botaoLogin = $('<button>').attr({
+        type: 'submit',
+        class: 'btn btn-primary btn-lg',
+        id: 'botao-salvar'
+    }).text('Salvar Evento');
+    return divBotao.append(botaoLogin)
+}
+
 // Função principal para carregar o conteúdo na página
 function carregarPaginaCriarEvento() {
     let main = $('#main-content');
     if (main.length > 0) {
-        main.append(formatarSecaoLocalEvento(), formatarSecaoInfoInicial(), formatarSecaoDescricaoEvento(), formatarSecaoDataEvento(), formatarSecaoIngressos());
+        main.append(formatarSecaoLocalEvento(), formatarSecaoInfoInicial(), formatarSecaoDescricaoEvento(), formatarSecaoDataEvento(), formatarSecaoIngressos(), formatarBotaoSalvar());
     }
+
+    $('body').append(formatarModalIngresso);
+
     initMap();
+
+    configurarCampoTextoLivre();
+
+    configurarTodasAsMascaras();
 }
 
 // Quando o documento estiver pronto, execute a função para carregar o conteúdo
