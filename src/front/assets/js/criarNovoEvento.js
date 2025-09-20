@@ -1,3 +1,4 @@
+//-------------------------------------- Função utilidade para criação de máscaras ----------------------
 function configurarTodasAsMascaras() {
 
     VMasker($('.time-input')).maskPattern('99:99');
@@ -10,6 +11,9 @@ function configurarTodasAsMascaras() {
         delimeter: '.'
     });
 }
+
+// -------------------------------------------- Todas as funções para seção 1 ------------------------------------------------
+// Função para inicialização do mapa (falta configurar o marker que aparecerá após o usuário inserir os dados)
 
 async function initMap() {
     try {
@@ -44,6 +48,75 @@ async function initMap() {
 }
 
 
+// Função de formatação da sessão 1 e seus elementos
+function formatarSecaoLocalEvento() {
+    let section = $('<div>').addClass('local-evento');
+    let titulo = $('<h2>').text('1. Local do Evento');
+    let container = $('<div>').attr('id', 'container-evento');
+    let containerInputs = $('<div>').attr('id', 'container-inputs')
+    let mapa = $('<div>').attr('id', 'maps');
+    let inputs = [
+        { placeholder: 'Nome do Local', className: '' },
+        { placeholder: 'CEP', className: 'cep-input' },
+        { placeholder: 'Endereço', className: '' },
+        { placeholder: 'Número', className: '' },
+        { placeholder: 'Complemento', className: '' },
+        { placeholder: 'Bairro', className: '' },
+        { placeholder: 'Cidade', className: '' }
+    ];
+
+    const estadosBrasil = [
+        "Acre", "Alagoas", "Amapá",
+        "Amazonas", "Bahia", "Ceará",
+        "Distrito Federal", "Espírito Santo", "Goiás",
+        "Maranhão", "Mato Grosso", "Mato Grosso do Sul",
+        "Minas Gerais", "Pará", "Paraíba",
+        "Paraná", "Pernambuco", "Piauí",
+        "Rio de Janeiro", "Rio Grande do Norte", "Rio Grande do Sul",
+        "Rondônia", "Roraima", "Santa Catarina",
+        "São Paulo", "Sergipe", "Tocantins"
+    ]
+
+    inputs.forEach(inputData => {
+        let row = $('<div>').addClass('row mb-3 justify-content-start');
+        let col = $('<div>').addClass('col-6');
+        let input = $('<input>').attr({
+            type: 'text',
+            class: 'form-control',
+            placeholder: inputData.placeholder,
+            'aria-label': inputData.placeholder
+        });
+
+        if (inputData.className) {
+            input.addClass(inputData.className);
+        }
+
+        col.append(input);
+        row.append(col);
+        containerInputs.append(row);
+    });
+
+    let rowEstado = $('<div>').addClass('row mb-3 justify-content-start mb-3');
+    let colEstado = $('<div>').addClass('col-3 btn-group dropend');
+    let dropdownBtn = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Estado');
+    let dropdownMenu = $('<ul>').addClass('dropdown-menu')
+    estadosBrasil.forEach(estado => {
+        dropdownMenu.append($('<li>').append(
+            $('<button>').addClass('dropdown-item').attr('type', 'button').text(estado).on('click', function () {
+                dropdownBtn.text(estado);
+            })
+        ))
+    })
+
+    colEstado.append(dropdownBtn, dropdownMenu);
+    rowEstado.append(colEstado);
+    container.append(containerInputs, mapa);
+    section.append(titulo, container, rowEstado);
+    return section;
+}
+
+// -------------------------------------------- Todas as funções para seção 2 ------------------------------------------------
+// Função para Remover miniatura da Imagem do upload do usuário
 function removerMiniatura() {
     const uploadArea = $(this).closest('.upload-area');
     uploadArea.find('img').remove();
@@ -61,7 +134,7 @@ function removerMiniatura() {
     $('.close-btn').hide();
 }
 
-
+//Função para reformatar a área de upload
 function restauraUpload(uploadArea) {
     let inputUpload = $('<input>').attr({
         type: 'file',
@@ -78,6 +151,7 @@ function restauraUpload(uploadArea) {
     configurarUpdateImagem(uploadArea, inputUpload)
 }
 
+//Função de Manipulação dos Arquivos do usuário
 function manipularArquivos(files) {
     const uploadArea = $('.upload-area');
     const closeBtn = uploadArea.find('.close-btn');
@@ -149,72 +223,7 @@ function configurarUpdateImagem(rowUpload, inputUpload) {
     });
 }
 
-function formatarSecaoLocalEvento() {
-    let section = $('<div>').addClass('local-evento');
-    let titulo = $('<h2>').text('1. Local do Evento');
-    let container = $('<div>').attr('id', 'container-evento');
-    let containerInputs = $('<div>').attr('id', 'container-inputs')
-    let mapa = $('<div>').attr('id', 'maps');
-    let inputs = [
-        { placeholder: 'Nome do Local', className: '' },
-        { placeholder: 'CEP', className: 'cep-input' },
-        { placeholder: 'Endereço', className: '' },
-        { placeholder: 'Número', className: '' },
-        { placeholder: 'Complemento', className: '' },
-        { placeholder: 'Bairro', className: '' },
-        { placeholder: 'Cidade', className: '' }
-    ];
-
-    const estadosBrasil = [
-        "Acre", "Alagoas", "Amapá",
-        "Amazonas", "Bahia", "Ceará",
-        "Distrito Federal", "Espírito Santo", "Goiás",
-        "Maranhão", "Mato Grosso", "Mato Grosso do Sul",
-        "Minas Gerais", "Pará", "Paraíba",
-        "Paraná", "Pernambuco", "Piauí",
-        "Rio de Janeiro", "Rio Grande do Norte", "Rio Grande do Sul",
-        "Rondônia", "Roraima", "Santa Catarina",
-        "São Paulo", "Sergipe", "Tocantins"
-    ]
-
-    inputs.forEach(inputData => {
-        let row = $('<div>').addClass('row mb-3 justify-content-start');
-        let col = $('<div>').addClass('col-6');
-        let input = $('<input>').attr({
-            type: 'text',
-            class: 'form-control',
-            placeholder: inputData.placeholder,
-            'aria-label': inputData.placeholder
-        });
-
-        if (inputData.className) {
-            input.addClass(inputData.className);
-        }
-
-        col.append(input);
-        row.append(col);
-        containerInputs.append(row);
-    });
-
-    let rowEstado = $('<div>').addClass('row mb-3 justify-content-start mb-3');
-    let colEstado = $('<div>').addClass('col-3 btn-group dropend');
-    let dropdownBtn = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Estado');
-    let dropdownMenu = $('<ul>').addClass('dropdown-menu')
-    estadosBrasil.forEach(estado => {
-        dropdownMenu.append($('<li>').append(
-            $('<button>').addClass('dropdown-item').attr('type', 'button').text(estado).on('click', function () {
-                dropdownBtn.text(estado);
-            })
-        ))
-    })
-
-    colEstado.append(dropdownBtn, dropdownMenu);
-    rowEstado.append(colEstado);
-    container.append(containerInputs, mapa);
-    section.append(titulo, container, rowEstado);
-    return section;
-}
-
+//Função que formata a seção 2 e seus elementos
 function formatarSecaoInfoInicial() {
     let section = $('<div>').addClass('info-inicial');
     let titulo = $('<h2>').text('2. Informações Iniciais');
@@ -267,6 +276,8 @@ function formatarSecaoInfoInicial() {
     return section;
 }
 
+
+// -------------------------------------------- Todas as funções para seção 3 ------------------------------------------------
 function configurarCampoTextoLivre() {
     const toolbarOptions = [
         ['bold', 'italic', 'underline'],
@@ -306,6 +317,8 @@ function formatarSecaoDescricaoEvento() {
 
     return section;
 }
+
+// -------------------------------------------- Todas as funções para seção 4 ------------------------------------------------
 
 function formatarSecaoDataEvento() {
     let section = $('<div>').addClass('data-evento');
@@ -352,8 +365,11 @@ function formatarSecaoDataEvento() {
     section.append(titulo, row);
     return section;
 }
-function criarCardIngresso(e) {
-    e.preventDefault();
+
+
+// -------------------------------------------- Todas as funções para seção 5 ------------------------------------------------
+// Função para criação do card do ingresso após os dados serem inseridos pelo usuário
+function criarCardIngresso() {
 
     const tituloIngresso = $('#NomeIngresso').val().trim();
     const quantidadeIngresso = $('#quantidadeIngresso').val().trim();
@@ -375,7 +391,6 @@ function criarCardIngresso(e) {
     const cardIngresso = $('<div>').addClass('card mb-3 col-7');
     const cardBody = $('<div>').addClass('card-body row justify-content-between align-items-start');
 
-    // Conteúdo do card
     const cardContent = $('<div>').addClass('d-flex flex-row col-11 justify-content-between');
     const titulo = $('<h5>').addClass('card-title').text(tituloIngresso);
     const quantidade = $('<h5>').addClass('card-text').text(`Quantidade: ${quantidadeIngresso}`);
@@ -401,7 +416,7 @@ function criarCardIngresso(e) {
     $('#valorTotalIngresso').val('R$ 0,00');
 }
 
-
+// Função para criação do Modal/Pop up para adicionar ingressos
 function formatarModalIngresso() {
     const modal = $('<div>').addClass('modal fade').attr({
         'id': 'modalIngresso',
@@ -550,6 +565,9 @@ function formatarSecaoIngressos() {
     return section;
 }
 
+
+
+// ---------------------------Criação do botão Final de salvar (falta conexão com os dados posteriormente)-------------------------------------
 function formatarBotaoSalvar() {
     let divBotao = $('<section>').addClass('d-grid gap-2 col-2 mx-auto');
     let botaoLogin = $('<button>').attr({
@@ -560,7 +578,9 @@ function formatarBotaoSalvar() {
     return divBotao.append(botaoLogin)
 }
 
-// Função principal para carregar o conteúdo na página
+
+
+//--------------------------- Função principal para carregar o conteúdo na página -------------------------------------------------------------
 function carregarPaginaCriarEvento() {
     let main = $('#main-content');
     if (main.length > 0) {
@@ -576,7 +596,7 @@ function carregarPaginaCriarEvento() {
     configurarTodasAsMascaras();
 }
 
-// Quando o documento estiver pronto, execute a função para carregar o conteúdo
+//-------------------------------- Quando o documento estiver pronto, execute a função para carregar o conteúdo --------------------------------
 $(document).ready(function () {
     carregarPaginaCriarEvento();
 
