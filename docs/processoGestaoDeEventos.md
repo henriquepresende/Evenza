@@ -85,15 +85,18 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![Atividade: Visualizar seus Eventos](images/PrototipoTelaMeusEventos.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Campo          | Tipo   | Restrições principais             |**Valor default** |
+| -------------- | ------ | --------------------------------- |------------------|
+| Imagem         | Imagem | `.png/.jpg/.jpeg`, máx. 5 MB      | Placeholder genérico|
+| Nome           | Texto  | Obrigatório, até 100 caracteres   |                  | 
+| Data           | Data   | Obrigatório, formato `dd/mm/yyyy` |                  |
+| Status         | Texto  | “Ativo” ou "Em Andamento"         | Ativo            | 
+| Card do evento | Card   | Clicável, abre detalhes do evento |                  |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Comando        | Destino            |**Tipo**          |
+| -------------- | ------------------ |------------------|
+| Card do evento | Página de detalhes |  default/link             |
+
 
 **Visualizar Sumário Executivo**
 
