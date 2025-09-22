@@ -3,7 +3,7 @@
 _Apresente aqui o nome e as oportunidades de melhoria para o processo 3. 
 Em seguida, apresente o modelo do processo 3, descrito no padrão BPMN._
 
-![BPMN Compra/Venda Ingressos](docs/images/BPMNCompraVenda.png)
+![BPMN Compra/Venda Ingressos](images/BPMNCompraVenda.png)
 
 
 #### Detalhamento das atividades
@@ -39,7 +39,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Criar Ingresso**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -58,7 +58,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Excluir Ingresso**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoExcluirIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoExcluirIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -72,7 +72,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Editar Ingresso**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -86,7 +86,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Vendas**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoSumarioExecutivo.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoSumarioExecutivo.png)
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
@@ -95,7 +95,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Evento**
 
-![BPMN Compra/Venda Ingressos](docs/images/detalhesEvento.png)
+![BPMN Compra/Venda Ingressos](images/detalhesEvento.png)
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---               |
@@ -109,7 +109,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Selecionar Ingressos**
 
-![BPMN Compra/Venda Ingressos](docs/images/detalhesEvento.png)
+![BPMN Compra/Venda Ingressos](images/detalhesEvento.png)
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---               |
@@ -123,7 +123,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Confirmar Carrinho**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -137,7 +137,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Confirmar Dados**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -151,7 +151,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Realizar Pagamento**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -165,7 +165,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Fazer Download**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -179,7 +179,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Ingresso**
 
-![BPMN Compra/Venda Ingressos](docs/images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
