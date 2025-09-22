@@ -151,7 +151,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Realizar Pagamento**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaPagamentoPIX.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
