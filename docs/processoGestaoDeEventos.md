@@ -102,43 +102,53 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![Atividade: Visualizar Sumário Executivo](images/PrototipoSumarioExecutivo.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Editar Evento | Início Atividade Editar Evento  | (default/cancel/  ) |
+| Excluir Evento | Início Atividade Excluir evento   |                   |
 
 **Editar Evento**
 
-![Atividade: Visualizar Sumário Executivo](images/PrototipoCriarEvento.png)
+![Atividade: Editar Evento](images/PrototipoCriarEvento.png)
+
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do Local | Caixa de Texto  |                |                   |
+| CEP | Caixa de Texto  |                |                   |
+| Endereço | Caixa de Texto  |                |                   |
+| Número | Caixa de Texto  |                |                   |
+| Complemento | Caixa de Texto  |                |                   |
+| Bairro | Caixa de Texto  |                |                   |
+| Cidade | Caixa de Texto  |                |                   |
+| Estado | Seleção Única  |                |   Estado           |
+| ---             | ---              | ---            | ---               |
+| Nome do Evento | Caixa de Texto  |                |                   |
+| Capa do Evento | Imagem  |                |                   |
+| Categoria | Seleção Única  |                |                   |
+| ---             | ---              | ---            | ---               |
+| Descrição Evento | Área de Texto  |                |                   |
+| ---             | ---              | ---            | ---               |
+| Data Início | Data  |                |                   |
+| Horário Início | Hora  |                |                   |
+| Data Fim | Data  |                |                   |
+| Horário Fim | Hora  |                |                   |
+
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| + Ingresso | Adicionar Ingresso  | (default/cancel/  ) |
+|   Salvar       |  Conclusão atividade criar evento      |                   |
 
 **Excluir Evento**
 
-![Atividade: Visualizar Sumário Executivo](images/PrototipoExcluirEvento.png)
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+![Atividade: Excluir Evento](images/PrototipoExcluirEvento.png)
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Excluir              | Atividade de exclusão de evento | default         |
+| Sair                 | Voltar a tela de sumário executivo | default         |
 
 **Criar Novo Evento**
 
@@ -146,10 +156,28 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do Local | Caixa de Texto  |                |                   |
+| CEP | Caixa de Texto  |                |                   |
+| Endereço | Caixa de Texto  |                |                   |
+| Número | Caixa de Texto  |                |                   |
+| Complemento | Caixa de Texto  |                |                   |
+| Bairro | Caixa de Texto  |                |                   |
+| Cidade | Caixa de Texto  |                |                   |
+| Estado | Seleção Única  |                |   Estado           |
+| ---             | ---              | ---            | ---               |
+| Nome do Evento | Caixa de Texto  |                |                   |
+| Capa do Evento | Imagem  |                |                   |
+| Categoria | Seleção Única  |                |                   |
+| ---             | ---              | ---            | ---               |
+| Descrição Evento | Área de Texto  |                |                   |
+| ---             | ---              | ---            | ---               |
+| Data Início | Data  |                |                   |
+| Horário Início | Hora  |                |                   |
+| Data Fim | Data  |                |                   |
+| Horário Fim | Hora  |                |                   |
+
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| + Ingresso | Adicionar Ingresso  | (default/cancel/  ) |
+|   Salvar       |  Conclusão atividade criar evento      |                   |

@@ -57,11 +57,6 @@ Nosso primeiro processo será a gestão de usuários. Contará com telas de Logi
 
 ![Protótipo de Tela Excluir Usuario](images/PrototipoTelaExcluirConta.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| Excluir         | Botão            |                |                   |
-| Sair            | Botão            |                |
-
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
 | Excluir              | Atividade de exclusão de usuário | default         |
