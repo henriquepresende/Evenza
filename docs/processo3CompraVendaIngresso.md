@@ -123,7 +123,9 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Confirmar Carrinho**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoCarrinho.png)
+
+![BPMN Compra/Venda Ingressos](images/PrototipoCarrinho2.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -137,7 +139,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Confirmar Dados**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoConfirmarDados.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -165,7 +167,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Fazer Download**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoDownloadIngresso.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -179,7 +181,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Ingresso**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+![BPMN Compra/Venda Ingressos](images/PrototipoMeusIngressos.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
