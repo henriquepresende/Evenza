@@ -35,8 +35,7 @@ body {
 
 #imagem-lateral {
     position: relative;
-    overflow: hidden;
-
+    overflow: hidden;   
      background-color: #142031;
     display: flex;
     flex-direction: column;
@@ -144,4 +143,5 @@ a:hover {
     font-size: 0.9em;
     margin: 5px 0 0;
     display: block;
+    
 }
