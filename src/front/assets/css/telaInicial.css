@@ -1,3 +1,31 @@
+
+/* Adicione este código ao final de telaInicial.css */
+
+/* 1. Torna a barra de navegação o ponto de referência para o posicionamento */
+.navbar .container-fluid {
+    position: relative;
+}
+
+/* 2. Estilo para centralizar a barra de pesquisa em telas grandes (desktops) */
+#pesquisa {
+    position: absolute; /* Remove a barra do fluxo normal da página */
+    left: 50%; /* Move o início da barra para o centro da tela */
+    transform: translateX(-50%); /* Puxa a barra 50% da sua PRÓPRIA largura para a esquerda, centralizando-a perfeitamente */
+    width: 40%; /* Define uma largura para a barra não ficar muito pequena ou grande */
+    max-width: 500px; /* Garante que a barra não fique excessivamente larga em telas gigantes */
+}
+
+/* 3. Media Query para telas pequenas (celulares e tablets) */
+/* Quando a tela for menor que 992px (ponto de quebra padrão do Bootstrap para 'lg') */
+@media (max-width: 991.98px) {
+    #pesquisa {
+        /* Devolve a barra de pesquisa ao seu estado normal para que ela se empilhe corretamente no menu "hambúrguer" */
+        position: static;
+        transform: none;
+        width: 100%; /* Ocupa a largura total dentro do menu mobile */
+        margin: 10px 0; /* Adiciona um espaçamento vertical no menu mobile */
+    }
+}
 /* --- ESTILOS GERAIS DAS SEÇÕES --- */
 .section-header {
     display: flex;
@@ -73,6 +101,7 @@
     margin-bottom: 50px;
     position: relative; /* Necessário para os botões de navegação do Swiper */
 }
+
 
 .event-card {
     border-radius: 8px;
