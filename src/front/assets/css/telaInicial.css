@@ -1,0 +1,176 @@
+
+/* Adicione este código ao final de telaInicial.css */
+
+/* 1. Torna a barra de navegação o ponto de referência para o posicionamento */
+.navbar .container-fluid {
+    position: relative;
+}
+
+/* 2. Estilo para centralizar a barra de pesquisa em telas grandes (desktops) */
+#pesquisa {
+    position: absolute; /* Remove a barra do fluxo normal da página */
+    left: 50%; /* Move o início da barra para o centro da tela */
+    transform: translateX(-50%); /* Puxa a barra 50% da sua PRÓPRIA largura para a esquerda, centralizando-a perfeitamente */
+    width: 40%; /* Define uma largura para a barra não ficar muito pequena ou grande */
+    max-width: 500px; /* Garante que a barra não fique excessivamente larga em telas gigantes */
+}
+
+/* 3. Media Query para telas pequenas (celulares e tablets) */
+/* Quando a tela for menor que 992px (ponto de quebra padrão do Bootstrap para 'lg') */
+@media (max-width: 991.98px) {
+    #pesquisa {
+        /* Devolve a barra de pesquisa ao seu estado normal para que ela se empilhe corretamente no menu "hambúrguer" */
+        position: static;
+        transform: none;
+        width: 100%; /* Ocupa a largura total dentro do menu mobile */
+        margin: 10px 0; /* Adiciona um espaçamento vertical no menu mobile */
+    }
+}
+/* --- ESTILOS GERAIS DAS SEÇÕES --- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+}
+
+.view-all-link {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 600;
+}
+
+/* --- SEÇÃO DE COLEÇÕES (ÍCONES) --- */
+.collections-section {
+    margin-bottom: 50px;
+    margin-top: 50px; /* Adiciona espaço após o carousel principal */
+}
+
+.category-grid {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none; /* Firefox */
+    justify-content: center;
+}
+.category-grid::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #555;
+    width: 110px;
+    height: 90px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    flex-shrink: 0;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.category-item:hover {
+    background-color: #f0f0f0;
+    border-color: #ccc;
+}
+
+.category-item i {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.category-item span {
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* --- SEÇÃO DE EVENTOS (CARDS) --- */
+.event-section {
+    margin-bottom: 50px;
+    position: relative; /* Necessário para os botões de navegação do Swiper */
+}
+
+
+.event-card {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 280px; /* Largura fixa para cada card */
+    flex-shrink: 0;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.event-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.event-card .info {
+    padding: 15px;
+}
+
+.event-card h3 {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.event-card p {
+    font-size: 14px;
+    color: #777;
+    margin: 0;
+}
+
+/* Estilos para os carrosséis do Swiper */
+.event-carousel-1, .event-carousel-2 {
+    width: 100%;
+    height: auto;
+    padding: 0 40px; /* Adiciona espaço nas laterais para os botões */
+    box-sizing: border-box;
+    margin: 0 -40px; /* Compensa o padding para alinhar com o container */
+}
+
+/* Estilo dos botões do Swiper */
+.event-section .swiper-button-next,
+.event-section .swiper-button-prev {
+    color: #007bff;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+.event-section .swiper-button-next::after,
+.event-section .swiper-button-prev::after {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.event-section .swiper-button-prev {
+    left: 0;
+}
+.event-section .swiper-button-next {
+    right: 0;
+}
