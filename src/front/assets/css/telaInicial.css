@@ -59,6 +59,7 @@
     overflow-x: auto;
     padding-bottom: 10px;
     scrollbar-width: none; /* Firefox */
+    justify-content: center;
 }
 .category-grid::-webkit-scrollbar {
     display: none; /* Chrome, Safari */
