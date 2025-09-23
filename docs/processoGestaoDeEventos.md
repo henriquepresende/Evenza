@@ -178,3 +178,65 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 | + Ingresso | Adicionar Ingresso  | (default/cancel/  ) |
 |   Salvar       |  Conclusão atividade criar evento      |                   |
+
+
+**Atividade Criar Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+| ***Exemplo:***  |                  |                |                   |
+| login           | Caixa de Texto   | formato de e-mail |                |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+
+| **Comandos**         |  **Destino**                   | **Tipo** |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
+| ***Exemplo:***       |                                |                   |
+| entrar               | Fim do Processo 1              | default           |
+| cadastrar            | Início do proceso de cadastro  |                   |
+
+
+**Atividade Excluir Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoExcluirIngresso.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Atividade Editar Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Atividade Visualizar Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoCriarEvento.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |

@@ -1,7 +1,6 @@
 ### 3.3.3 Processo 3 – Compra/Venda ingressos
 
-_Apresente aqui o nome e as oportunidades de melhoria para o processo 3. 
-Em seguida, apresente o modelo do processo 3, descrito no padrão BPMN._
+
 
 ![BPMN Compra/Venda Ingressos](images/BPMNCompraVenda.png)
 
@@ -83,15 +82,6 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
-
-**Atividade Visualizar Vendas**
-
-![BPMN Compra/Venda Ingressos](images/PrototipoSumarioExecutivo.png)
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| Editar Evento | Início Atividade Editar Evento  | (default/cancel/  ) |
-| Excluir Evento | Início Atividade Excluir evento   |                   |                |
 
 **Atividade Visualizar Evento**
 
