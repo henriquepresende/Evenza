@@ -1,4 +1,7 @@
 
+body {
+   /* Fundo cinza-azulado claro da referência */
+}
 /* Adicione este código ao final de telaInicial.css */
 
 /* 1. Torna a barra de navegação o ponto de referência para o posicionamento */
@@ -97,66 +100,85 @@
 }
 
 
-/* --- SEÇÃO DE EVENTOS (CARDS) --- */
+/* --- SEÇÃO DE EVENTOS (CARDS) - NOVO ESTILO --- */
 .event-section {
-    margin-bottom: 50px;
-    position: relative; /* Necessário para os botões de navegação do Swiper */
+    margin-bottom: 60px; /* Aumenta o espaço entre as seções */
+    position: relative;
 }
 
+.section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #343a40; /* Cor mais escura para o título */
+    text-transform: uppercase;
+}
 
+/* O card em si não tem mais fundo nem sombra */
 .event-card {
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
-    width: 280px; /* Largura fixa para cada card */
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    width: 290px; /* Leve ajuste na largura */
     flex-shrink: 0;
 }
 
-.event-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-}
-
+/* A imagem agora tem as bordas arredondadas */
 .event-card img {
     width: 100%;
-    height: 150px;
+    height: 290px; /* Imagens maiores e quadradas */
     object-fit: cover;
+    border-radius: 12px; /* Bordas arredondadas */
+    border: 1px solid rgba(0,0,0,0.05);
 }
 
+/* Ajusta o espaçamento da área de texto */
 .event-card .info {
-    padding: 15px;
+    padding: 15px 5px; /* Menos padding lateral */
 }
 
+/* Estilo do Título do Evento */
 .event-card h3 {
-    font-size: 18px;
-    margin: 0 0 10px 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 16px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    white-space: normal; /* Permite quebra de linha se o título for grande */
 }
 
+/* Remove a margem padrão dos parágrafos */
 .event-card p {
-    font-size: 14px;
-    color: #777;
     margin: 0;
+    text-transform: uppercase;
 }
 
-/* Estilos para os carrosséis do Swiper */
+/* Estilo da Data/Hora */
+.event-card .event-details {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6c757d; /* Cinza médio */
+    margin-bottom: 4px;
+}
+
+/* Estilo da Localização */
+.event-card .event-location {
+    font-size: 12px;
+    color: #adb5bd; /* Cinza claro */
+}
+
+/* Estilos para os carrosséis do Swiper - sem alterações */
 .event-carousel-1, .event-carousel-2 {
     width: 100%;
     height: auto;
-    padding: 0 40px; /* Adiciona espaço nas laterais para os botões */
+    padding: 0 40px; 
     box-sizing: border-box;
-    margin: 0 -40px; /* Compensa o padding para alinhar com o container */
+    margin: 0 -40px;
 }
 
-/* Estilo dos botões do Swiper */
+/* Estilo dos botões do Swiper - sem alterações */
 .event-section .swiper-button-next,
 .event-section .swiper-button-prev {
     color: #007bff;
-    background-color: rgba(255, 255, 255, 0.9);
     border-radius: 50%;
     width: 40px;
     height: 40px;
@@ -167,7 +189,6 @@
     font-size: 18px;
     font-weight: bold;
 }
-
 .event-section .swiper-button-prev {
     left: 0;
 }
