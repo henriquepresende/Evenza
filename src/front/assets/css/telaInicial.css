@@ -1,32 +1,24 @@
 
-/* Adicione este código ao final de telaInicial.css */
-
-/* 1. Torna a barra de navegação o ponto de referência para o posicionamento */
 .navbar .container-fluid {
     position: relative;
 }
 
-/* 2. Estilo para centralizar a barra de pesquisa em telas grandes (desktops) */
 #pesquisa {
-    position: absolute; /* Remove a barra do fluxo normal da página */
-    left: 50%; /* Move o início da barra para o centro da tela */
-    transform: translateX(-50%); /* Puxa a barra 50% da sua PRÓPRIA largura para a esquerda, centralizando-a perfeitamente */
-    width: 40%; /* Define uma largura para a barra não ficar muito pequena ou grande */
-    max-width: 500px; /* Garante que a barra não fique excessivamente larga em telas gigantes */
+    position: absolute; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%; 
+    max-width: 500px; 
 }
 
-/* 3. Media Query para telas pequenas (celulares e tablets) */
-/* Quando a tela for menor que 992px (ponto de quebra padrão do Bootstrap para 'lg') */
 @media (max-width: 991.98px) {
     #pesquisa {
-        /* Devolve a barra de pesquisa ao seu estado normal para que ela se empilhe corretamente no menu "hambúrguer" */
         position: static;
         transform: none;
-        width: 100%; /* Ocupa a largura total dentro do menu mobile */
-        margin: 10px 0; /* Adiciona um espaçamento vertical no menu mobile */
+        width: 100%; 
+        margin: 10px 0; 
     }
 }
-/* --- ESTILOS GERAIS DAS SEÇÕES --- */
 .section-header {
     display: flex;
     justify-content: space-between;
@@ -47,10 +39,9 @@
     font-weight: 600;
 }
 
-/* --- SEÇÃO DE COLEÇÕES (ÍCONES) --- */
 .collections-section {
     margin-bottom: 50px;
-    margin-top: 50px; /* Adiciona espaço após o carousel principal */
+    margin-top: 50px;
 }
 
 .category-grid {
@@ -58,11 +49,11 @@
     gap: 15px;
     overflow-x: auto;
     padding-bottom: 10px;
-    scrollbar-width: none; /* Firefox */
+    scrollbar-width: none;
     justify-content: center;
 }
 .category-grid::-webkit-scrollbar {
-    display: none; /* Chrome, Safari */
+    display: none;
 }
 
 .category-item {
@@ -97,73 +88,66 @@
 }
 
 
-/* --- SEÇÃO DE EVENTOS (CARDS) - NOVO ESTILO --- */
 .event-section {
-    margin-bottom: 60px; /* Aumenta o espaço entre as seções */
+    margin-bottom: 60px;
     position: relative;
 }
 
 .section-header h2 {
     font-size: 22px;
     font-weight: 700;
-    color: #343a40; /* Cor mais escura para o título */
+    color: #343a40; 
     text-transform: uppercase;
 }
 
-/* O card em si não tem mais fundo nem sombra */
 .event-card {
     background-color: transparent;
     box-shadow: none;
     border-radius: 0;
-    width: 290px; /* Leve ajuste na largura */
+    width: 290px; 
     flex-shrink: 0;
 }
 
-/* A imagem agora tem as bordas arredondadas */
+
 .event-card img {
     width: 100%;
-    height: 290px; /* Imagens maiores e quadradas */
+    height: 290px;
     object-fit: cover;
-    border-radius: 12px; /* Bordas arredondadas */
+    border-radius: 12px;
     border: 1px solid rgba(0,0,0,0.05);
 }
 
-/* Ajusta o espaçamento da área de texto */
 .event-card .info {
-    padding: 15px 5px; /* Menos padding lateral */
+    padding: 15px 5px; 
 }
 
-/* Estilo do Título do Evento */
 .event-card h3 {
     font-size: 16px;
     font-weight: 700;
     color: #212529;
     margin-bottom: 8px;
     text-transform: uppercase;
-    white-space: normal; /* Permite quebra de linha se o título for grande */
+    white-space: normal; 
 }
 
-/* Remove a margem padrão dos parágrafos */
+
 .event-card p {
     margin: 0;
     text-transform: uppercase;
 }
 
-/* Estilo da Data/Hora */
 .event-card .event-details {
     font-size: 14px;
     font-weight: 700;
-    color: #6c757d; /* Cinza médio */
+    color: #6c757d;
     margin-bottom: 4px;
 }
 
-/* Estilo da Localização */
 .event-card .event-location {
     font-size: 12px;
-    color: #adb5bd; /* Cinza claro */
+    color: #adb5bd;
 }
 
-/* Estilos para os carrosséis do Swiper - sem alterações */
 .event-carousel-1, .event-carousel-2 {
     width: 100%;
     height: auto;
@@ -172,7 +156,6 @@
     margin: 0 -40px;
 }
 
-/* Estilo dos botões do Swiper - sem alterações */
 .event-section .swiper-button-next,
 .event-section .swiper-button-prev {
     color: #007bff;
