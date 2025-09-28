@@ -44,11 +44,13 @@
     box-shadow: 0 2px 2px rgba(17, 112, 183, 0.4);
 }
 
+#ao-vivo,
 #mapa,
 #carrinho {
     margin-right: 16px;
 }
 
+#ao-vivo,
 #mapa,
 #user,
 #carrinho {
@@ -57,11 +59,13 @@
     border-radius: 16px;
 }
 
+#ao-vivo:hover,
 #mapa:hover,
 #carrinho:hover {
     background-color: #f5f5f5;
 }
 
+#ao-vivo i,
 #mapa i,
 #user i,
 #carrinho i {

@@ -1,24 +1,5 @@
 
-.navbar .container-fluid {
-    position: relative;
-}
 
-#pesquisa {
-    position: absolute; 
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40%; 
-    max-width: 500px; 
-}
-
-@media (max-width: 991.98px) {
-    #pesquisa {
-        position: static;
-        transform: none;
-        width: 100%; 
-        margin: 10px 0; 
-    }
-}
 .section-header {
     display: flex;
     justify-content: space-between;
