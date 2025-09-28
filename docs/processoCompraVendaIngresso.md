@@ -1,6 +1,6 @@
 ### 3.3.3 Processo 3 – Compra/Venda ingressos
 
-
+No processo de compra e venda de ingressos, projetamos um sistema para que ele seja o mais intuitivo e transparente possível. Nosso objetivo é tornar a experiência mais fácil para o usuário, com poucas etapas necessárias, diferente de algumas plataformas do ramo que têm muita burocracia exigem diversas informações e confirmações do usuário. 
 
 ![BPMN Compra/Venda Ingressos](images/BPMNCompraVenda.png)
 
@@ -133,13 +133,15 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Valor da Compra | Número  |                |                   |
+| Valor Total |  Número  |                |                   |
+| Nome completo |  Caixa de texto  |                |                   |
+| E-mail |  Caixa de Texto  |                |                   |
+| CPF |  Caixa de Texto  |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Ir para o Pagamento | Início atividade Realizar Pagamento  |                |                   |
 
 **Atividade Realizar Pagamento**
 
@@ -148,7 +150,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |

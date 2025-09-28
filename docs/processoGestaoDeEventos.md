@@ -53,7 +53,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Botão Card] | Página de Descrição do Evento  | (default/cancel/  ) |
 
 
-**Detalhes do Evento**
+**Atividade Visualizar um Evento**
 
 ![Protipo da tela "Detalhes do evento"](images/detalhesEvento.png)
 
@@ -99,6 +99,16 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![Atividade: Visualizar Sumário Executivo](images/PrototipoSumarioExecutivo.png)
 
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Título do Evento | Caixa de Texto  |                |                   |
+| Data do Evento  |  Caixa de Texto   |                |                   |
+| Endereço Evento  |  Caixa de Texto   |                |                   |
+| Status do Evento  |  Caixa de Texto   |                |                   |
+| Visualizações a página do Evento  |  Número   |                |                   |
+| Total arrecadado pelo Evento  |  Número   |                |                   |
+| Total a receber pelo Evento  |  Número   |                |                   |
+| Gráfico de Vendas de Ingresso  |  Tabela   |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
@@ -127,10 +137,10 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---             | ---              | ---            | ---               |
 | Descrição Evento | Área de Texto  |                |                   |
 | ---             | ---              | ---            | ---               |
-| Data Início | Data  |                |                   |
-| Horário Início | Hora  |                |                   |
-| Data Fim | Data  |                |                   |
-| Horário Fim | Hora  |                |                   |
+| Data Início | Data  |  presente ou futuro  |                   |
+| Horário Início | Hora  | presente ou futuro  |                   |
+| Data Fim | Data  | presente ou futuro  |                   |
+| Horário Fim | Hora  |   presente ou futuro  |                   |
 
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
@@ -168,10 +178,10 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---             | ---              | ---            | ---               |
 | Descrição Evento | Área de Texto  |                |                   |
 | ---             | ---              | ---            | ---               |
-| Data Início | Data  |                |                   |
-| Horário Início | Hora  |                |                   |
-| Data Fim | Data  |                |                   |
-| Horário Fim | Hora  |                |                   |
+| Data Início | Data  | presente ou futuro  |                   |
+| Horário Início | Hora  |  presente ou futuro  |                   |
+| Data Fim | Data  |  presente ou futuro   |                   |
+| Horário Fim | Hora  |  presente ou futuro    |                   |
 
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
@@ -186,17 +196,19 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| Título ingresso | Caixa de Texto  |                |                   |
+| Quantidade Ingressos | Numero   | maior que zero |                |
+| Preço Ingresso | Numero   | maior que zero |                |
+| Preço Ingresso mais taxa | Numero   |          |                |
+| Data Início | Data   | presente ou futuro |                |
+| Horário início | Hora   | presente ou futuro |                |
+| Data Fim | Data   | presente ou futuro |                |
+| Horário Fim | Hora   | presente ou futuro |                |
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
+| Salvar Ingresso   | Fim processo criação ingresso   | default           |
+| Cancelar            | Fim processo criar ingresso  |                   |
 
 
 **Atividade Excluir Ingresso**
@@ -205,13 +217,13 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Título ingresso | Caixa de texto  |                |                   |
+| Quantidade Ingresso | Número |                |                   |
+| Preço Ingresso | Número |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Excluir ingresso | Fim atividade excluir ingresso  | (default/cancel/  ) |
 
 **Atividade Editar Ingresso**
 
@@ -219,13 +231,19 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Título ingresso | Caixa de Texto  |                |                   |
+| Quantidade Ingressos | Numero   | maior que zero |                |
+| Preço Ingresso | Numero   | maior que zero |                |
+| Preço Ingresso mais taxa | Numero   |          |                |
+| Data Início | Data   | presente ou futuro |                |
+| Horário início | Hora   | presente ou futuro |                |
+| Data Fim | Data   | presente ou futuro |                |
+| Horário Fim | Hora   | presente ou futuro |                |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+| **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Salvar Ingresso   | Fim processo criação ingresso   | default           |
+| Cancelar            | Fim processo criar ingresso  |                   |
 
 **Atividade Visualizar Ingresso**
 
@@ -233,10 +251,10 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Título ingresso | Caixa de texto  |                |                   |
+| Quantidade Ingresso | Número |                |                   |
+| Preço Ingresso | Número |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Excluir ingresso | Fim atividade excluir ingresso  | (default/cancel/  ) |
