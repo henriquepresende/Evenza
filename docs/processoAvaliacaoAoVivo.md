@@ -1,0 +1,126 @@
+### 3.3.4 Processo 4 – Avaliação ao Vivo
+
+Um dos diferencias da nossa aplicação, a avaliação ao vivo tem como objetivo tornar a experiência do usuário mais interativa. Funcionará da seguinte forma, a partir do momento que o evento começar (baseado no seu horário cadastrado), será disponibilizada uma aba de comentários para que os usuários que já estiverem no evento ou tenham vontade de ir, possam trocar informações sobre o evento, seja o estado atual dele ou suas expectativas para tal.
+
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/BPMNAvaliacaoAoVivo.png)
+
+
+#### Detalhamento das atividades
+
+_Descreva aqui cada uma das propriedades das atividades do processo 4. 
+Devem estar relacionadas com o modelo de processo apresentado anteriormente._
+
+_Os tipos de dados a serem utilizados são:_
+
+_* **Área de texto** - campo texto de múltiplas linhas_
+
+_* **Caixa de texto** - campo texto de uma linha_
+
+_* **Número** - campo numérico_
+
+_* **Data** - campo do tipo data (dd-mm-aaaa)_
+
+_* **Hora** - campo do tipo hora (hh:mm:ss)_
+
+_* **Data e Hora** - campo do tipo data e hora (dd-mm-aaaa, hh:mm:ss)_
+
+_* **Imagem** - campo contendo uma imagem_
+
+_* **Seleção única** - campo com várias opções de valores que são mutuamente exclusivas (tradicional radio button ou combobox)_
+
+_* **Seleção múltipla** - campo com várias opções que podem ser selecionadas mutuamente (tradicional checkbox ou listbox)_
+
+_* **Arquivo** - campo de upload de documento_
+
+_* **Link** - campo que armazena uma URL_
+
+_* **Tabela** - campo formado por uma matriz de valores_
+
+**Atividade Visualizar Todos Eventos**
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+| ***Exemplo:***  |                  |                |                   |
+| login           | Caixa de Texto   | formato de e-mail |                |
+| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+
+| **Comandos**         |  **Destino**                   | **Tipo** |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
+| ***Exemplo:***       |                                |                   |
+| entrar               | Fim do Processo 1              | default           |
+| cadastrar            | Início do proceso de cadastro  |                   |
+
+
+**Atividade Visualizar Eventos ao Vivo**
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Atividade Visualizar Comentários de um Evento**
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Atividade Escrever um Comentário**
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Atividade Responder um Comentário**
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Atividade Editar um Comentário**
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
+
+**Atividade Deletar um Comentário**
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
