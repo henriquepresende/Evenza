@@ -1,7 +1,7 @@
-.card {
+.cartao-compra {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: center; /* mantém título e QR centralizados */
     width: 100%;
     max-width: 500px;
     margin: 30px auto;
@@ -10,35 +10,61 @@
     padding: 20px;
 }
 
-.card h3 {
+/* título sempre centralizado */
+.titulo-compra {
     font-family: "Montserrat";
     font-weight: 700;
     font-size: 1.5em;
     color: #1F4061;
     margin-bottom: 30px;
+    text-align: center;
 }
 
-.card p {
+/* centraliza só o QR */
+.qrcode-centro {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.qrcode-img {
+    max-width: 200px;
+}
+
+.dados-evento,
+.acoes-ingresso {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+
+.dados-evento p,
+.acoes-ingresso p {
     font-family: "Montserrat";
     font-weight: 400;
     font-size: 1em;
-    color: #1F4061;
-    margin: 5px 0;
+    color: black; 
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
 }
 
-.card p strong {
+
+.dados-evento p strong {
     font-weight: 600;
     font-size: 1.1em;
-    color: #1F4061;
+    color: black;
+    margin-right: 5px;
 }
 
 
-.card .fa-envelope,
-.card .fa-file-pdf {
+.acoes-ingresso p i,
+.dados-evento p i {
     margin-right: 8px;
 }
 
-.card .btn-link {
+
+.link-voltar {
     font-family: "Montserrat";
     font-weight: 600;
     font-size: 1em;
@@ -46,10 +72,7 @@
     text-decoration: none;
 }
 
-.card .btn-link:hover {
+.link-voltar:hover {
     color: #09508f;
     text-decoration: underline;
 }
-
-
-
