@@ -169,15 +169,12 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![BPMN Compra/Venda Ingressos](images/PrototipoDownloadIngresso.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do botão/link             | Destino                                                    | Tipo             |
+| ------------------------------ | ---------------------------------------------------------- | ---------------- |
+| Enviar por e-mail         | Aciona processo de envio do ingresso por e-mail cadastrado | default          |
+| Baixar ingresso (PDF)      | Faz download do ingresso em formato PDF                    | default          |
+| Voltar para Minhas Compras | Redireciona para a página “Minhas Compras”                 | cancel/navegação |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
 
 **Atividade Visualizar Ingresso**
 
