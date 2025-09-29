@@ -9,7 +9,7 @@
     padding: 20px;
 }
 
-.container h1{
+.container h1 {
     font-family: "Montserrat";
     font-weight: 700;
     font-size: 1.5em;
@@ -17,7 +17,7 @@
     margin-bottom: 30px;
 }
 
-.informacoes-ingresso{
+.informacoes-ingresso {
     width: 85%;
     margin: 0 auto;
     padding: 0;
@@ -33,14 +33,14 @@
     margin-bottom: 20px;
 }
 
-#valor-ingressos div h3{
+#valor-ingressos div h3 {
     font-family: "Montserrat";
     font-weight: 600;
     font-size: 1.2em;
     color: #1F4061;
 }
 
-#valor-ingressos div p{
+#valor-ingressos div p {
     font-family: "Montserrat";
     font-weight: 400;
     font-size: 1.0em;
@@ -83,14 +83,100 @@
 
 
 
-button {
+#botao-pagamento {
     background-color: #1F4061 !important;
     border-radius: 10px !important;
     transition: background-color 0.3s ease !important;
     color: white !important;
     margin-bottom: 20px;
+    padding: 4px 10px;
 }
 
-button:hover {
+#botao-pagamento:hover {
+    background-color: #09508f !important;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#img-qrcode {
+    width: 260px;
+    margin: 0 auto;
+}
+
+
+.copy-text-box {
+    display: flex;
+    align-items: center;
+    /* Alinha verticalmente os itens */
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: #f5f5f5;
+    width: 100%;
+    margin-top: 15px;
+    /* Espaçamento */
+}
+
+.copy-text-box input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: #333;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    height: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.copy-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 0 0 10px;
+    font-size: 1.1rem;
+    color: #555;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.copy-btn:hover {
+    color: #007bff;
+}
+
+.copy-btn:active {
+    transform: scale(0.9);
+}
+
+#modalConfirmarCompraLabel {
+    font-family: "Montserrat";
+    font-weight: 700;
+    font-size: 1.4em;
+    color: #1F4061;
+}
+
+.modal-body p {
+    font-family: "Montserrat";
+    font-weight: 500;
+    font-size: 1.0em;
+    color: #1F4061;
+}
+
+.compra {
+    background-color: #1F4061 !important;
+    border-radius: 10px !important;
+    transition: background-color 0.3s ease !important;
+    color: white !important;
+    margin-bottom: 20px;
+    padding: 4px 10px;
+}
+
+.compra:hover {
     background-color: #09508f !important;
 }
