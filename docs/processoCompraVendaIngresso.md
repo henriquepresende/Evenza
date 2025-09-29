@@ -102,13 +102,13 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| [Nome do campo] | [tipo de dados]  |                |                   |
+| [QR code     ] | [Imagem ]  |                |                   |
+
 
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+| [Copiar e colar chave] | Tranferir um codigo para area de transferencia  | (default/cancel/  ) |
 |                      |                                |                   |
 
 **Atividade Fazer Download**
