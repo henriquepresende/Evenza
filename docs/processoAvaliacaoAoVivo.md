@@ -67,6 +67,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Comentários de um Evento**
 
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
+
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | [Nome do campo] | [tipo de dados]  |                |                   |
@@ -78,6 +80,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 |                      |                                |                   |
 
 **Atividade Escrever um Comentário**
+
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -91,6 +95,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Responder um Comentário**
 
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
+
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | [Nome do campo] | [tipo de dados]  |                |                   |
@@ -103,6 +109,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Editar um Comentário**
 
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoResponderComentario.png)
+
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | [Nome do campo] | [tipo de dados]  |                |                   |
@@ -114,6 +122,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 |                      |                                |                   |
 
 **Atividade Deletar um Comentário**
+
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirEditarComentario.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
