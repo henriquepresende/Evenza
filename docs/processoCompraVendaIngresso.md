@@ -81,11 +81,12 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---             | ---              | ---            | ---               |
 | [Card Carrinho] | [Área de texto]  |   Estar logado             |  tela de voltar pra Login                 |
 | [Card de Não Logado]             |  [Área de texto]                | Não estar logado               |                   |
+| Subtotal Compra             |  Caixa de Texto               |             |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
 | [Finalizar Pedido] | Atividade de Finalizar o Pedido  | (default/cancel/  ) |
-| [Adicionar mais unidades do produto]                    | Atividade de acrescentar produto                               |  (default/cancel/   )                 |
+| [Adicionar mais unidades do produto]                    | Atividade de acrescentar produto                               |  (default/cancel/   )              |
 | [Retirar unidades do produto] | Atividade de retirar um produto  | (default/cancel/  ) |
 | [Excluir ] | Atividade de excluir o Pedido  | (default/cancel/  ) |
 | [Salvar para mais tarde] | Atividade de Salvar para mais tarde | (default/cancel/  ) |
@@ -129,7 +130,13 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![BPMN Compra/Venda Ingressos](images/PrototipoDownloadIngresso.png)
 
-| Nome do botão/link             | Destino                                                    | Tipo             |
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Nome Do Evento | Area de texto  |                |                   |
+| Data do Evento   |        Data           |                |                   |
+| Localização do Evento   |        Caixa de Texto           |                |                   |
+
+| Comandos            | Destino                                                    | Tipo             |
 | ------------------------------ | ---------------------------------------------------------- | ---------------- |
 | Enviar por e-mail         | Aciona processo de envio do ingresso por e-mail cadastrado | default          |
 | Baixar ingresso (PDF)      | Faz download do ingresso em formato PDF                    | default          |
