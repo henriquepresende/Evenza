@@ -114,11 +114,6 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Status         | Texto  | “Ativo” ou "Em Andamento"         | Ativo            | 
 | Card do evento | Card   | Clicável, abre detalhes do evento |                  |
 
-| Comando        | Destino            |**Tipo**          |
-| -------------- | ------------------ |------------------|
-| Card do evento | Página de detalhes |  default/link             |
-
-
 **Visualizar Sumário Executivo**
 
 ![Atividade: Visualizar Sumário Executivo](images/PrototipoSumarioExecutivo.png)
