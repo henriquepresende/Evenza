@@ -183,12 +183,5 @@ _* **Tabela** - campo formado por uma matriz de valores_
 |   Salvar       |  Conclusão atividade criar evento      |                   |
 
 
-**Visualizar Meus Ingressos**
 
-![Atividade: Visualizar Sumário Executivo](images/PrototipoTelaMeusIngressos.png)
-
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| Baixar pdf | Início do Dowload do ingresso em PDF  | (default/cancel/  ) |
 
