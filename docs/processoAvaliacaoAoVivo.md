@@ -55,6 +55,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Eventos ao Vivo**
 
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/telaEventosAoVivo.png)
+
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | [Nome do campo] | [tipo de dados]  |                |                   |
