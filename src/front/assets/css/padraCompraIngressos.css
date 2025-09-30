@@ -1,0 +1,204 @@
+*{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+
+}
+body{
+    height: 100vh;
+
+}
+
+/*Organização do Grid*/
+
+
+.wrapper{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+/*navbar*/
+
+#navbar {
+  background-color: #fff;
+  box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+
+  display: grid;
+  grid-template-columns:repeat(5,1fr); /* logo | espaço flexível | login */
+  align-items: center;
+
+  height: 70px;
+  padding: 0;
+}
+
+
+#navbar .logo-img {
+  grid-column: 1;
+  width: 60%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#navbar .logo-img img {
+  width: 64px;
+  display: block;
+}
+
+#navbar .titulo-header{
+    grid-column: 3 / 4;
+}
+
+#navbar .titulo-header h1{
+    text-align: center;
+    color: #54472B;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+}
+
+#navbar .login-area {
+  grid-column: 5;
+  width: 100%;
+  display: flex;
+  justify-content:end;
+  align-items: center;
+  padding: 0 2vw;
+  gap: 1vw;
+  
+}
+#navbar .login-area h1 {
+  font-size: larger;
+  margin: 0;
+  width: auto;
+  color: #1F4061;
+  
+  
+}
+.login-area i{
+    width: 32px;
+    height: 32px;
+    font-size: 1.8rem;
+    color:#1F4061;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+
+/*footer*/
+
+.footer {
+    background-color: #365A88;
+    color: #c9d8e5;
+    padding: 20px 10%;
+}
+
+.main-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    width: 52vw;
+}
+
+.footer-section {
+    flex-basis: 30%;
+    margin-bottom: 20px;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.contact-info .logo-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.logo-image {
+    height: 40px;
+    margin-right: 10px;
+}
+
+footer.logo-container .logo-text {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.contact-details {
+    margin-left: 60px;
+}
+
+.contact-email,
+.contact-phone {
+    margin-bottom: 5px;
+}
+
+.links-info,
+.links-company {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.link-item {
+    margin-bottom: 0px;
+    cursor: pointer;
+}
+
+.link-item:hover {
+    text-decoration: underline;
+}
+
+.footer-divider {
+    border: 0;
+    height: 1px;
+    background-color: #c9d8e5;
+    margin: 0px 0;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    color: #c9d8e5;
+    font-size: 20px;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #fff;
+}
+
+.product-of {
+    display: flex;
+    align-items: center;
+}
+
+.logo-small {
+    height: 26px;
+    margin-left: 5px;
+}
+
+.copyright {
+    font-size: 14px;
+}

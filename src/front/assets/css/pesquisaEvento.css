@@ -14,7 +14,7 @@ body {
   margin: 0 auto;
 }
 
-/* Card base */
+
 .card {
   background: white;
   border-radius: 12px;
@@ -22,7 +22,7 @@ body {
   border: none;
   display: flex;
   flex-direction: column;
-  
+  transition: transform 0.4s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
 .card:hover {
@@ -30,16 +30,16 @@ body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* Imagem com altura fixa nos cards pequenos */
+
 .card-image img {
   width: 100%;
-  height: 160px; /* FIXA a altura da imagem */
+  height: 160px; 
   object-fit: cover;
   display: block;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
-/* Texto visível SEMPRE */
+
 .card-text {
   padding: 12px;
   background: white;
@@ -65,7 +65,7 @@ body {
   font-weight: bold;
 }
 
-/* Card de destaque */
+
 .card-big {
   grid-column: 1 / span 1;
   grid-row: 1 / span 2;
@@ -93,7 +93,7 @@ body {
   object-fit: cover;
 }
 
-/* Barra de Pesquisa */
+
 .search-bar {
   display: flex;
   gap: 10px;
@@ -124,7 +124,7 @@ body {
   background: #142A44;
 }
 
-/* Filtros */
+
 .filtros {
   display: flex;
   gap: 10px;

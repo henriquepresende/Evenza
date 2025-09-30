@@ -10,7 +10,7 @@
     integrity="sha512-SnH4xU5Uv5jX93H8jL+yJ8L7V89z/4c2Y5+F62W7X4W63x4P21F1M+r5g5O3Q3Q3Q3Q3Q3Q3Q3Q=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="https://kit.fontawesome.com/89e63f38c8.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/padraoInicial.css">
   <link rel="stylesheet" href="../assets/css/pesquisaEvento.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,86 +22,131 @@
 
 <body>
   <div class="wrapper">
-    <nav class="navbar" id="navbar">
-      <div class="logo-img">
-        <img src="../assets/img/LogoEstilizada.png" alt="RhocketLogo">
-      </div>
-      <div class="titulo-header">
-        <h1>Evenza</h1>
-      </div>
-      <div class="login-area">
-        <h1>Login</h1>
-        <i class="fa-solid fa-circle-user"></i>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"><img src="../assets/img/LogoEstilizada.png" alt=""></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02"
+          aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+          <div class="input-group" id="pesquisa">
+            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input type="search" class="form-control" placeholder="Buscar Momentos">
+          </div>
 
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item" id="ao-vivo">
+              <a class="nav-link" aria-current="page" href="#"><i class="fa-solid fa-tower-broadcast"></i></i></i>Ao
+                vivo</a>
+            </li>
+            <li class="nav-item" id="mapa">
+              <a class="nav-link" aria-current="page" href="#"><i class="fa-solid fa-map-location-dot"></i></i>Mapa</a>
+            </li>
+            <li class="nav-item" id="carrinho">
+              <a class="nav-link" aria-current="page" href="#"><i class="fa-solid fa-cart-shopping"></i>Carrinho</a>
+            </li>
+            <li class="nav-item" id="user">
+              <div class="btn-group">
+                <button type="button" class="btn" id="botao-user">João Prado</button>
+                <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static"
+                  aria-expanded="false">
+
+                </button>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Meu Perfil</a></li>
+                  <li><a class="dropdown-item" href="#">Meus Dados</a></li>
+                  <li><a class="dropdown-item" href="#">Meus Eventos</a></li>
+                  <li><a class="dropdown-item" href="#">Meus Ingressos</a></li>
+                  <li><a class="dropdown-item" href="#">Meus Pagamentos</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Logout</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </nav>
-    <aside class="barra-lateral" id="sidebar">
-      <div class="d-flex flex-column flex-shrink-0 p-3 custom-sidebar"
-        style="width: 100%; min-height: 89.9vh;  background-color: #142031;">
-        <hr>
-        <ul class="nav nav-pills flex-column mb-auto">
-          <li class="nav-item">
-            <a href="#" class="nav-link active" aria-current="page">
-              <i class="fa-solid fa-house"></i>
-              Perfil
-            </a>
-          </li>
-          <li>
-            <a href="alterarDados.html" class="nav-link link-body-emphasis">
-              <i class="fa-solid fa-id-card"></i>
-              Meus Dados
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-link link-body-emphasis">
-              <i class="fa-regular fa-file-lines"></i>
-              Meus Eventos
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-link link-body-emphasis">
-              <i class="fa-solid fa-ticket"></i>
-              Meus Pedidos
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-link link-body-emphasis">
-              <i class="fa-solid fa-dollar-sign"></i>
-              Meus Pagamentos
-            </a>
-          </li>
-        </ul>
-        <hr>
-      </div>
-    </aside>
+
     <main class="content" id="main-content">
-       <!-- 🔎 Barra de Pesquisa -->
-  <div class="search-bar">
-    <input id="pesquisar" type="text" placeholder="Buscar eventos...">
-    <button id="btn-pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
-  </div>
+      
+      <div class="filtros">
+        <select id="filtro-categoria">
+          <option value="">Categoria</option>
+          <option value="musica">Música</option>
+          <option value="teatro">Teatro</option>
+          <option value="bar">Bar</option>
+        </select>
 
-  <!-- 🎛️ Filtros -->
-  <div class="filtros">
-    <select id="filtro-categoria">
-      <option value="">Categoria</option>
-      <option value="musica">Música</option>
-      <option value="teatro">Teatro</option>
-      <option value="bar">Bar</option>
-    </select>
+        <input type="date" id="filtro-data">
 
-    <input type="date" id="filtro-data">
-
-    <select id="filtro-preco">
-      <option value="">Preço</option>
-      <option value="gratis">Grátis</option>
-      <option value="pago">Pago</option>
-    </select>
-  </div>
+        <select id="filtro-preco">
+          <option value="">Preço</option>
+          <option value="gratis">Grátis</option>
+          <option value="pago">Pago</option>
+        </select>
+      </div>
       <div id="cards-container" class="cards-container">
-<script src="../assets/js/pesquisaEvento.js"></script>
+        <script src="../assets/js/pesquisaEvento.js"></script>
       </div>
     </main>
+
+    <footer>
+      <div class="footer">
+        <div class="main-footer">
+          <div class="footer-content">
+            <div class="footer-section contact-info">
+              <div class="logo-container colunas">
+                <img src="../assets/img/LogoEstilizada.png " alt="Rhocket Logo" class="logo-image">
+
+                <div class="contact-details colunas">
+                  <div class="contact-email">
+                    <p>support@RHocket.app</p>
+                  </div>
+                  <div class="contact-phone">
+                    <p>3195640-5456</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="footer-section links-info colunas">
+              <div class="link-item">
+                <p>Produto</p>
+              </div>
+              <div class="link-item">
+                <p>Informação</p>
+              </div>
+            </div>
+            <div class="footer-section links-company colunas">
+              <div class="link-item">
+                <p>Compania</p>
+              </div>
+              <div class="link-item">
+                <p>Saiba Mais</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr class="footer-divider">
+        <div class="footer-bottom">
+          <div class="social-links">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="product-of">
+            A product of <img src="../assets/img/LogoEvenzaBranca.png" alt="Rhocket Logo" class="logo-small">
+          </div>
+          <div class="copyright">
+            <p> &copy; 2025 Evenza. All rights reserved</p>
+          </div>
+        </div>
+      </div>
+    </footer>
 
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

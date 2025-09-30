@@ -1,14 +1,13 @@
-### 3.3.3 Processo 3 – Compra/Venda ingressos
+### 3.3.4 Processo 4 – Avaliação ao Vivo
 
-_Apresente aqui o nome e as oportunidades de melhoria para o processo 3. 
-Em seguida, apresente o modelo do processo 3, descrito no padrão BPMN._
+Um dos diferencias da nossa aplicação, a avaliação ao vivo tem como objetivo tornar a experiência do usuário mais interativa. Funcionará da seguinte forma, a partir do momento que o evento começar (baseado no seu horário cadastrado), será disponibilizada uma aba de comentários para que os usuários que já estiverem no evento ou tenham vontade de ir, possam trocar informações sobre o evento, seja o estado atual dele ou suas expectativas para tal.
 
-![BPMN Compra/Venda Ingressos](images/BPMNCompraVenda.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/BPMNAvaliacaoAoVivo.png)
 
 
 #### Detalhamento das atividades
 
-_Descreva aqui cada uma das propriedades das atividades do processo 3. 
+_Descreva aqui cada uma das propriedades das atividades do processo 4. 
 Devem estar relacionadas com o modelo de processo apresentado anteriormente._
 
 _Os tipos de dados a serem utilizados são:_
@@ -37,9 +36,7 @@ _* **Link** - campo que armazena uma URL_
 
 _* **Tabela** - campo formado por uma matriz de valores_
 
-**Atividade Criar Ingresso**
-
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+**Atividade Visualizar Todos Eventos**
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -56,23 +53,9 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | cadastrar            | Início do proceso de cadastro  |                   |
 
 
-**Atividade Excluir Ingresso**
+**Atividade Visualizar Eventos ao Vivo**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoExcluirIngresso.png)
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
-**Atividade Editar Ingresso**
-
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/telaEventosAoVivo.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -84,48 +67,9 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
 
-**Atividade Visualizar Vendas**
+**Atividade Visualizar Comentários de um Evento**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoSumarioExecutivo.png)
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| Editar Evento | Início Atividade Editar Evento  | (default/cancel/  ) |
-| Excluir Evento | Início Atividade Excluir evento   |                   |                |
-
-**Atividade Visualizar Evento**
-
-![BPMN Compra/Venda Ingressos](images/detalhesEvento.png)
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Adicionar Ingresso]   | Atividade de adicionar ingresso | ---               |
-| [Excluir Ingresso]   | Atividade de excluir ingresso | ---               |
-| [Comprar Ingresso]   | Atividade comprar ingresso      | default           |
-| [Ver no Mapa]        | Atividade abrir Google Maps     | default           |
-| [Fale com o suporte]    | Atividade ligar para o suporte  | default           |
-| [Politica de cancelamento]   | Atividade termos de cancelamento  | default           |
-| [Politica de edição de participante] | Atividade de instrução a edição do participante | default |                |
-
-**Atividade Selecionar Ingressos**
-
-![BPMN Compra/Venda Ingressos](images/detalhesEvento.png)
-
-| **Comandos**         |  **Destino**                   | **Tipo** |
-| ---                  | ---                            | ---               |
-| [Adicionar Ingresso]   | Atividade de adicionar ingresso | ---               |
-| [Excluir Ingresso]   | Atividade de excluir ingresso | ---               |
-| [Comprar Ingresso]   | Atividade comprar ingresso      | default           |
-| [Ver no Mapa]        | Atividade abrir Google Maps     | default           |
-| [Fale com o suporte]    | Atividade ligar para o suporte  | default           |
-| [Politica de cancelamento]   | Atividade termos de cancelamento  | default           |
-| [Politica de edição de participante] | Atividade de instrução a edição do participante | default |                |
-
-**Atividade Confirmar Carrinho**
-
-![BPMN Compra/Venda Ingressos](images/PrototipoCarrinho.png)
-
-![BPMN Compra/Venda Ingressos](images/PrototipoCarrinho2.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -137,23 +81,9 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
 
-**Atividade Confirmar Dados**
+**Atividade Escrever um Comentário**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoConfirmarDados.png)
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
-
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
-**Atividade Realizar Pagamento**
-
-![BPMN Compra/Venda Ingressos](images/PrototipoTelaPagamentoPIX.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -165,32 +95,44 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
 
-**Atividade Fazer Download**
+**Atividade Responder um Comentário**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoDownloadIngresso.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
 
-| Nome do botão/link             | Destino                                                    | Tipo             |
-| ------------------------------ | ---------------------------------------------------------- | ---------------- |
-| Enviar por e-mail         | Aciona processo de envio do ingresso por e-mail cadastrado | default          |
-| Baixar ingresso (PDF)      | Faz download do ingresso em formato PDF                    | default          |
-| Voltar para Minhas Compras | Redireciona para a página “Minhas Compras”                 | cancel/navegação |
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
 
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
 
-**Visualizar Meus Ingressos**
+**Atividade Editar um Comentário**
 
-![Atividade: Visualizar Sumário Executivo](images/PrototipoTelaMeusIngressos.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoResponderComentario.png)
 
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
 
-| Campo          | Tipo   | Restrições principais             |**Valor default** |
-| -------------- | ------ | --------------------------------- |------------------|
-| Imagem         | Imagem | `.png/.jpg/.jpeg`, máx. 5 MB      | Placeholder genérico|
-| Nome           | Texto  | Obrigatório, até 100 caracteres   |                  | 
-| Data           | Data   | Obrigatório, formato `dd/mm/yyyy` |                  | 
-| Card do evento | Card   |  Exibe detalhes do evento         |                  |
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |
 
-| Comando        | Destino            |**Tipo**          |
-| -------------- | ------------------ |------------------|
-| Card do evento | Página de detalhes |  default/link    |
-| Botão Download | Baixa pdf do Ingresso |               |
+**Atividade Deletar um Comentário**
 
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirEditarComentario.png)
 
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| [Nome do campo] | [tipo de dados]  |                |                   |
+|                 |                  |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+|                      |                                |                   |

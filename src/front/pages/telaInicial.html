@@ -19,7 +19,8 @@
 
     <link rel="stylesheet" href="../assets/css/padraoInicial.css">
     <link rel="stylesheet" href="../assets/css/carouselTelaInicial.css">
-    <link rel="stylesheet" href="../assets/css/telaInicial.css">  <title>Pagina TelaInicial</title>
+    <link rel="stylesheet" href="../assets/css/telaInicial.css">
+    <title>Pagina TelaInicial</title>
 </head>
 
 <body>
@@ -39,6 +40,10 @@
                     </div>
 
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item" id="ao-vivo">
+                            <a class="nav-link" aria-current="page" href="#"><i
+                                    class="fa-solid fa-tower-broadcast"></i></i></i>Ao vivo</a>
+                        </li>
                         <li class="nav-item" id="mapa">
                             <a class="nav-link" aria-current="page" href="#"><i
                                     class="fa-solid fa-map-location-dot"></i></i>Mapa</a>
@@ -52,6 +57,7 @@
                                 <button type="button" class="btn" id="botao-user">João Prado</button>
                                 <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown"
                                     data-bs-display="static" aria-expanded="false">
+
                                 </button>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="#">Meu Perfil</a></li>
@@ -73,7 +79,6 @@
 
         <main class="content" id="main-content">
             <div class="container">
-                <!-- Carousel -->
                 <div class="carousel-area">
                     <div class="swiper">
                         <div class="swiper-wrapper">
@@ -83,14 +88,11 @@
                             <div class="swiper-slide"><img src="https://picsum.photos/id/1019/600/400" alt=""></div>
                             <div class="swiper-slide"><img src="https://picsum.photos/id/1020/600/400" alt=""></div>
                         </div>
-                        <!-- Botões -->
                         <div class="swiper-button-next"></div>
                         <div class="swiper-button-prev"></div>
-                        <!-- Paginação -->
                         <div class="swiper-pagination"></div>
                     </div>
 
-                    <!-- Info do evento -->
                     <div class="event-info">
                         <h3>A ORIGEM DOS ROSA, O SHOW</h3>
                         <p><i class="fa-solid fa-location-dot"></i> Belo Horizonte - MG
@@ -101,151 +103,143 @@
 
                 <div class="icones-cards">
                     <section class="collections-section">
-    <div class="section-header">
-        <h2>Explore nossas coleções</h2>
-        <a href="#" class="view-all-link">Ver tudo</a>
-    </div>
-    <div class="category-grid">
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-music"></i>
-        <span>Festas e Shows</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-masks-theater"></i>
-        <span>Teatros</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-microphone-stand"></i>
-        <span>Stand Up</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-map-pin"></i>
-        <span>Passeios</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-person-running"></i>
-        <span>Esportes</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-chalkboard-user"></i>
-        <span>Palestras</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-percent"></i>
-        <span>Descontos</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-graduation-cap"></i>
-        <span>Cursos</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-computer"></i>
-        <span>Online</span>
-    </a>
-    <a href="#" class="category-item">
-        <i class="fa-solid fa-utensils"></i>
-        <span>Gastronomia</span>
-    </a>
-</div>
-</section>
+                        <div class="section-header">
+                            <h2>Explore nossas coleções</h2>
+                            <a href="#" class="view-all-link">Ver tudo</a>
+                        </div>
+                        <div class="category-grid">
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-music"></i>
+                                <span>Festas e Shows</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-masks-theater"></i>
+                                <span>Teatros</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-microphone-stand"></i>
+                                <span>Stand Up</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-map-pin"></i>
+                                <span>Passeios</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-person-running"></i>
+                                <span>Esportes</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                                <span>Palestras</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-percent"></i>
+                                <span>Descontos</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <span>Cursos</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-computer"></i>
+                                <span>Online</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <i class="fa-solid fa-utensils"></i>
+                                <span>Gastronomia</span>
+                            </a>
+                        </div>
+                    </section>
 
-<section class="event-section">
-    <div class="section-header">
-        <h2>Eventos mais comprados nas últimas 24h</h2>
-        <a href="#" class="view-all-link">Ver tudo</a>
-    </div>
-    <div class="swiper event-carousel-1">
-        <div class="swiper-wrapper">
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/event1/400/200" alt="Evento 1">
-                <div class="info">
-                    <h3>Halloween nos Trilhos</h3>
-                    <p>Sábado, 01 de Nov às 22:00</p>
-                    <p>Local a definir - Belo Horizonte, MG</p>
-                </div>
-            </div>
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/event2/400/200" alt="Evento 2">
-                <div class="info">
-                    <h3>Show de Rock Clássico</h3>
-                    <p>Sexta, 17 de Out às 20:00</p>
-                    <p>Music Hall - Belo Horizonte, MG</p>
-                </div>
-            </div>
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/event3/400/200" alt="Evento 3">
-                <div class="info">
-                    <h3>Festival Gastronômico</h3>
-                    <p>Sábado, 31 de Jan às 12:00</p>
-                    <p>Parque Municipal - BH, MG</p>
-                </div>
-            </div>
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/event4/400/200" alt="Evento 4">
-                <div class="info">
-                    <h3>Instituto Inhotim 2025</h3>
-                    <p>17 de Set a 28 de Dez</p>
-                    <p>Instituto Inhotim - Brumadinho, MG</p>
-                </div>
-            </div>
-             <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/event5/400/200" alt="Evento 5">
-                <div class="info">
-                    <h3>Corrida de Rua BH</h3>
-                    <p>Domingo, 05 de Fev às 08:00</p>
-                    <p>Lagoa da Pampulha, Belo Horizonte, MG</p>
-                </div>
-            </div>
-        </div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-    </div>
-</section>
+                    <section class="event-section">
+                        <div class="section-header">
+                            <h2>Eventos mais vendidos nas ultimas horas</h2>
+                            <a href="#" class="view-all-link">Ver tudo</a>
+                        </div>
+                        <div class="swiper event-carousel-1">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/sexta1/400/400" alt="Santa Sexta">
+                                    <div class="info">
+                                        <h3>SANTA SEXTA - OPEN BAR</h3>
+                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
+                                        <p class="event-location">RIO DE JANEIRO - RIO DE JANEIRO, RJ</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/sexta2/400/400" alt="Santa Sexta">
+                                    <div class="info">
+                                        <h3>SANTA SEXTA - OPEN BAR</h3>
+                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
+                                        <p class="event-location">RIO DE JANEIRO - RIO DE JANEIRO, RJ</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/sexta3/400/400" alt="Santa Sexta">
+                                    <div class="info">
+                                        <h3>SANTA SEXTA - OPEN BAR</h3>
+                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
+                                        <p class="event-location">RIO DE JANEIRO - RIO DE JANEIRO, RJ</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/sexta4/400/400" alt="Santa Sexta">
+                                    <div class="info">
+                                        <h3>SANTA SEXTA - OPEN BAR</h3>
+                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
+                                        <p class="event-location">RIO DE JANEiro - RIO DE JANEIRO, RJ</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                        </div>
+                    </section>
 
-<section class="event-section">
-    <div class="section-header">
-        <h2>O que fazer hoje <i class="fa-solid fa-chevron-down fa-xs"></i></h2>
-        <a href="#" class="view-all-link">Ver tudo</a>
-    </div>
-    <div class="swiper event-carousel-2">
-        <div class="swiper-wrapper">
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/today1/400/200" alt="Evento de Hoje 1">
-                <div class="info">
-                    <h3>ANAVITÓRIA - Acústico</h3>
-                    <p>Hoje, 21 de Set às 18:00</p>
-                    <p>Belly Hall - Belo Horizonte, MG</p>
-                </div>
-            </div>
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/today2/400/200" alt="Evento de Hoje 2">
-                <div class="info">
-                    <h3>Feira de Artesanato</h3>
-                    <p>Hoje, 21 de Set às 15:00</p>
-                    <p>Praça da Savassi, Belo Horizonte, MG</p>
-                </div>
-            </div>
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/today3/400/200" alt="Evento de Hoje 3">
-                <div class="info">
-                    <h3>Stand Up com Thiago Ventura</h3>
-                    <p>Hoje, 21 de Set às 19:30</p>
-                    <p>Teatro Estação BH - Shopping Estação</p>
-                </div>
-            </div>
-            <div class="swiper-slide event-card">
-                <img src="https://picsum.photos/seed/today4/400/200" alt="Evento de Hoje 4">
-                <div class="info">
-                    <h3>Cinema ao Ar Livre</h3>
-                    <p>Hoje, 21 de Set às 20:30</p>
-                    <p>Parque das Mangabeiras, BH, MG</p>
-                </div>
-            </div>
-        </div>
-        <div class="swiper-button-next"></div>
-        <div class="swiper-button-prev"></div>
-    </div>
-</section>
+                    <section class="event-section">
+                        <div class="section-header">
+                            <h2>Feats e Shows</h2>
+                            <a href="#" class="view-all-link">Ver tudo</a>
+                        </div>
+                        <div class="swiper event-carousel-2">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/show1/400/400" alt="Show">
+                                    <div class="info">
+                                        <h3>FESTIVAL DE ROCK</h3>
+                                        <p class="event-details">SAB 11 DE OUT AS 18:00</p>
+                                        <p class="event-location">ESPLANADA DO MINEIRÃO - BELO HORIZONTE, MG</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/show2/400/400" alt="Show">
+                                    <div class="info">
+                                        <h3>SAMBA PRIME</h3>
+                                        <p class="event-details">DOM 12 DE OUT AS 16:00</p>
+                                        <p class="event-location">MIRANTE BEAGÁ - BELO HORIZONTE, MG</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/show3/400/400" alt="Show">
+                                    <div class="info">
+                                        <h3>VINTAGE CULTURE</h3>
+                                        <p class="event-details">SEX 17 DE OUT AS 22:00</p>
+                                        <p class="event-location">ARENA STAR - BELO HORIZONTE, MG</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide event-card">
+                                    <img src="https://picsum.photos/seed/show4/400/400" alt="Show">
+                                    <div class="info">
+                                        <h3>BAILE DA DIRETORIA</h3>
+                                        <p class="event-details">SAB 18 DE OUT AS 23:00</p>
+                                        <p class="event-location">LA CAVA - BELO HORIZONTE, MG</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                        </div>
+                    </section>
                 </div>
             </div>
         </main>
@@ -256,7 +250,7 @@
                     <div class="footer-content">
                         <div class="footer-section contact-info">
                             <div class="logo-container colunas">
-                                <img src="../../assets/img/LogoEstilizada.png " alt="Rhocket Logo" class="logo-image">
+                                <img src="../assets/img/LogoEstilizada.png " alt="Rhocket Logo" class="logo-image">
                                 <div class="contact-details colunas">
                                     <div class="contact-email">
                                         <p>support@RHocket.app</p>
@@ -304,12 +298,10 @@
         </footer>
     </div>
 
-    <!-- Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
 
-    <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
     <script src="../assets/js/carouselTelaInicial.js"></script>
     <script src="../assets/js/telaInicial.js"></script>

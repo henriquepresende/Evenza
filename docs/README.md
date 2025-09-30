@@ -93,9 +93,9 @@ O Evenza se propõe a tornar mais interativa e viva a experiência do nosso usu�
 
 [PROCESSO 2 - Gestão de Eventos](processoGestaoDeEventos.md "Detalhamento do Processo 2.")
 
-[PROCESSO 3 - Nome do Processo](processo-3-nome-do-processo.md "Detalhamento do Processo 3.")
+[PROCESSO 3 - Compra/Venda Ingresso](processoCompraVendaIngresso.md "Detalhamento do Processo 3.")
 
-[PROCESSO 4 - Nome do Processo](processo-4-nome-do-processo.md "Detalhamento do Processo 4.")
+[PROCESSO 4 - Avaliação Ao Vivo](processoAvaliacaoAoVivo.md "Detalhamento do Processo 4.")
 
 ## 4. Projeto da solução
 

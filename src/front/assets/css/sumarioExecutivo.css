@@ -123,3 +123,28 @@ main {
     color: #1F4061;
     margin-top: 10px;
 }
+
+.modal-footer .btn-secondary {
+    background: #c62828;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+    color: white;
+}
+
+.modal-footer .btn-secondary:hover {
+    background: #b71c1c;
+}
+
+#modalExcluirEventoLabel{
+    font-family: "Montserrat";
+    font-weight: 700;
+    font-size: 1.4em;
+    color: #1F4061;
+}
+
+.modal-body{
+    font-family: "Montserrat";
+    font-weight: 500;
+    font-size: 1.0em;
+    color: #1F4061;
+}
