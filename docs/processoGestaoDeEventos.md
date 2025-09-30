@@ -71,15 +71,20 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![Atividade: isualizar Todos os Eventos](images/BuscarEventos.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Buscar] | [Texto]  |                |                   |
-|                 |                  |                |                   |
+| Campo          | Tipo   | Restrições principais             |**Valor default** |
+| -------------- | ------ | --------------------------------- |------------------|
+| Imagem         | Imagem | `.png/.jpg/.jpeg`, máx. 5 MB      | Placeholder genérico|
+| Nome           | Texto  | Obrigatório, até 100 caracteres   |                  | 
+| Data           | Data   | Obrigatório, formato `dd/mm/yyyy xx:zz` |            |
+| local           | Texto   | Obrigatório, até 150 caracteres |                  |
+| Card Destaque  | Card  | Clicável, abre detalhes do evento  |                  | 
+| Card do evento | Card   | Clicável, abre detalhes do evento |                  |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
-| ---                  | ---                            | ---               |
-| [Filtrar] | Abre pop-up de opcoes de filtros  | (default  ) |
-|                      |                                |                   |
+| Comando        | Destino            |**Tipo**          |
+| -------------- | ------------------ |------------------|
+| Card do evento | Página de detalhes |  default/link    |
+| Botão de Filtro| Pop-up de opções para filtro |        |
+| Botão Carregar mais| exibe mais cards de eventos |     |
 
 **Visualizar seus Eventos**
 
