@@ -38,19 +38,21 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Todos Eventos**
 
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoTelaPaginaInicial.png)
+
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-| ***Exemplo:***  |                  |                |                   |
-| login           | Caixa de Texto   | formato de e-mail |                |
-| senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| [Barra de Pesquisa] | [Caixa de texto]  |                |                   |
+| [Card Evento]                 | [Área de texto]                 |                |                   |
+| [Icone SVG]                 | [Caixa de texto ]                 |                |                   |
 
-| **Comandos**         |  **Destino**                   | **Tipo** |
+| **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel  ) |
-| ***Exemplo:***       |                                |                   |
-| entrar               | Fim do Processo 1              | default           |
-| cadastrar            | Início do proceso de cadastro  |                   |
+| [Botão Ingressos] | Página Meus Ingressos  | (default/cancel/  ) |
+| [Botão de Mostrar Mapa] | Página de Mapa                   |                                |
+| [Botão Meu Perfil] | Página Meu Perfil  | (default/cancel/  ) |
+| [Botão Icone svg] | Página de Eventos filtrados  | (default/cancel/  ) |
+| Botão Ao Vivo | Página de Eventos ao Vivo  | (default/cancel/  ) |
 
 
 **Atividade Visualizar Eventos ao Vivo**
