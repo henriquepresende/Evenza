@@ -42,10 +42,14 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| Título Evento | Caixa de Texto  |             |                |
-| Data Evento       |  Data    |                |                   |
-| Descrição Evento       |  Área de Texto    |                |                   |
-| Localização do Evento       |  Caixa de Texto    |                |                   |
+| [Detalhes Do Evento]| [Area de texto]  |                |                   |
+| [Valor do ingresso]   |        [Numero ]          |                |                   |
+| [Localização do Evento]   |        [Caixa de Texto ]          |                |                   |
+| [Data do evento]   |        [data ]          |                |                   |
+| [Hora do evento]   |        [hora ]          |                |                   |
+| [Tipo do ingresso]   |        [caixa de texto ]          |                |                   |
+| [Banner do evento]   |        [Imagem ]          |                |                   |
+| [Nome do evento]   |        [Caixa de texto ]          |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---               |
