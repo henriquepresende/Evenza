@@ -99,7 +99,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Responder um Comentário**
 
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoResponderComentario.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -113,7 +113,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Editar um Comentário**
 
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoResponderComentario.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirEditarComentario.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
@@ -126,6 +126,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 |                      |                                |                   |
 
 **Atividade Deletar um Comentário**
+
+<!-- Colocar print do Pop Up -->
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirEditarComentario.png)
 

@@ -101,7 +101,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| Valor da Compra | Número  |                |                   |
+| Valor do Ingresso | Número  |                |                   |
 | Valor Total |  Número  |                |                   |
 | Nome completo |  Caixa de texto  |                |                   |
 | E-mail |  Caixa de Texto  |                |                   |
@@ -123,8 +123,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Copiar e colar chave] | Tranferir um codigo para area de transferencia  | (default/cancel/  ) |
-|                      |                                |                   |
+| Copiar e colar chave | Tranferir um codigo para area de transferencia  | (default/cancel/  ) |
+| Confirmar Compra     |  Conclusão Atividade Realizar Pagamento  |                   |
 
 **Atividade Fazer Download**
 

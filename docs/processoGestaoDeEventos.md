@@ -201,3 +201,72 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 | + Ingresso | Adicionar Ingresso  | (default/cancel/  ) |
 |   Salvar       |  Conclusão atividade criar evento      |                   |
+
+**Atividade Criar Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Título ingresso | Caixa de Texto  |                |                   |
+| Quantidade Ingressos | Numero   | maior que zero |                |
+| Preço Ingresso | Numero   | maior que zero |                |
+| Preço Ingresso mais taxa | Numero   |          |                |
+| Data Início | Data   | presente ou futuro |                |
+| Horário início | Hora   | presente ou futuro |                |
+| Data Fim | Data   | presente ou futuro |                |
+| Horário Fim | Hora   | presente ou futuro |                |
+
+| **Comandos**         |  **Destino**                   | **Tipo** |
+| ---                  | ---                            | ---               |
+| Salvar Ingresso   | Fim processo criação ingresso   | default           |
+| Cancelar            | Fim processo criar ingresso  |                   |
+
+
+**Atividade Excluir Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoExcluirIngresso.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Título ingresso | Caixa de texto  |                |                   |
+| Quantidade Ingresso | Número |                |                   |
+| Preço Ingresso | Número |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| Excluir ingresso | Fim atividade excluir ingresso  | (default/cancel/  ) |
+
+**Atividade Editar Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoTelaCriarIngresso.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Título ingresso | Caixa de Texto  |                |                   |
+| Quantidade Ingressos | Numero   | maior que zero |                |
+| Preço Ingresso | Numero   | maior que zero |                |
+| Preço Ingresso mais taxa | Numero   |          |                |
+| Data Início | Data   | presente ou futuro |                |
+| Horário início | Hora   | presente ou futuro |                |
+| Data Fim | Data   | presente ou futuro |                |
+| Horário Fim | Hora   | presente ou futuro |                |
+
+| **Comandos**         |  **Destino**                   | **Tipo** |
+| ---                  | ---                            | ---               |
+| Salvar Ingresso   | Fim processo criação ingresso   | default           |
+| Cancelar            | Fim processo criar ingresso  |                   |
+
+**Atividade Visualizar Ingresso**
+
+![BPMN Compra/Venda Ingressos](images/PrototipoCriarEvento.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Título ingresso | Caixa de texto  |                |                   |
+| Quantidade Ingresso | Número |                |                   |
+| Preço Ingresso | Número |                |                   |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| Excluir ingresso | Fim atividade excluir ingresso  | (default/cancel/  ) |
