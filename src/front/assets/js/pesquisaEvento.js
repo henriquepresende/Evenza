@@ -1,7 +1,14 @@
 
+<<<<<<< HEAD
 
 const cardData = {
   img: "../assets/img/Santa-Sexta.png",
+=======
+// app.js
+
+const cardData = {
+  img: "../assets/img/Santa-Sexta.png", // coloque o caminho correto da imagem
+>>>>>>> pedro
   title: "SANTA SEXTA – OPEN BAR",
   local: "RIO DE JANEIRO – RIO DE JANEIRO, RJ",
   date: "SEX 03 DE OUT AS 23:00"
@@ -9,7 +16,11 @@ const cardData = {
 
 const container = document.getElementById("cards-container");
 
+<<<<<<< HEAD
 
+=======
+// Criar o card de destaque (apenas imagem)
+>>>>>>> pedro
 const bigCard = document.createElement("div");
 bigCard.classList.add("card", "card-big");
 bigCard.innerHTML = `
@@ -21,6 +32,10 @@ bigCard.innerHTML = `
 `;
 container.appendChild(bigCard);
 
+<<<<<<< HEAD
+=======
+// Criar os outros 8 cards
+>>>>>>> pedro
 for (let i = 0; i < 10; i++) {
   const card = document.createElement("div");
   card.classList.add("card");
@@ -66,7 +81,11 @@ function filtrarCards() {
   });
 }
 
+<<<<<<< HEAD
 
+=======
+// Eventos
+>>>>>>> pedro
 btnPesquisa.addEventListener("click", filtrarCards);
 inputPesquisa.addEventListener("input", filtrarCards);
 filtroCategoria.addEventListener("change", filtrarCards);
