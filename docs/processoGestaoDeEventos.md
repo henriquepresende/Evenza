@@ -42,7 +42,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | [Barra de Pesquisa] | [Caixa de texto]  |                |                   |
-|                 |                  |                |                   |
+| [Card Evento]                 | [Área de texto]                 |                |                   |
+| [Icone SVG]                 | [Caixa de texto ]                 |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
