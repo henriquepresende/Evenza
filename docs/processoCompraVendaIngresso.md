@@ -40,15 +40,20 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![BPMN Compra/Venda Ingressos](images/detalhesEvento.png)
 
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| Título Evento | Caixa de Texto  |             |                |
+| Data Evento       |  Data    |                |                   |
+| Descrição Evento       |  Área de Texto    |                |                   |
+| Localização do Evento       |  Caixa de Texto    |                |                   |
+
 | **Comandos**         |  **Destino**                   | **Tipo** |
 | ---                  | ---                            | ---               |
 | [Adicionar Ingresso]   | Atividade de adicionar ingresso | ---               |
 | [Excluir Ingresso]   | Atividade de excluir ingresso | ---               |
 | [Comprar Ingresso]   | Atividade comprar ingresso      | default           |
 | [Ver no Mapa]        | Atividade abrir Google Maps     | default           |
-| [Fale com o suporte]    | Atividade ligar para o suporte  | default           |
-| [Politica de cancelamento]   | Atividade termos de cancelamento  | default           |
-| [Politica de edição de participante] | Atividade de instrução a edição do participante | default |                |
+
 
 **Atividade Selecionar Ingressos**
 
@@ -60,9 +65,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | [Excluir Ingresso]   | Atividade de excluir ingresso | ---               |
 | [Comprar Ingresso]   | Atividade comprar ingresso      | default           |
 | [Ver no Mapa]        | Atividade abrir Google Maps     | default           |
-| [Fale com o suporte]    | Atividade ligar para o suporte  | default           |
-| [Politica de cancelamento]   | Atividade termos de cancelamento  | default           |
-| [Politica de edição de participante] | Atividade de instrução a edição do participante | default |                |
+
 
 **Atividade Confirmar Carrinho**
 
