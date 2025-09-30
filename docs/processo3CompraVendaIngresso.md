@@ -176,18 +176,12 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Voltar para Minhas Compras | Redireciona para a página “Minhas Compras”                 | cancel/navegação |
 
 
-**Atividade Visualizar Ingresso**
+**Visualizar Meus Ingressos**
 
-![BPMN Compra/Venda Ingressos](images/PrototipoMeusIngressos.png)
+![Atividade: Visualizar Sumário Executivo](images/PrototipoTelaMeusIngressos.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
-
+| Baixar pdf | Início do Dowload do ingresso em PDF  | (default/cancel/  ) |
 
