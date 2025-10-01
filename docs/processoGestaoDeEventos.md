@@ -71,6 +71,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Botão Icone svg Online | Página de Eventos Online  | (default/cancel/  ) |
 | Botão Icone svg Gastronomia | Página de Eventos de Gastronomia  | (default/cancel/  ) |
 | Botão Imagem evento secundario | Página de Descrição do Evento  | (default/cancel/  ) |
+| Botão Ver tudo | Página de todos os Eventos  | (default/cancel/  ) |
 
 
 
