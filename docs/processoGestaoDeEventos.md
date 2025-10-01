@@ -41,17 +41,27 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Barra de Pesquisa] | [Caixa de texto]  |                |                   |
-| [Card Evento]                 | [Área de texto]                 |                |                   |
-| [Icone SVG]                 | [Caixa de texto ]                 |                |                   |
+| Barra de Pesquisa | Caixa de texto  |                |                   |
+| Card Evento                | Área de texto                 |                |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Botão Ingressos] | Página Meus Ingressos  | (default/cancel/  ) |
-| [Botão de Mostrar Mapa] | Página de Mapa                   |                                |
-| [Botão Meu Perfil] | Página Meu Perfil  | (default/cancel/  ) |
-| [Botão Icone svg] | Página de Eventos filtrados  | (default/cancel/  ) |
-| [Botão Card] | Página de Descrição do Evento  | (default/cancel/  ) |
+
+| Botão Pesquisar | Página pesquisada  | (default/cancel/  ) |
+| Botão Ingressos | Página Meus Ingressos  | (default/cancel/  ) |
+| Botão de Mostrar Mapa | Página de Mapa                   |                                |
+| Botão Meu Perfil | Página Meu Perfil  | (default/cancel/  ) |
+| Botão Icone svg Shows | Página de Eventos de Show  | (default/cancel/  ) |
+| Botão Icone svg Teatros | Página de Eventos de Teatros  | (default/cancel/  ) |
+| Botão Icone svg Stand Up | Página de Eventos de Stand Up  | (default/cancel/  ) |
+| Botão Icone svg Passeios | Página de Eventos de Passeios  | (default/cancel/  ) |
+| Botão Icone svg Esportes | Página de Eventos de Esportes  | (default/cancel/  ) |
+| Botão Icone svg Palestras | Página de Eventos de Palestras  | (default/cancel/  ) |
+| Botão Icone svg Descontos | Página de Eventos com Desconto  | (default/cancel/  ) |
+| Botão Icone svg Cursos | Página de Eventos de Cursos  | (default/cancel/  ) |
+| Botão Icone svg Online | Página de Eventos Online  | (default/cancel/  ) |
+| Botão Icone svg Gastronomia | Página de Eventos de Gastronomia  | (default/cancel/  ) |
+| Botão Card | Página de Descrição do Evento  | (default/cancel/  ) |
 
 
 **Atividade Visualizar um Evento**
