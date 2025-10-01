@@ -79,20 +79,22 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
-| [Card Carrinho] | [Área de texto]  |   Estar logado             |  tela de voltar pra Login                 |
-| [Card de Não Logado]             |  [Área de texto]                | Não estar logado               |                   |
+| Titulo logado        |  Caixa de Texto               |             |                   |
+| Titulo evento         |  Caixa de Texto               |             |                   |
+| Imagem evento         |  Imagem               |             |                   |
+| Estado Disponivel        |  Caixa de Texto               |             |                   |
 | Subtotal Compra             |  Caixa de Texto               |             |                   |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-| [Finalizar Pedido] | Atividade de Finalizar o Pedido  | (default/cancel/  ) |
-| [Adicionar mais unidades do produto]                    | Atividade de acrescentar produto                               |  (default/cancel/   )              |
-| [Retirar unidades do produto] | Atividade de retirar um produto  | (default/cancel/  ) |
-| [Excluir ] | Atividade de excluir o Pedido  | (default/cancel/  ) |
-| [Salvar para mais tarde] | Atividade de Salvar para mais tarde | (default/cancel/  ) |
-| [Compartilhar ] | Atividade de Compartilhar o Pedido  | (default/cancel/  ) |
-| [Finalizar Compra] | Atividade de Finalizar a Compra | (default/cancel/  ) |
-| [Continuar Comprando] | Atividade de Continuar Comprando  | (default/cancel/  ) |
+| Finalizar Pedido | Atividade de Finalizar o Pedido  | (default/cancel/  ) |
+| Adicionar mais unidades do produto   | Atividade de acrescentar produto|  (default/cancel/   )              |
+| Retirar unidades do produto | Atividade de retirar um produto  | (default/cancel/  ) |
+| Excluir  | Atividade de excluir o Pedido  | (default/cancel/  ) |
+| Salvar para mais tarde | Atividade de Salvar para mais tarde | (default/cancel/  ) |
+| Compartilhar  | Atividade de Compartilhar o Pedido  | (default/cancel/  ) |
+| Finalizar Compra | Atividade de Finalizar a Compra | (default/cancel/  ) |
+| Continuar Comprando | Atividade de Continuar Comprando  | (default/cancel/  ) |
 
 
 **Atividade Confirmar Dados**
