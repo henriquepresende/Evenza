@@ -1,3 +1,34 @@
+function responderComentario(){
+
+    $('.comentario-geral a').on('click', function(e){
+        e.preventDefault();
+
+        const comentarioDiv = $(this).closest('.comentario-geral'); // sobe até o bloco do comentário
+        const tituloComentario = comentarioDiv.find('.header-comentario-geral h5').text();
+        const textoComentario = comentarioDiv.find('> p').text();
+
+        $('#label-resposta').remove();
+
+        const labelRespostaInput = $(`
+            <div id="label-resposta" class="p-2 mb-2" >
+                <strong>${tituloComentario}</strong><span style="float:right; cursor:pointer;" id="cancelar-resposta">
+                    <i class="fa-solid fa-xmark"></i>
+                </span>
+                <br>
+                <span style="">${textoComentario}</span>
+            </div>
+        `);
+
+
+
+        $('.comentario').before(labelRespostaInput);
+    });
+
+    $('#container-comentarios').on('click', '#cancelar-resposta', function () {
+        $('#label-resposta').remove();
+    });
+}
+
 function criarComentarioUsuario(){
     const inputEnviarComentario = $('#input-comentario');
 
@@ -48,4 +79,5 @@ function criarComentarioUsuario(){
 
 $(document).ready(function () {
     criarComentarioUsuario();
+    responderComentario();
 })
