@@ -1,0 +1,57 @@
+/* --- Área principal do mapa --- */
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 70vh;       /* altura padrão */
+  min-height: 400px;  /* segurança para telas pequenas */
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* O canvas do mapa (Google Maps insere aqui) */
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* --- Controles do mapa (geolocalização, zoom) --- */
+#map-controls .btn {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  border-radius: 6px;
+}
+
+#map-controls .btn + .btn {
+  margin-left: 4px;
+}
+
+/* --- Legenda / contador --- */
+#map-legend {
+  max-width: 200px;
+}
+
+#map-legend .card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* --- Overlay de mensagens (carregando, erro, etc.) --- */
+#map-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #333;
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;              /* começa invisível */
+  transition: opacity 0.3s ease;
+}
+
+#map-overlay.active {
+  opacity: 1;              /* JS ativa quando necessário */
+}
