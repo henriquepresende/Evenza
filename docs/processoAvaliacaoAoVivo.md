@@ -129,7 +129,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 <!-- Colocar print do Pop Up -->
 
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirEditarComentario.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirComentario.png)
 
 | **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
