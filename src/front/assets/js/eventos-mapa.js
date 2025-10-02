@@ -1,4 +1,4 @@
-// Função chamada automaticamente pelo Google Maps (callback)
+
 function initMap() {
   // Posição inicial (pode ser ajustada para localização real)
   const posicaoInicial = { lat: -19.9191, lng: -43.9386 }; // Belo Horizonte

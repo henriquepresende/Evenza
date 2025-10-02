@@ -79,40 +79,23 @@
             </div>
         </nav>
 
-        <!-- Main -->
-         <!-- wrapper do mapa (position: relative para suportar controles absolutos) -->
-  <div class="map-wrapper container-fluid p-0" style="position:relative; min-height:60vh;">
-
-    <!-- área onde o Google Maps será renderizado -->
-    <div id="map" class="map-canvas w-100" role="application" aria-label="Mapa de eventos"
-         style="height:70vh; min-height:400px;">
-      <!-- O mapa será inserido aqui pelo JS (google.maps.Map) -->
-    </div>
-
-    <!-- controles flutuantes (JS adiciona comportamento) -->
-    <div id="map-controls" class="position-absolute" style="top:12px; right:12px; z-index:6;">
-      <div class="btn-group" role="group" aria-label="Controles do mapa">
-        <button id="btn-geolocate" class="btn btn-sm btn-primary" title="Minha localização" type="button">
-          <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
-          <span class="visually-hidden">Minha localização</span>
-        </button>
-        <button id="btn-zoom-in" class="btn btn-sm btn-light" title="Aumentar zoom" type="button">+</button>
-        <button id="btn-zoom-out" class="btn btn-sm btn-light" title="Diminuir zoom" type="button">−</button>
-      </div>
-    </div>
+ <!-- Main -->
+<main>
+  <div class="map-container">
+    <div id="map" role="application" aria-label="Mapa de eventos"></div>
 
     <!-- legenda / contador de eventos visíveis -->
-    <div id="map-legend" class="position-absolute" style="left:12px; bottom:12px; z-index:6;">
+    <div id="map-legend" class="map-legend">
       <div class="card p-2 small">
         <div><strong id="visible-count">0</strong> eventos visíveis</div>
       </div>
     </div>
 
-    <!-- lugar para mensagens de loading / erros (JS manipula) -->
-    <div id="map-overlay" aria-live="polite" style="position:absolute; inset:0; pointer-events:none;"></div>
-
+    <!-- overlay de mensagens (carregando, erro, etc.) -->
+    <div id="map-overlay" aria-live="polite"></div>
   </div>
 </main>
+
 
         <!-- Footer -->
         <footer>
@@ -173,7 +156,6 @@
                 </div>
             </div>
         </footer>
-
     </div>
 
     <!-- Scripts -->
