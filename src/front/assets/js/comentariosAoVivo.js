@@ -38,8 +38,10 @@ function responderComentario(e) {
 
     e.preventDefault();
 
-    const comentarioDiv = $(this).closest('.comentario-geral'); // sobe até o bloco do comentário
-    const tituloComentario = comentarioDiv.find('.header-comentario-geral h5').text();
+    $('#label-resposta').remove(); 
+
+    const comentarioDiv = $(this).closest('.comentario'); // sobe até o bloco do comentário
+    const tituloComentario = comentarioDiv.find('h5').text();
     const textoComentario = comentarioDiv.find('> p').text();
 
     $('#label-resposta').remove();
@@ -63,7 +65,7 @@ function responderComentario(e) {
     });
 }
 
-function criarComentarioUsuario(e) {
+function criarNovoComentario(e) {
 
     const inputEnviarComentario = $('#input-comentario');
 
@@ -72,38 +74,7 @@ function criarComentarioUsuario(e) {
 
         const comentarioNovo = inputEnviarComentario.val();
 
-        const divComentarioUsuario = $('<div>').addClass('comentario-usuario');
-        const divHeaderComentario = $('<div>').addClass('header-comentario-usuario');
-        const tituloComentario = $('<h5>').text("Você");
-        const horarioComentario = $('<p>').text("há 23 min")
-
-        const dropupDiv = $('<div>').addClass('dropup-center dropup');
-        const button = $('<button>').addClass('btn').attr({
-            'type': 'button',
-            'data-bs-toggle': 'dropdown',
-            'aria-expanded': 'false'
-        });
-        const buttonIcon = $('<i>').addClass('fa-solid fa-ellipsis-vertical');
-        button.append(buttonIcon);
-
-        const dropdownMenu = $('<ul>').addClass('dropdown-menu');
-        const itemEditar = $('<li>');
-        const linkEditar = $('<a>').addClass('dropdown-item').attr('href', '#');
-        const iconEditar = $('<i>').addClass('fa-solid fa-pen');
-        linkEditar.append(iconEditar).append(' Editar Comentário');
-        itemEditar.append(linkEditar);
-        const itemExcluir = $('<li>');
-        const linkExcluir = $('<a>').addClass('dropdown-item').attr('href', '#');
-        const iconExcluir = $('<i>').addClass('fa-solid fa-trash');
-        linkExcluir.append(iconExcluir).append(' Excluir Comentário');
-        itemExcluir.append(linkExcluir);
-
-        dropdownMenu.append(itemEditar, itemExcluir);
-        dropupDiv.append(button, dropdownMenu);
-
-        divHeaderComentario.append(tituloComentario, horarioComentario, dropupDiv)
-
-        divComentarioUsuario.append(divHeaderComentario, comentarioNovo)
+        const divComentarioUsuario = formatarComentarioUsuario(comentarioNovo);
         $('#chat').append(divComentarioUsuario);
 
         inputEnviarComentario.val(" ")
@@ -146,7 +117,7 @@ function carregarDetalhesEvento() {
 }
 
 function formatarComentarioGeral(nome, tempo, mensagem) {
-    let divComentario = $('<div>').addClass('comentario-geral');
+    let divComentario = $('<div>').addClass('comentario comentario-geral');
 
     let divHeader = $('<div>').addClass('header-comentario-geral');
     let h5Nome = $('<h5>').text(nome);
@@ -159,21 +130,24 @@ function formatarComentarioGeral(nome, tempo, mensagem) {
         responderComentario.call(this, e);
     });
 
-    if (nome === 'João Prado' && tempo === 'há 23 min') {
-        divComentario.append(divHeader, pMensagem, aResponder, $('<div>').attr('id', 'repostas'));
-    } else {
-        divComentario.append(divHeader, pMensagem, aResponder);
-    }
+    let divRespostasContainer = $('<div>').addClass('container-respostas');
 
+    divComentario.append(divHeader, pMensagem, aResponder, divRespostasContainer);
     return divComentario;
 }
 
 function formatarComentarioUsuario(mensagem) {
-    let divComentario = $('<div>').addClass('comentario-usuario');
+    let divComentario = $('<div>').addClass('comentario comentario-usuario');
 
     let divHeader = $('<div>').addClass('header-comentario-usuario');
     let h5Nome = $('<h5>').text('Você');
     let pTempo = $('<p>').text('há 23 min');
+    let aResponder = $('<a>').attr('href', '#').text('Responder');
+    aResponder.on('click', function (e) {
+        responderComentario.call(this, e);
+    });
+
+    let divRespostasContainer = $('<div>').addClass('container-respostas');
 
     // Dropdown de opções
     let divDropup = $('<div>').addClass('dropup-center dropup');
@@ -198,7 +172,7 @@ function formatarComentarioUsuario(mensagem) {
     divHeader.append(h5Nome, pTempo, divDropup);
 
     let pMensagem = $('<p>').text(mensagem);
-    divComentario.append(divHeader, pMensagem);
+    divComentario.append(divHeader, pMensagem,aResponder,divRespostasContainer);
 
     return divComentario;
 }
@@ -214,12 +188,12 @@ function formatarInputComentario() {
         'placeholder': 'Deixe seu comentário...'
     });
     inputComentario.on('keydown', function (e) {
-        criarComentarioUsuario(e);
+        criarNovoComentario(e);
     })
 
     let spanIcone = $('<span>').addClass('input-group-text').html('<i class="fa-solid fa-paper-plane"></i>');
     spanIcone.on('click', function (e) {
-        criarComentarioUsuario(e)
+        criarNovoComentario(e)
     })
     divInputGroup.append(inputComentario, spanIcone);
     divRow.append(divInputGroup);
