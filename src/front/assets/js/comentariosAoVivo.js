@@ -1,3 +1,8 @@
+const USUARIO_LOGADO_ID = 101; 
+let comentarioIdCounter = 1;
+
+
+
 function formatarModalExcluirComentario() {
 
     const modal = $('<div>').addClass('modal fade').attr({
@@ -34,20 +39,34 @@ function formatarModalExcluirComentario() {
     return modal;
 }
 
+function formatarResposta(nome, tempo, mensagem) {
+    let divResposta = $('<div>').addClass('comentario-geral resposta-aninhada');
+
+    let divHeader = $('<div>').addClass('header-comentario-geral');
+    let h5Nome = $('<h5>').text(nome);
+    let pTempo = $('<p>').text(tempo);
+    divHeader.append(h5Nome, pTempo);
+
+    let pMensagem = $('<p>').text(mensagem);
+
+    divResposta.append(divHeader, pMensagem);
+    return divResposta;
+}
+
 function responderComentario(e) {
 
     e.preventDefault();
 
-    $('#label-resposta').remove(); 
+    $('#label-resposta').remove();
 
-    const comentarioDiv = $(this).closest('.comentario'); // sobe até o bloco do comentário
+    const comentarioDiv = $(this).closest('.comentario');
     const tituloComentario = comentarioDiv.find('h5').text();
     const textoComentario = comentarioDiv.find('> p').text();
 
-    $('#label-resposta').remove();
+    const comentarioPaiID = comentarioDiv.attr('data-id');
 
     const labelRespostaInput = $(`
-            <div id="label-resposta" class="p-2 mb-2" >
+            <div id="label-resposta" class="p-2 mb-2" data-pai-id="${comentarioPaiID}"> 
                 <strong>${tituloComentario}</strong><span style="float:right; cursor:pointer;" id="cancelar-resposta">
                     <i class="fa-solid fa-xmark"></i>
                 </span>
@@ -56,30 +75,64 @@ function responderComentario(e) {
             </div>
         `);
 
-
-
-    $('.comentario').before(labelRespostaInput);
-
-    $('#container-comentarios').on('click', '#cancelar-resposta', function () {
-        $('#label-resposta').remove();
-    });
+    $('#container-comentarios .row').before(labelRespostaInput);
 }
 
-function criarNovoComentario(e) {
+function enviarNovoComentario(e) {
 
     const inputEnviarComentario = $('#input-comentario');
+    const comentarioNovo = inputEnviarComentario.val().trim();
 
-    if (e.key === "Enter" || e === "click") {
+    if ((e.key === "Enter" || e === "click") && comentarioNovo.length > 0) {
         e.preventDefault();
 
-        const comentarioNovo = inputEnviarComentario.val();
+        const labelResposta = $('#label-resposta');
 
-        const divComentarioUsuario = formatarComentarioUsuario(comentarioNovo);
-        $('#chat').append(divComentarioUsuario);
+        if (labelResposta.length) {
 
-        inputEnviarComentario.val(" ")
+            const paiID = labelResposta.attr('data-pai-id');
+
+            const comentarioPai = $(`[data-id='${paiID}']`);
+
+            let containerRespostas = comentarioPai.find('.container-respostas');
+
+            if (containerRespostas.length === 0) {
+                containerRespostas = $('<details>').addClass('container-respostas');
+                let summaryElement = $('<summary>').text('Ver respostas (0)');
+                containerRespostas.append(summaryElement);
+
+                comentarioPai.append(containerRespostas);
+            }
+
+            const novaResposta = formatarResposta('Você', 'agora', comentarioNovo);
+
+            containerRespostas.append(novaResposta);
+
+            const totalRespostas = containerRespostas.find('.resposta-aninhada').length;
+            containerRespostas.find('summary').text(`Ver ${totalRespostas} respostas `);
+
+
+            labelResposta.remove();
+
+        } else {
+
+            const novoComentarioData = {
+                id: comentarioIdCounter++,
+                userId: USUARIO_LOGADO_ID,
+                nome: 'Você',
+                tempo: 'agora',
+                mensagem: comentarioNovo
+            };
+            const divComentarioUsuario = formatarComentario(novoComentarioData);
+            $('#chat').append(divComentarioUsuario);
+            const chat = $('#chat');
+            chat.scrollTop(chat.prop('scrollHeight'));
+        }
+
+        inputEnviarComentario.val("")
+
+
     }
-
 }
 
 function formatarInformacoesEvento() {
@@ -88,7 +141,6 @@ function formatarInformacoesEvento() {
     let h5Local = $('<h5>').text('Belo Horizonte, MG');
 
     let divStatus = $('<div>').attr('id', 'status');
-    // Ícone de status (verde)
     let divStatusIcone = $('<div>').attr('id', 'status-icone').css({
         'background-color': 'green',
         'border-radius': '50%',
@@ -116,63 +168,52 @@ function carregarDetalhesEvento() {
     return divContainerSuperior;
 }
 
-function formatarComentarioGeral(nome, tempo, mensagem) {
-    let divComentario = $('<div>').addClass('comentario comentario-geral');
+function formatarComentario(comentarioData) {
 
-    let divHeader = $('<div>').addClass('header-comentario-geral');
-    let h5Nome = $('<h5>').text(nome);
-    let pTempo = $('<p>').text(tempo);
+    let isUsuarioLogado = comentarioData.userId === USUARIO_LOGADO_ID;
+    let classeComentario = isUsuarioLogado ? 'comentario-usuario' : 'comentario-geral';
+    let nomeAutor = isUsuarioLogado ? 'Você' : comentarioData.nome;
+
+    let divComentario = $('<div>').addClass('comentario').addClass(classeComentario)
+        .attr('data-id', comentarioData.id) 
+        .attr('data-user-id', comentarioData.userId); 
+
+
+    let divHeader = $('<div>').addClass(isUsuarioLogado ? 'header-comentario-usuario' : 'header-comentario-geral');
+    let h5Nome = $('<h5>').text(nomeAutor);
+    let pTempo = $('<p>').text(comentarioData.tempo);
     divHeader.append(h5Nome, pTempo);
 
-    let pMensagem = $('<p>').text(mensagem);
+    if (isUsuarioLogado) {
+        let divDropup = $('<div>').addClass('dropup-center dropup');
+        let btnOpcoes = $('<button>').addClass('btn').attr({
+            'type': 'button',
+            'data-bs-toggle': 'dropdown',
+            'aria-expanded': 'false'
+        }).html('<i class="fa-solid fa-ellipsis-vertical"></i>');
+
+        let ulDropdown = $('<ul>').addClass('dropdown-menu');
+        let liEditar = $('<li>').append($('<a>').addClass('dropdown-item').attr('href', '#').html('<i class="fa-solid fa-pen"></i>Editar Comentário'));
+        let liExcluir = $('<li>').append($('<a>').addClass('dropdown-item').attr('href', '#').html('<i class="fa-solid fa-trash"></i>Excluir Comentário'));
+
+        liExcluir.on('click', function (e) {
+            e.preventDefault();
+            $('#modalExcluirComentario').modal('show');
+        });
+
+        ulDropdown.append(liEditar, liExcluir);
+        divDropup.append(btnOpcoes, ulDropdown);
+        divHeader.append(divDropup);
+    }
+
+    let pMensagem = $('<p>').text(comentarioData.mensagem);
+
     let aResponder = $('<a>').attr('href', '#').text('Responder');
     aResponder.on('click', function (e) {
         responderComentario.call(this, e);
     });
 
-    let divRespostasContainer = $('<div>').addClass('container-respostas');
-
-    divComentario.append(divHeader, pMensagem, aResponder, divRespostasContainer);
-    return divComentario;
-}
-
-function formatarComentarioUsuario(mensagem) {
-    let divComentario = $('<div>').addClass('comentario comentario-usuario');
-
-    let divHeader = $('<div>').addClass('header-comentario-usuario');
-    let h5Nome = $('<h5>').text('Você');
-    let pTempo = $('<p>').text('há 23 min');
-    let aResponder = $('<a>').attr('href', '#').text('Responder');
-    aResponder.on('click', function (e) {
-        responderComentario.call(this, e);
-    });
-
-    let divRespostasContainer = $('<div>').addClass('container-respostas');
-
-    // Dropdown de opções
-    let divDropup = $('<div>').addClass('dropup-center dropup');
-    let btnOpcoes = $('<button>').addClass('btn').attr({
-        'type': 'button',
-        'data-bs-toggle': 'dropdown',
-        'aria-expanded': 'false'
-    }).html('<i class="fa-solid fa-ellipsis-vertical"></i>');
-
-    let ulDropdown = $('<ul>').addClass('dropdown-menu');
-    let liEditar = $('<li>').append($('<a>').addClass('dropdown-item').attr('href', '#').html('<i class="fa-solid fa-pen"></i>Editar Comentário'));
-    let liExcluir = $('<li>').append($('<a>').addClass('dropdown-item').attr('href', '#').html('<i class="fa-solid fa-trash"></i>Excluir Comentário'));
-    liExcluir.on('click', function (e) {
-        e.preventDefault(); // Evita que a página role ou o link seja seguido
-        // Exibe o modal pelo seu ID
-        $('#modalExcluirComentario').modal('show'); 
-    });
-
-    ulDropdown.append(liEditar, liExcluir);
-
-    divDropup.append(btnOpcoes, ulDropdown);
-    divHeader.append(h5Nome, pTempo, divDropup);
-
-    let pMensagem = $('<p>').text(mensagem);
-    divComentario.append(divHeader, pMensagem,aResponder,divRespostasContainer);
+    divComentario.append(divHeader, pMensagem, aResponder,);
 
     return divComentario;
 }
@@ -188,12 +229,12 @@ function formatarInputComentario() {
         'placeholder': 'Deixe seu comentário...'
     });
     inputComentario.on('keydown', function (e) {
-        criarNovoComentario(e);
+        enviarNovoComentario(e);
     })
 
     let spanIcone = $('<span>').addClass('input-group-text').html('<i class="fa-solid fa-paper-plane"></i>');
     spanIcone.on('click', function (e) {
-        criarNovoComentario(e)
+        enviarNovoComentario(e)
     })
     divInputGroup.append(inputComentario, spanIcone);
     divRow.append(divInputGroup);
@@ -205,17 +246,18 @@ function carregarContainerComentarios() {
     let divContainerComentarios = $('<div>').attr('id', 'container-comentarios');
     let divChat = $('<div>').attr('id', 'chat');
 
-    // Exemplos de comentários gerais
-    divChat.append(formatarComentarioGeral('João Prado', 'há 23 min', 'Evento ta sensacional'));
-    divChat.append(formatarComentarioGeral('João Prado', 'há 23 min', 'Evento ta sensacional'));
-    divChat.append(formatarComentarioGeral('João Prado', 'há 23 min', 'Evento ta sensacional'));
-    divChat.append(formatarComentarioGeral('João Prado', 'há 23 min', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut, nostrum quia ipsa dolor praesentium a fuga expedita suscipit facilis porro facere laborum iusto modi, magnam sequi quam maxime delectus temporibus!'));
-    divChat.append(formatarComentarioGeral('João Prado', 'há 23 min', 'Evento ta sensacional'));
-    divChat.append(formatarComentarioGeral('João Prado', 'há 23 min', 'Evento ta sensacional'));
-    divChat.append(formatarComentarioGeral('João Prado', 'há 23 min', 'Evento ta sensacional'));
+    const mockComentarios = [
+        { id: comentarioIdCounter++, userId: 201, nome: 'Maria Silva', tempo: 'há 23 min', mensagem: 'Evento ta sensacional' },
+        { id: comentarioIdCounter++, userId: 202, nome: 'Pedro Alvez', tempo: 'há 18 min', mensagem: 'Gostei da estrutura do local' },
 
-    // Exemplo de comentário do usuário (Você)
-    divChat.append(formatarComentarioUsuario('Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut, nostrum quia ipsa dolor praesentium a fuga expedita suscipit facilis porro facere laborum iusto modi, magnam sequi quam maxime delectus temporibus!'));
+        { id: comentarioIdCounter++, userId: USUARIO_LOGADO_ID, nome: 'João Prado', tempo: 'há 15 min', mensagem: 'Que dia, pessoal!' },
+        { id: comentarioIdCounter++, userId: 203, nome: 'Lucas Ferreira', tempo: 'há 10 min', mensagem: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut, nostrum quia ipsa dolor praesentium a fuga expedita suscipit facilis porro facere laborum iusto modi, magnam sequi quam maxime delectus temporibus!' },
+        { id: comentarioIdCounter++, userId: 204, nome: 'Ana Costa', tempo: 'há 5 min', mensagem: 'Que legal!' },
+    ];
+
+    mockComentarios.forEach(comentario => {
+        divChat.append(formatarComentario(comentario));
+    });
 
     let divInputComentario = formatarInputComentario();
 
@@ -223,7 +265,6 @@ function carregarContainerComentarios() {
 
     return divContainerComentarios;
 }
-
 
 function carregarPaginaComentariosAoVivo() {
     let main = $('#main-content').empty();
@@ -240,4 +281,8 @@ $(document).ready(function () {
         carregarPaginaComentariosAoVivo();
         $('body').append(formatarModalExcluirComentario())
     }
+
+    $('#container-comentarios').on('click', '#cancelar-resposta', function () {
+        $('#label-resposta').remove();
+    });
 })

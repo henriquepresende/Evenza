@@ -101,7 +101,7 @@
 
 .header-comentario-geral {
     width: 100%;
-    max-width: 200px;
+    max-width: 300px;
     justify-self: start;
     flex-direction: row;
     gap: 15px;
@@ -148,7 +148,7 @@
 
 .header-comentario-usuario {
     width: 100%;
-    max-width: 173px;
+    max-width: 300px;
     justify-self: end;
     flex-direction: row;
 
