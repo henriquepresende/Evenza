@@ -53,7 +53,7 @@ function formatarResposta(nome, tempo, mensagem) {
     return divResposta;
 }
 
-function responderComentario(e) {
+function selecionarComentarioResposta(e) {
 
     e.preventDefault();
 
@@ -210,7 +210,7 @@ function formatarComentario(comentarioData) {
 
     let aResponder = $('<a>').attr('href', '#').text('Responder');
     aResponder.on('click', function (e) {
-        responderComentario.call(this, e);
+        selecionarComentarioResposta.call(this, e);
     });
 
     divComentario.append(divHeader, pMensagem, aResponder,);
