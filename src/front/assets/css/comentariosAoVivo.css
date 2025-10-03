@@ -147,12 +147,10 @@
 }
 
 .header-comentario-usuario {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
     width: 100%;
-    max-width: 300px;
-    justify-self: end;
-    flex-direction: row;
-
-    align-items: center;
 }
 
 .header-comentario-usuario h5 {
@@ -175,7 +173,8 @@
 
 .dropup button {
     padding: 0;
-    align-self: center;
+    align-self: flex-start;
+    margin-bottom: 4px;
 }
 
 .dropup button:focus {
