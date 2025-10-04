@@ -1,0 +1,110 @@
+/* Estilos para a página de Eventos ao Vivo */
+
+/* --- LAYOUT GERAL --- */
+body {
+    background-color: #f8f9fa; /* Fundo cinza bem claro */
+}
+
+.event-page-container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.event-showcase {
+    margin-bottom: 50px;
+}
+
+.showcase-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+/* --- GRID DE EVENTOS --- */
+.event-grid {
+    display: grid;
+    /* Cria 3 colunas em telas grandes */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+
+/* --- ESTILO DOS CARDS (reaproveitado e ajustado) --- */
+.event-card {
+    background-color: transparent;
+    transition: transform 0.2s ease-in-out;
+}
+.event-card:hover {
+    transform: translateY(-5px); /* Efeito de levantar o card */
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.event-card img {
+    width: 100%;
+    /* Deixa a imagem proporcional à largura */
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    margin-bottom: 15px;
+}
+
+.event-card .info {
+    padding: 0 5px;
+}
+
+.event-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.event-card .event-location {
+    font-size: 13px;
+    color: #6c757d;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.live-indicator {
+    font-size: 14px;
+    font-weight: 700;
+    color: #dc3545; /* Vermelho */
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.live-indicator::before {
+    content: '●'; /* Bolinha vermelha usando caractere */
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+
+/* --- RESPONSIVIDADE DO GRID --- */
+
+/* Para tablets - 2 colunas */
+@media (max-width: 992px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Para celulares - 1 coluna */
+@media (max-width: 768px) {
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+    .showcase-title {
+        font-size: 24px;
+    }
+}
