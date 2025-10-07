@@ -127,7 +127,7 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Nome           | Texto  | Obrigatório, até 100 caracteres   |                  | 
 | Data           | Data   | Obrigatório, formato dd/mm/yyyy |                  |
 | Status         | Texto  | “Ativo” ou "Em Andamento"         | Ativo            | 
-| Card do evento | Card   | Clicável, abre detalhes do evento |                  |
+
 
 *Visualizar Sumário Executivo*
 
