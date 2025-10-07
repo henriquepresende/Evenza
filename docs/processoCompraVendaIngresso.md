@@ -73,13 +73,13 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | [Ver no Mapa]        | Atividade abrir Google Maps     | default           |
 
 
-*Atividade Confirmar Carrinho*
+**Atividade Confirmar Carrinho**
 
 ![BPMN Compra/Venda Ingressos](images/PrototipoCarrinho.png)
 
 ![BPMN Compra/Venda Ingressos](images/PrototipoCarrinho2.png)
 
-| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | Titulo logado        |  Caixa de Texto               |             |                   |
 | Titulo evento         |  Caixa de Texto               |             |                   |
@@ -87,9 +87,8 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Estado Disponivel        |  Caixa de Texto               |             |                   |
 | Subtotal Compra             |  Caixa de Texto               |             |                   |
 
-| *Comandos*         |  *Destino*                   | *Tipo*          |
+| **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
-<<<<<<< HEAD
 | Finalizar Pedido | Atividade de Finalizar o Pedido  | (default/cancel/  ) |
 | Adicionar mais unidades do produto   | Atividade de acrescentar produto|  (default/cancel/   )              |
 | Retirar unidades do produto | Atividade de retirar um produto  | (default/cancel/  ) |
@@ -98,20 +97,6 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Compartilhar  | Atividade de Compartilhar o Pedido  | (default/cancel/  ) |
 | Finalizar Compra | Atividade de Finalizar a Compra | (default/cancel/  ) |
 | Continuar Comprando | Atividade de Continuar Comprando  | (default/cancel/  ) |
-=======
-| [Finalizar Pedido] | Atividade de Finalizar o Pedido  | (default/cancel/  ) |
-| [Adicionar mais unidades do produto]                    | Atividade de acrescentar produto                               |  (default/cancel/   )              |
-| [Retirar unidades do produto] | Atividade de retirar um produto  | (default/cancel/  ) |
-| [Excluir ] | Atividade de excluir o Pedido  | (default/cancel/  ) |
-| [Salvar para mais tarde] | Atividade de Salvar para mais tarde | (default/cancel/  ) |
-| [Compartilhar ] | Atividade de Compartilhar o Pedido  | (default/cancel/  ) |
-| [Finalizar Compra] | Atividade de Finalizar a Compra | (default/cancel/  ) |
-| [Continuar Comprando] | Atividade de Continuar Comprando  | (default/cancel/  ) |
-| [Confirmar carrinho]    |[Confirmação de carrinho e avanço para pagamento]| ---        |
-| [Selecionar Ingresso]| [Atividade de selecionar ingersso]                           | ---               |
->>>>>>> develop
-
-
 
 
 

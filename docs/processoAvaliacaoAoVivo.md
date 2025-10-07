@@ -38,23 +38,46 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Visualizar Todos Eventos**
 
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoTelaPaginaInicial.png)
+![Atividade: Visualizar Próximos Eventos](images/PrototipoTelaPaginaInicial.png)
 
-| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
 | ---             | ---              | ---            | ---               |
 | Barra de Pesquisa | Caixa de texto  |                |                   |
-| Card Evento                 | Área de texto                 |                |                   |
-| Icone SVG                 | Caixa de texto                  |                |                   |
+| Imagem Carrosel Principal     | Imagem                 |                |                   |
+| Titulo do carrosel     | Caixa de texto                 |                |                   |
+| Localização     | Caixa de texto                 |                |                   |
+| Data e hora    | Caixa de texto             |                |                   |
+| Nome evento carrosel secundário    | Caixa de texto             |                |                   |
+| Data e Hora carrosel secundário    | Caixa de texto             |                |                   |
+| Localização carrosel secundário    | Caixa de texto             |                |                   |
 
-| *Comandos*         |  *Destino*                   | *Tipo*          |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
+| Botão de Imagem | Página do evento selecionado  | (default/cancel/  ) |
+| Botão Setinha pro lado | Passar pra próxima imagem  | (default/cancel/  ) |
+| Botão Pesquisar | Página pesquisada  | (default/cancel/  ) |
 | Botão Ingressos | Página Meus Ingressos  | (default/cancel/  ) |
 | Botão de Mostrar Mapa | Página de Mapa                   |                                |
 | Botão Meu Perfil | Página Meu Perfil  | (default/cancel/  ) |
-| Botão Icone svg | Página de Eventos filtrados  | (default/cancel/  ) |
-| Botão Ao Vivo | Página de Eventos ao Vivo  | (default/cancel/  ) |
+| Botão de Mostrar Eventos Ao Vivo | Página Eventos Ao Vivo  | (default/cancel/  ) |
+| Botão Icone svg Shows | Página de Eventos de Show  | (default/cancel/  ) |
+| Botão Icone svg Teatros | Página de Eventos de Teatros  | (default/cancel/  ) |
+| Botão Icone svg Stand Up | Página de Eventos de Stand Up  | (default/cancel/  ) |
+| Botão Icone svg Passeios | Página de Eventos de Passeios  | (default/cancel/  ) |
+| Botão Icone svg Esportes | Página de Eventos de Esportes  | (default/cancel/  ) |
+| Botão Icone svg Palestras | Página de Eventos de Palestras  | (default/cancel/  ) |
+| Botão Icone svg Descontos | Página de Eventos com Desconto  | (default/cancel/  ) |
+| Botão Icone svg Cursos | Página de Eventos de Cursos  | (default/cancel/  ) |
+| Botão Icone svg Online | Página de Eventos Online  | (default/cancel/  ) |
+| Botão Icone svg Gastronomia | Página de Eventos de Gastronomia  | (default/cancel/  ) |
+| Botão Imagem evento secundario | Página de Descrição do Evento  | (default/cancel/  ) |
+| Botão Ver tudo | Página de todos os Eventos  | (default/cancel/  ) |
 
 
+
+
+**Atividade Visualizar Eventos ao Vivo**
 
 **Atividade Visualizar Eventos ao Vivo**
 
@@ -79,7 +102,6 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Botão Icone svg | Página de Eventos filtrados  | (default/cancel/  ) |
 
 
-
 **Atividade Visualizar Comentários de um Evento**
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
@@ -89,7 +111,6 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Nome do campo | tipo de dados  |                |                   |
 | Nome do Evento |  Caixa de Texto                |                |                   |
 | Banner Evento                 |  Imagem                  |                |                   |
-| Qualificacao do Evento |  Caixa de Texto                |                |                   |
 | Estado do Evento |  Caixa de Texto                |                |                   |
 | Municipio do Evento |  Caixa de Texto                |                |                   |
 | Disponibilidade do Evento |  Caixa de Texto                |                |                   |
@@ -163,6 +184,7 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 |Botao de Editar Comentario| editar comentario  | (default/cancel/  ) |
 | Botao de excluir comentario | Pagina de excluir comentario  |                   |
+|  Botao de 3 pontos |   Pop-up de editar/excluir comentario    |                   |
 
 **Atividade Deletar um Comentário**
 
