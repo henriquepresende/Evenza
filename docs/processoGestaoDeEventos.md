@@ -87,7 +87,6 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | [Data do evento]   |        [data ]          |                |                   |
 | [Hora do evento]   |        [hora ]          |                |                   |
 | [Dia da semana]       | ´[caixa de texto]             | ---            | ---               |
-
 | [Tipo do ingresso]   |        [caixa de texto ]          |                |                   |
 | [Banner do evento]   |        [Imagem ]          |                |                   |
 | [Nome do evento]   |        [Caixa de texto ]          |                |                   |
