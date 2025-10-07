@@ -40,103 +40,143 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoTelaPaginaInicial.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| [Barra de Pesquisa] | [Caixa de texto]  |                |                   |
-| [Card Evento]                 | [Área de texto]                 |                |                   |
-| [Icone SVG]                 | [Caixa de texto ]                 |                |                   |
+| Barra de Pesquisa | Caixa de texto  |                |                   |
+| Card Evento                 | Área de texto                 |                |                   |
+| Icone SVG                 | Caixa de texto                  |                |                   |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+| *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| [Botão Ingressos] | Página Meus Ingressos  | (default/cancel/  ) |
-| [Botão de Mostrar Mapa] | Página de Mapa                   |                                |
-| [Botão Meu Perfil] | Página Meu Perfil  | (default/cancel/  ) |
-| [Botão Icone svg] | Página de Eventos filtrados  | (default/cancel/  ) |
+| Botão Ingressos | Página Meus Ingressos  | (default/cancel/  ) |
+| Botão de Mostrar Mapa | Página de Mapa                   |                                |
+| Botão Meu Perfil | Página Meu Perfil  | (default/cancel/  ) |
+| Botão Icone svg | Página de Eventos filtrados  | (default/cancel/  ) |
 | Botão Ao Vivo | Página de Eventos ao Vivo  | (default/cancel/  ) |
+
 
 
 **Atividade Visualizar Eventos ao Vivo**
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/telaEventosAoVivo.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do Evento |  Caixa de Texto                |                |                   |
+| Barra de Pesquisa | Caixa de texto  |                |                   |
+| Card Evento                 | Área de texto                 |                |                   |
+| Icone SVG                 | Caixa de texto                  |                |                   |
+| Local                |    Caixa de texto            |                |                   |
+| Estado                |     Caixa de Texto             |                |                   |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+| *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
+| Nome do botão/link | Atividade/processo de destino  | (default/cancel/  ) |
 |                      |                                |                   |
+| Botão Ingressos | Página Meus Ingressos  | (default/cancel/  ) |
+| Botão de Mostrar Mapa | Página de Mapa                   |                                |
+| Botão Meu Perfil | Página Meu Perfil  | (default/cancel/  ) |
+| Botão Icone svg | Página de Eventos filtrados  | (default/cancel/  ) |
+
+
 
 **Atividade Visualizar Comentários de um Evento**
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do campo | tipo de dados  |                |                   |
+| Nome do Evento |  Caixa de Texto                |                |                   |
+| Banner Evento                 |  Imagem                  |                |                   |
+| Qualificacao do Evento |  Caixa de Texto                |                |                   |
+| Estado do Evento |  Caixa de Texto                |                |                   |
+| Municipio do Evento |  Caixa de Texto                |                |                   |
+| Disponibilidade do Evento |  Caixa de Texto                |                |                   |
+| Nome do ususario| caixa de texto |                |                   |
+| tempo da mensagem|caixa de texto|                |                   |
+|   Mensagem enviada   | area de texto | ---            | ---               |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+
+| *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Botão Responder    |    Atividade de responder    | (default/cancel/  ) |
+|  Botao de 3 pontos |   Pop-up de editar/excluir comentario    |                   |
+| Botao de enviar   | Atividade de enviar mensagem  | ---               |
+
+
 
 **Atividade Escrever um Comentário**
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do campo | tipo de dados  |                |                   |
+| Nome do Evento |  Caixa de Texto                |                |                   |
+| Banner Evento        |  Imagem                  |                |                   |
+| Qualificacao do Evento |  Caixa de Texto                |                |                   |
+| Estado do Evento |  Caixa de Texto                |                |                   |
+| Municipio do Evento |  Caixa de Texto               |                |                   |
+| Disponibilidade do Evento |  Caixa de Texto                |                |                   |
+| Nome do ususario| caixa de texto |                |                   |
+| tempo da mensagem|caixa de texto|                |                   |
+| Mensagem enviada   | area de texto | ---            | ---               |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+
+| *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Botão Responder    |    Atividade de responder    | (default/cancel/  ) |
+| Botao de 3 pontos |   Pop-up de editar/excluir comentario    |                   |
+| Botao de enviar   | Atividade de enviar mensagem  | ---               |
+
 
 **Atividade Responder um Comentário**
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoResponderComentario.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do ususario| caixa de texto |                |                   |
+| tempo da mensagem|caixa de texto|                |                   |
+|   Mensagem   | area de texto | ---            | ---               |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+
+| *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Botão de responder | responder comentario           | (default/cancel/  ) |
+|                     |                                |                   |
+
+
 
 **Atividade Editar um Comentário**
 
 ![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirEditarComentario.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
-|                 |                  |                |                   |
+| Nome do ususario| caixa de texto   |                |                   |
+| Tempo da mensagem|caixa de texto|                |                   |
+|  Mensagem      | area de texto | ---            | ---           |                 |                  |                |                   |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+| *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+|Botao de Editar Comentario| editar comentario  | (default/cancel/  ) |
+| Botao de excluir comentario | Pagina de excluir comentario  |                   |
 
 **Atividade Deletar um Comentário**
 
 <!-- Colocar print do Pop Up -->
 
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirEditarComentario.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoExcluirComentario.png)
 
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| [Nome do campo] | [tipo de dados]  |                |                   |
+| Nome do campo | tipo de dados  |                |                   |
 |                 |                  |                |                   |
 
-| **Comandos**         |  **Destino**                   | **Tipo**          |
+| *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| [Nome do botão/link] | Atividade/processo de destino  | (default/cancel/  ) |
-|                      |                                |                   |
+| Excluir Comentario   | Exclui o seu comentario  | (default/cancel/  ) |
+| Botão de Sair(X)     |  Sai do pop-up de excluir de excluir comentario |                   |
