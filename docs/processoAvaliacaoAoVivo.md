@@ -129,26 +129,16 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 **Atividade Escrever um Comentário**
 
-![Exemplo de um Modelo BPMN do PROCESSO 4](images/PrototipoVerCometários.png)
+![Exemplo de um Modelo BPMN do PROCESSO 4](images/ProtitipoEscreverComentario.png)
 
 | *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| Nome do campo | tipo de dados  |                |                   |
-| Nome do Evento |  Caixa de Texto                |                |                   |
-| Banner Evento        |  Imagem                  |                |                   |
-| Qualificacao do Evento |  Caixa de Texto                |                |                   |
-| Estado do Evento |  Caixa de Texto                |                |                   |
-| Municipio do Evento |  Caixa de Texto               |                |                   |
-| Disponibilidade do Evento |  Caixa de Texto                |                |                   |
-| Nome do ususario| caixa de texto |                |                   |
-| tempo da mensagem|caixa de texto|                |                   |
-| Mensagem enviada   | area de texto | ---            | ---               |
+| Deixe seu Comentário | caixa de texto  |                |                   |
+
 
 
 | *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
-| Botão Responder    |    Atividade de responder    | (default/cancel/  ) |
-| Botao de 3 pontos |   Pop-up de editar/excluir comentario    |                   |
 | Botao de enviar   | Atividade de enviar mensagem  | ---               |
 
 
