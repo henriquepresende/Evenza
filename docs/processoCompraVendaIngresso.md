@@ -163,11 +163,10 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Imagem         | Imagem | .png/.jpg/.jpeg, máx. 5 MB      | Placeholder genérico|
 | Nome           | Texto  | Obrigatório, até 100 caracteres   |                  | 
 | Data           | Data   | Obrigatório, formato dd/mm/yyyy |                  | 
-| Card do evento | Card   |  Exibe detalhes do evento         |                  |
+
 
 | Comando        | Destino            |*Tipo*          |
 | -------------- | ------------------ |------------------|
-| Card do evento | Página de detalhes |  default/link    |
 | Botão Download | Baixa pdf do Ingresso |               |
 
 
