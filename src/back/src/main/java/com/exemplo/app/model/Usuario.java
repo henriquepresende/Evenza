@@ -1,0 +1,68 @@
+package com.exemplo.app.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Table
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+@ToString
+@EqualsAndHashCode()
+public class Usuario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int codigoUsuario;
+
+    @NotBlank
+    private String cpf;
+
+    @Email
+    private String email;
+
+    @NotBlank
+    private String senhaHash;
+
+    @NotBlank
+    private char sexo;
+
+    @PastOrPresent
+    LocalDate dataNascimento;
+
+    @NotBlank
+    String telefone;
+
+    private String fotoPerfil;
+
+    @NotNull
+    @OneToOne
+    private Endereco endereco;
+
+    @OneToMany
+    private List<Evento> eventos;
+
+
+
+
+}
