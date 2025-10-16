@@ -65,7 +65,4 @@ public class Usuario {
     @OneToMany
     private List<Evento> eventos;
 
-
-
-
 }
