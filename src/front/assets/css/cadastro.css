@@ -21,10 +21,7 @@ body {
 
 
 #logo-superior-direita {
-    position: absolute;
-    top: 80px;
-    right: 360px;
-    z-index: 10;
+    margin-bottom: 30px;
 }
 
 #logo-superior-direita img {
@@ -142,3 +139,4 @@ a:hover {
     display: block;
     
 }
+
