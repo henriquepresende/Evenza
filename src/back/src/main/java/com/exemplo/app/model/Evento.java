@@ -13,6 +13,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Table
 @Entity
@@ -39,5 +40,5 @@ public class Evento {
     private String nomeLocalEvent;
     private Endereco endereco;
 
-    private List<Ingresso> listaIngressos;
+    private List<Ingressos> listaIngressos;
 }
