@@ -45,6 +45,11 @@ public class Usuario {
     private String senhaHash;
 
     @NotBlank
+    private String nome;
+
+    @NotBlank
+    private String sobrenome;
+
     private char sexo;
 
     @PastOrPresent
@@ -55,11 +60,17 @@ public class Usuario {
 
     private String fotoPerfil;
 
-    @NotNull
     @Embedded
     private Endereco endereco;
 
-    @OneToMany
+    @OneToMany(mappedBy = "usuario")
     private List<Evento> eventos;
+
+    @OneToMany(mappedBy = "usuario")
+    private List<Compra> compras;
+
+    public String getNomeCompleto(){
+        return nome + " " + sobrenome;
+    }
 
 }
