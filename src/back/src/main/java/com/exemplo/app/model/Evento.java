@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -40,5 +42,9 @@ public class Evento {
     private String nomeLocalEvent;
     private Endereco endereco;
 
+    @OneToMany(mappedBy = "evento")
     private List<Ingressos> listaIngressos;
+
+    @ManyToOne
+    private Usuario usuario;
 }
