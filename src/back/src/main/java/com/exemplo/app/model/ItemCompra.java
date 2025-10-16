@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
@@ -23,11 +24,17 @@ import lombok.Setter;
 public class ItemCompra {
     
     @EmbeddedId
-    private ItemCompra id;
+    private ItemCompraId id;
 
     @ManyToOne
     @MapsId("idCompra")
+    @JoinColumn(name = "id_compra")
     private Compra compra;
+
+    @ManyToOne
+    @MapsId("idIngr")
+    @JoinColumn(name = "id_ingr")
+    private Ingressos ingresso;
 
     @NotNull
     @Positive
