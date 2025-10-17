@@ -1,10 +1,12 @@
 package com.exemplo.app.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
@@ -58,6 +60,8 @@ public class Usuario {
     @NotBlank
     String telefone;
 
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
     private String fotoPerfil;
 
     @Embedded
