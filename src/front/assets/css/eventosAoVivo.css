@@ -1,0 +1,104 @@
+
+body {
+    background-color: #f8f9fa; 
+}
+
+.event-page-container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.event-showcase {
+    margin-bottom: 50px;
+    position: relative; 
+    padding: 0 40px; 
+}
+
+.showcase-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+}
+
+
+.swiper-slide {
+    width: auto;
+}
+
+.event-card {
+    background-color: transparent;
+    transition: transform 0.2s ease-in-out;
+    width: 290px;
+}
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.event-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    margin-bottom: 15px;
+}
+
+.event-card .info {
+    padding: 0 5px;
+}
+
+.event-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.event-card .event-location {
+    font-size: 13px;
+    color: #6c757d;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.live-indicator {
+    font-size: 14px;
+    font-weight: 700;
+    color: #dc3545; 
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.live-indicator::before {
+    content: '●'; 
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+.event-showcase .swiper-button-next,
+.event-showcase .swiper-button-prev {
+  color: #343a40;
+  top: 45%; 
+}
+
+.event-showcase .swiper-button-next::after,
+.event-showcase .swiper-button-prev::after {
+  font-size: 30px;
+  font-weight: 800;
+  text-shadow: 0px 1px 3px rgba(255, 255, 255, 0.7);
+}
+
+.event-showcase .swiper-button-prev {
+    left: 0;
+}
+.event-showcase .swiper-button-next {
+    right: 0;
+}

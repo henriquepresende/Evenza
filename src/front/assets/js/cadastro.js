@@ -7,6 +7,7 @@ function validarCadastro() {
     let nome = $('input[name="nome"]').val().trim();
     let cpf = $('input[name="cpf"]').val().trim();
     let email = $('input[name="email"]').val().trim();
+    let senha = $('input[name="senha"]').val().trim();
     let sexo = $('select[name="sexo"]').val();
     let dataNascimento = $('input[name="dataNascimento"]').val();
     let telefone = $('input[name="telefone"]').val().trim();
@@ -56,9 +57,9 @@ function validarCadastro() {
 
 function adicionarLogoSuperiorDireita(main) {
     let containerLogo = $('<div>').attr('id', 'logo-superior-direita');
-    let logoEvenza = $('<img>').attr('src', '../assets/img/LogoEvenza.png').addClass('img-fluid');
+    let logoEvenza = $('<img>').attr('src', '../assets/img/LogoEvenza2.png').addClass('img-fluid');
     containerLogo.append(logoEvenza);
-    main.append(containerLogo);
+    return containerLogo
 }
 
 function formatarInput(nome, placeholder, type = 'text', icon = '') {
@@ -115,13 +116,14 @@ function carregarCampoCadastro(main) {
     let divNome = formatarInput('nome', 'NOME', 'text', '<i class="fas fa-user"></i>');
     let divCpf = formatarInput('cpf', 'CPF (somente números)', 'text', '<i class="fas fa-id-card"></i>');
     let divEmail = formatarInput('email', 'EMAIL', 'email', '<i class="fas fa-envelope"></i>');
+    let divSenha = formatarInput('senha','Senha','password', '<i class="fa-solid fa-lock"></i>' )
     let divSexo = formatarSelectSexo();
     let divDataNascimento = formatarInput('dataNascimento', 'DATA DE NASCIMENTO', 'date', '<i class="fas fa-calendar"></i>');
     let divTelefone = formatarInput('telefone', 'TELEFONE (DDD + número)', 'text', '<i class="fas fa-phone"></i>');
     let divBotao = formatarBotaoCadastrar();
 
-    form.append(divNome, divCpf, divEmail, divSexo, divDataNascimento, divTelefone, divBotao);
-    divPrincipal.append(form);
+    form.append(divNome, divEmail, divSenha, divCpf, divSexo, divDataNascimento, divTelefone, divBotao);
+    divPrincipal.append(adicionarLogoSuperiorDireita,form);
     main.append(divPrincipal);
 }
 
@@ -141,7 +143,6 @@ function carregarPaginaCadastro() {
     if ($('main').hasClass('tela-login')) {
         let main = $('.tela-login').empty();
 
-        adicionarLogoSuperiorDireita(main); 
         carregarImagemLateral(main);
         carregarCampoCadastro(main);
     }

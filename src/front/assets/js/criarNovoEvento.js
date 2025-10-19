@@ -1,0 +1,603 @@
+//-------------------------------------- Função utilidade para criação de máscaras ----------------------
+function configurarTodasAsMascaras() {
+
+    VMasker($('.time-input')).maskPattern('99:99');
+
+    VMasker($('.cep-input')).maskPattern('99999-999');
+
+    VMasker($('.money-input')).maskMoney({
+        unit: 'R$',
+        decimal: ',',
+        delimeter: '.'
+    });
+}
+
+// -------------------------------------------- Todas as funções para seção 1 ------------------------------------------------
+// Função para inicialização do mapa (falta configurar o marker que aparecerá após o usuário inserir os dados)
+
+async function initMap() {
+    try {
+        // Importa as classes necessárias de forma assíncrona
+        const {
+            AdvancedMarkerElement,
+            PinElement
+        } = await google.maps.importLibrary("marker");
+
+        const position = {
+            lat: -19.933584,
+            lng: -43.950435
+        };
+
+        const map = new google.maps.Map(document.getElementById('maps'), {
+            zoom: 15,
+            center: position,
+            mapId: "DEMO_MAP_ID",
+            disableDefaultUI: false
+        });
+
+        const pin = new PinElement({
+            background: '#FF0000',
+            borderColor: '#FFFFFF',
+            glyphColor: '#FFFFFF',
+            scale: 1.2
+        });
+
+    } catch (error) {
+        console.error('Erro ao inicializar mapa:', error);
+    }
+}
+
+
+// Função de formatação da sessão 1 e seus elementos
+function formatarSecaoLocalEvento() {
+    let section = $('<div>').addClass('local-evento');
+    let titulo = $('<h2>').text('1. Local do Evento');
+    let container = $('<div>').attr('id', 'container-evento');
+    let containerInputs = $('<div>').attr('id', 'container-inputs')
+    let mapa = $('<div>').attr('id', 'maps');
+    let inputs = [
+        { placeholder: 'Nome do Local', className: '' },
+        { placeholder: 'CEP', className: 'cep-input' },
+        { placeholder: 'Endereço', className: '' },
+        { placeholder: 'Número', className: '' },
+        { placeholder: 'Complemento', className: '' },
+        { placeholder: 'Bairro', className: '' },
+        { placeholder: 'Cidade', className: '' }
+    ];
+
+    const estadosBrasil = [
+        "Acre", "Alagoas", "Amapá",
+        "Amazonas", "Bahia", "Ceará",
+        "Distrito Federal", "Espírito Santo", "Goiás",
+        "Maranhão", "Mato Grosso", "Mato Grosso do Sul",
+        "Minas Gerais", "Pará", "Paraíba",
+        "Paraná", "Pernambuco", "Piauí",
+        "Rio de Janeiro", "Rio Grande do Norte", "Rio Grande do Sul",
+        "Rondônia", "Roraima", "Santa Catarina",
+        "São Paulo", "Sergipe", "Tocantins"
+    ]
+
+    inputs.forEach(inputData => {
+        let row = $('<div>').addClass('row mb-3 justify-content-start');
+        let col = $('<div>').addClass('col-6');
+        let input = $('<input>').attr({
+            type: 'text',
+            class: 'form-control',
+            placeholder: inputData.placeholder,
+            'aria-label': inputData.placeholder
+        });
+
+        if (inputData.className) {
+            input.addClass(inputData.className);
+        }
+
+        col.append(input);
+        row.append(col);
+        containerInputs.append(row);
+    });
+
+    let rowEstado = $('<div>').addClass('row mb-3 justify-content-start mb-3');
+    let colEstado = $('<div>').addClass('col-3 btn-group dropend');
+    let dropdownBtn = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Estado');
+    let dropdownMenu = $('<ul>').addClass('dropdown-menu')
+    estadosBrasil.forEach(estado => {
+        dropdownMenu.append($('<li>').append(
+            $('<button>').addClass('dropdown-item').attr('type', 'button').text(estado).on('click', function () {
+                dropdownBtn.text(estado);
+            })
+        ))
+    })
+
+    colEstado.append(dropdownBtn, dropdownMenu);
+    rowEstado.append(colEstado);
+    container.append(containerInputs, mapa);
+    section.append(titulo, container, rowEstado);
+    return section;
+}
+
+// -------------------------------------------- Todas as funções para seção 2 ------------------------------------------------
+// Função para Remover miniatura da Imagem do upload do usuário
+function removerMiniatura() {
+    const uploadArea = $(this).closest('.upload-area');
+    uploadArea.find('img').remove();
+
+    let inputUpload = $('<input>').attr({
+        type: 'file',
+        id: 'fileInput',
+        multiple: true,
+        accept: 'image/*'
+    });
+    let labelUpload = $('<label>').addClass('upload-label').attr('for', 'fileInput').html('<div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><p>Clique ou arraste a imagem aqui</p>');
+
+    uploadArea.append(inputUpload, labelUpload)
+    configurarUpdateImagem(uploadArea, inputUpload)
+    $('.close-btn').hide();
+}
+
+//Função para reformatar a área de upload
+function restauraUpload(uploadArea) {
+    let inputUpload = $('<input>').attr({
+        type: 'file',
+        id: 'fileInput',
+        multiple: true,
+        accept: 'image/*'
+    });
+    let labelUpload = $('<label>').addClass('upload-label').attr('for', 'fileInput')
+        .html(`<div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        <p>Clique ou arraste a imagem aqui</p>
+        <p class="text-danger mt-2">Arquivo inválido! Selecione apenas imagens.</p>`);
+
+    uploadArea.append(inputUpload, labelUpload)
+    configurarUpdateImagem(uploadArea, inputUpload)
+}
+
+//Função de Manipulação dos Arquivos do usuário
+function manipularArquivos(files) {
+    const uploadArea = $('.upload-area');
+    const closeBtn = uploadArea.find('.close-btn');
+
+    uploadArea.empty();
+    uploadArea.css({
+        'background-color': 'transparent'
+    });
+
+    closeBtn.show();
+
+    for (const file of files) {
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                const img = $('<img>').attr('src', e.target.result).css({
+                    'width': '100%',
+                    'height': '100%',
+                    'object-fit': 'contain',
+                    'display': 'block',
+                    'border-radius': '8px'
+                });
+
+                const closeBtn = $('<span>')
+                    .addClass('close-btn')
+                    .html('<i class="fa-solid fa-xmark"></i>')
+                    .on('click', removerMiniatura)
+                    .show(); // já deixa visível
+
+                uploadArea.append(img, closeBtn);
+            };
+
+            reader.readAsDataURL(file);
+
+        } else {
+
+            restauraUpload(uploadArea);
+            closeBtn.hide();
+
+        }
+    }
+}
+
+// Funções de Upload de imagem, por meio do explorador de arquivos ou arrastando
+function configurarUpdateImagem(rowUpload, inputUpload) {
+
+    rowUpload.on('dragover', function (e) {
+        e.preventDefault();
+        rowUpload.addClass('highlight');
+    });
+
+    rowUpload.on('dragleave', function (e) {
+        e.preventDefault();
+        rowUpload.removeClass('highlight');
+    });
+
+    rowUpload.on('drop', function (e) {
+        e.preventDefault();
+        rowUpload.removeClass('highlight');
+
+        const files = e.originalEvent.dataTransfer.files;
+        manipularArquivos(files);
+    });
+
+    inputUpload.on('change', function (e) {
+        const files = e.target.files;
+        manipularArquivos(files);
+    });
+}
+
+//Função que formata a seção 2 e seus elementos
+function formatarSecaoInfoInicial() {
+    let section = $('<div>').addClass('info-inicial');
+    let titulo = $('<h2>').text('2. Informações Iniciais');
+
+    // Campo Nome do Evento
+    let rowNomeEvento = $('<div>').addClass('row g-3 justify-content-start');
+    let colNomeEvento = $('<div>').addClass('col-4 mb-3');
+    let inputNomeEvento = $('<input>').attr({
+        type: 'text',
+        class: 'form-control',
+        placeholder: 'Nome do Evento',
+        'aria-label': 'First name'
+    });
+    colNomeEvento.append(inputNomeEvento);
+    rowNomeEvento.append(colNomeEvento);
+
+    // Upload do Evento
+    let rowUpload = $('<div>').addClass('row g-3 justify-content-start');
+    let colUpload = $('<div>').addClass('col-4');
+    let uploadAreaContainer = $('<div>').addClass('upload-area');
+
+    let inputUpload = $('<input>').attr({
+        type: 'file',
+        id: 'fileInput',
+        multiple: true,
+        accept: 'image/*'
+    });
+    let labelUpload = $('<label>').addClass('upload-label').attr('for', 'fileInput').html('<div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><p>Clique ou arraste a imagem aqui</p>');
+
+
+    uploadAreaContainer.append(inputUpload, labelUpload);
+    colUpload.append(uploadAreaContainer);
+    rowUpload.append(colUpload);
+
+    configurarUpdateImagem(rowUpload, inputUpload);
+
+    let rowGenero = $('<div>').addClass('row g-6 justify-content-start mb-3');
+    let colGenero = $('<div>').addClass('col-4 btn-group dropend');
+    let dropdownBtnGenero = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Genero');
+    let dropdownMenuGenero = $('<ul>').addClass('dropdown-menu').append(
+        $('<li>').append($('<button>').addClass('dropdown-item').attr('type', 'button').text('Action')),
+        $('<li>').append($('<button>').addClass('dropdown-item').attr('type', 'button').text('Another action')),
+        $('<li>').append($('<button>').addClass('dropdown-item').attr('type', 'button').text('Something else here'))
+    );
+    colGenero.append(dropdownBtnGenero, dropdownMenuGenero);
+    rowGenero.append(colGenero);
+
+    section.append(titulo, rowNomeEvento, rowUpload, rowGenero);
+
+    return section;
+}
+
+
+// -------------------------------------------- Todas as funções para seção 3 ------------------------------------------------
+function configurarCampoTextoLivre() {
+    const toolbarOptions = [
+        ['bold', 'italic', 'underline'],
+        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'font': [] }],
+        [{ 'align': [] }],
+
+        [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'list': 'check' }],
+        [{ 'indent': '-1' }, { 'indent': '+1' }],
+
+        ['clean']
+    ];
+
+    const quill = new Quill('#editor', {
+        modules: {
+            toolbar: toolbarOptions
+        },
+        placeholder: 'Descreva seu Evento...',
+        theme: 'snow'
+    });
+}
+
+function formatarSecaoDescricaoEvento() {
+    let section = $('<div>').addClass('descricao-evento');
+    let titulo = $('<h2>').text('3. Descrição do Evento');
+    let row = $('<div>').addClass('row g-3 justify-content-start');
+    let form = $('<form>');
+    let formGroup = $('<div>').addClass('form-group');
+    let editor = $('<div>').attr('id', 'editor');
+
+    formGroup.append(editor);
+    form.append(formGroup);
+    row.append(form);
+    section.append(titulo, row);
+
+
+    return section;
+}
+
+// -------------------------------------------- Todas as funções para seção 4 ------------------------------------------------
+
+function formatarSecaoDataEvento() {
+    let section = $('<div>').addClass('data-evento');
+    let titulo = $('<h2>').text('4. Data do Evento');
+    let row = $('<div>').addClass('row g-4 justify-content-start');
+    let inputs = [{
+        placeholder: 'Data Inicio',
+        type: 'date'
+    }, {
+        placeholder: 'Horário Inicio',
+        type: 'text',
+        class: 'col-2 mb-3 data-inicio ',
+        isTimeInput: true
+    }, {
+        placeholder: 'Data Fim',
+        type: 'date'
+    }, {
+        placeholder: 'Horário Fim',
+        type: 'text',
+        isTimeInput: true
+    }];
+
+    inputs.forEach(inputData => {
+        let col = $('<div>').addClass('col-2 mb-3');
+        if (inputData.class) {
+            col.addClass(inputData.class);
+        }
+        let input = $('<input>').attr({
+            type: 'text',
+            class: 'form-control',
+            placeholder: inputData.placeholder
+        });
+
+        if (inputData.type === 'date') {
+            input.attr('onfocus', "(this.type='date')");
+        }
+        if (inputData.isTimeInput) {
+            input.addClass('time-input');
+        }
+
+        col.append(input);
+        row.append(col);
+    });
+    section.append(titulo, row);
+    return section;
+}
+
+
+// -------------------------------------------- Todas as funções para seção 5 ------------------------------------------------
+// Função para criação do card do ingresso após os dados serem inseridos pelo usuário
+function criarCardIngresso() {
+
+    const tituloIngresso = $('#NomeIngresso').val().trim();
+    const quantidadeIngresso = $('#quantidadeIngresso').val().trim();
+    const valorIngresso = $('#valorIngresso').val().trim();
+    const valorTotalIngresso = $('#valorTotalIngresso').val().trim(); 
+    const dataInicioVenda = $('#formIngresso input[placeholder="Data Inicio"]').val();
+    const horarioInicioVenda = $('#formIngresso input[placeholder="Horário Inicio"]').val();
+    const dataFimVenda = $('#formIngresso input[placeholder="Data Fim"]').val();
+    const horarioFimVenda = $('#formIngresso input[placeholder="Horário Fim"]').val();
+
+    if (!tituloIngresso || !quantidadeIngresso || !valorIngresso || !dataInicioVenda || !horarioInicioVenda || !dataFimVenda || !horarioFimVenda) {
+        alert('Por favor, preencha todos os campos do ingresso.');
+        return;
+    }
+
+
+
+    const sectionIngressos = $('.ingressos-evento'); // Adicionado
+    const cardIngresso = $('<div>').addClass('card mb-3 col-7');
+    const cardBody = $('<div>').addClass('card-body row justify-content-between align-items-start');
+
+    const cardContent = $('<div>').addClass('d-flex flex-row col-11 justify-content-between');
+    const titulo = $('<h5>').addClass('card-title').text(tituloIngresso);
+    const quantidade = $('<h5>').addClass('card-text').text(`Quantidade: ${quantidadeIngresso}`);
+    const valor = $('<h5>').addClass('card-text').text(`Valor: ${valorTotalIngresso}`);
+
+    cardContent.append(titulo,quantidade,valor);
+
+    const deleteButton = $('<button>').addClass('btn-close justify-self-end').attr('type', 'button').attr('aria-label', 'Close');
+    deleteButton.on('click', function() {
+        $(this).closest('.card').remove();
+    });
+
+    cardBody.append(cardContent, deleteButton);
+    cardIngresso.append(cardBody);
+
+    const botaoAdicionar = sectionIngressos.find('button.btn-primary').parent().parent();
+
+    botaoAdicionar.before(cardIngresso);
+
+    $('#modalIngresso').modal('hide');
+
+    $('#formIngresso')[0].reset();
+    $('#valorTotalIngresso').val('R$ 0,00');
+}
+
+// Função para criação do Modal/Pop up para adicionar ingressos
+function formatarModalIngresso() {
+    const modal = $('<div>').addClass('modal fade').attr({
+        'id': 'modalIngresso',
+        'tabindex': '-1',
+        'aria-labelledby': 'modalIngressoLabel',
+        'aria-hidden': 'true'
+    });
+
+    const modalDialog = $('<div>').addClass('modal-dialog modal-xl modal-dialog-centered');
+    const modalContent = $('<div>').addClass('modal-content');
+    const modalHeader = $('<div>').addClass('modal-header');
+    const modalBody = $('<div>').addClass('modal-body');
+    const modalFooter = $('<div>').addClass('modal-footer');
+
+    const modalTitle = $('<h3>').addClass('modal-title').attr('id', 'modalIngressoLabel').text('Criar ingresso');
+    const closeBtnHeader = $('<button>').addClass('btn-close').attr({
+        'type': 'button',
+        'data-bs-dismiss': 'modal',
+        'aria-label': 'Close'
+    });
+
+    const form = $('<form>').attr('id', 'formIngresso');
+
+    // Primeira linha de inputs (título, quantidade, valor)
+    const rowInputsPrincipais = $('<div>').addClass('row gx-2 mb-5');
+    const formGroupNome = $('<div>').addClass('mb-3 col-5');
+    const labelNome = $('<label>').addClass('form-label').attr('for', 'NomeIngresso').text('Título do ingresso');
+    const inputNome = $('<input>').addClass('form-control').attr({
+        'type': 'text',
+        'id': 'NomeIngresso',
+        'placeholder': 'Ingresso único, Meia-Entrada, VIP, etc.'
+    });
+    formGroupNome.append(labelNome, inputNome);
+
+    const formGroupQuantidade = $('<div>').addClass('mb-3 col-3');
+    const labelQuantidade = $('<label>').addClass('form-label').attr('for', 'quantidadeIngresso').text('Quantidade Ingressos');
+    const inputQuantidade = $('<input>').addClass('form-control').attr({
+        'type': 'text',
+        'id': 'quantidadeIngresso',
+        'placeholder': 'Ex: 100'
+    });
+    formGroupQuantidade.append(labelQuantidade, inputQuantidade);
+
+    const formGroupValor = $('<div>').addClass('mb-3 col-2');
+    const labelValor = $('<label>').addClass('form-label').attr('for', 'valorIngresso').text('Valor do Ingresso');
+    const inputValor = $('<input>').addClass('form-control money-input').attr({
+        'type': 'text',
+        'id': 'valorIngresso',
+        'placeholder': 'R$',
+    });
+    formGroupValor.append(labelValor, inputValor);
+
+    const divValorTotalIngresso = $('<div>').addClass('mb-3 col-2 d-flex flex-column justify-content-end');
+    const labelValorTotal = $('<label>').addClass('form-label').text('Total do Ingresso');
+    const valorTotalIngresso = $('<input>').addClass('form-control').attr({
+        'id': 'valorTotalIngresso',
+        'type': 'text',
+        'readonly': true,
+        'placeholder': 'R$ 0,00'
+    });
+    divValorTotalIngresso.append(labelValorTotal, valorTotalIngresso);
+    rowInputsPrincipais.append(formGroupNome, formGroupQuantidade, formGroupValor, divValorTotalIngresso);
+    
+    // Segunda linha de inputs (datas e horários) - Agora dentro de uma div
+    const rowPeriodoVenda = $('<div>').addClass('row g-4 justify-content-start');
+    const tituloDuracaoIngressos = $('<h5>').attr('id', 'titulo-segunda-secao-modal').text('Período de Venda do Ingresso: ');
+
+    const inputsPeriodo = [{
+        placeholder: 'Data Inicio',
+        type: 'date'
+    }, {
+        placeholder: 'Horário Inicio',
+        type: 'text',
+        class: 'col-2 mb-3 data-inicio ',
+        isTimeInput: true
+    }, {
+        placeholder: 'Data Fim',
+        type: 'date'
+    }, {
+        placeholder: 'Horário Fim',
+        type: 'text',
+        isTimeInput: true
+    }];
+
+    inputsPeriodo.forEach(inputData => {
+        let col = $('<div>').addClass('col-2 mb-3');
+        if (inputData.class) {
+            col.addClass(inputData.class);
+        }
+        let input = $('<input>').attr({
+            type: 'text',
+            class: 'form-control',
+            placeholder: inputData.placeholder
+        });
+
+        if (inputData.type === 'date') {
+            input.attr('onfocus', "(this.type='date')");
+        }
+        if (inputData.isTimeInput) {
+            input.addClass('time-input');
+        }
+
+        col.append(input);
+        rowPeriodoVenda.append(col);
+    });
+
+    form.append(rowInputsPrincipais, tituloDuracaoIngressos, rowPeriodoVenda);
+    modalBody.append(form);
+
+    inputValor.on('change', function () {
+        let valor = $(this).val();
+        let valorNumerico = parseFloat(valor.replace('R$', '').replace('.', '').replace(',', '.')) || 0;
+        let valorTotal = valorNumerico * 1.05;
+        valorTotalIngresso.val(`R$ ${valorTotal.toFixed(2).replace('.', ',').replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')}`);
+    });
+
+    const closeBtnFooter = $('<button>').addClass('btn btn-secondary').attr('data-bs-dismiss', 'modal').text('Cancelar');
+    const saveBtnFooter = $('<button>').addClass('btn btn-primary').attr('type', 'button').text('Criar ingresso').on('click',criarCardIngresso);
+
+    modalHeader.append(modalTitle, closeBtnHeader);
+    modalFooter.append(closeBtnFooter, saveBtnFooter);
+    modalContent.append(modalHeader, modalBody, modalFooter);
+    modalDialog.append(modalContent);
+    modal.append(modalDialog);
+
+    return modal;
+}
+
+// Função para criar a seção "5. Ingressos"
+function formatarSecaoIngressos() {
+    let section = $('<div>').addClass('ingressos-evento');
+    let titulo = $('<h2>').text('5. Ingressos');
+    let row = $('<div>').addClass('row g-3 justify-content-start');
+    let col = $('<div>').addClass('d-grid gap-2 col-2');
+    let button = $('<button>')
+        .addClass('btn btn-primary')
+        .attr({
+            'type': 'button',
+            'data-bs-toggle': 'modal',
+            'data-bs-target': '#modalIngresso'
+        })
+        .html('<i class="fa-solid fa-plus"></i> Adicionar Ingresso');
+    col.append(button);
+    row.append(col);
+    section.append(titulo, row);
+    return section;
+}
+
+
+
+// ---------------------------Criação do botão Final de salvar (falta conexão com os dados posteriormente)-------------------------------------
+function formatarBotaoSalvar() {
+    let divBotao = $('<section>').addClass('d-grid gap-2 col-2 mx-auto');
+    let botaoLogin = $('<button>').attr({
+        type: 'submit',
+        class: 'btn btn-primary btn-lg',
+        id: 'botao-salvar'
+    }).text('Salvar Evento');
+    return divBotao.append(botaoLogin)
+}
+
+
+
+//--------------------------- Função principal para carregar o conteúdo na página -------------------------------------------------------------
+function carregarPaginaCriarEvento() {
+    let main = $('#main-content');
+    if (main.length > 0) {
+        main.append(formatarSecaoLocalEvento(), formatarSecaoInfoInicial(), formatarSecaoDescricaoEvento(), formatarSecaoDataEvento(), formatarSecaoIngressos(), formatarBotaoSalvar());
+    }
+
+    $('body').append(formatarModalIngresso);
+
+    initMap();
+
+    configurarCampoTextoLivre();
+
+    configurarTodasAsMascaras();
+}
+
+//-------------------------------- Quando o documento estiver pronto, execute a função para carregar o conteúdo --------------------------------
+$(document).ready(function () {
+    carregarPaginaCriarEvento();
+
+});

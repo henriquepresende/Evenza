@@ -2,7 +2,7 @@
 
 Nosso primeiro processo será a gestão de usuários. Contará com telas de Login, Cadastro, Vizualização, Alteração de dados e Exclusão do usuário. Projetamos tornar a experiência mais intuitiva possível para, facilitar a experiência do usuário.
 
-![BPMN processo 1: Gestão de Usuário](images/BPMNGestaoUsuarios.jpeg "Modelo BPMN do Processo Gestão de Usuário.")
+![BPMN processo 1: Gestão de Usuário](images/BPMNGestaoUsuarios.png "Modelo BPMN do Processo Gestão de Usuário.")
 
 #### Detalhamento das atividades
 
@@ -47,6 +47,7 @@ Nosso primeiro processo será a gestão de usuários. Contará com telas de Logi
 | nome            | Caixa de texto   |texto comum     |                   |
 | email           | Caixa de Texto   |formato de e-mail |                 |
 | senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
+| foto            | Upload de arquivo   | apenas imagens (jpeg, png, etc.) |           |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
@@ -55,11 +56,6 @@ Nosso primeiro processo será a gestão de usuários. Contará com telas de Logi
 **Excluir Usuário**
 
 ![Protótipo de Tela Excluir Usuario](images/PrototipoTelaExcluirConta.png)
-
-| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
-| ---             | ---              | ---            | ---               |
-| Excluir         | Botão            |                |                   |
-| Sair            | Botão            |                |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
