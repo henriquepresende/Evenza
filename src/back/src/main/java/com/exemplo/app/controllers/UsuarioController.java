@@ -32,4 +32,11 @@ public class UsuarioController {
 
         return ResponseEntity.ok().build();
     }
+
+    @GetMapping("/email/{email}")
+    public ResponseEntity<Usuario> buscarUsuarioPorEmail(@PathVariable String email) {
+        return usuarioRepository.findByEmail(email)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }
