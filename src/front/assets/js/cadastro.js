@@ -214,10 +214,10 @@ async function validarCadastro(event) {
         // Objeto DTO que o seu Spring Boot espera!
         const dadosUsuario = {
             // Os nomes das chaves (nome, cpf, email, etc.) DEVEM bater com os campos do seu DTO de registro no Java
-            nome: nome,
+            nomeCompleto: nome,
             cpf: cpf,
             email: email,
-            senhaHash: senha, // Seu DTO deve ter um campo 'senhaHash'
+            senha: senha, // Seu DTO deve ter um campo 'senhaHash'
             sexo: sexo,
             dataNascimento: dataNascimento,
             telefone: telefone
@@ -235,19 +235,15 @@ async function validarCadastro(event) {
             const data = await response.json();
 
             if (response.ok) {
-                // Sucesso!
-                alert('Cadastro realizado com sucesso! Faça login.');
                 console.log('Sucesso na resposta do Back-end:', data);
-                // window.location.href = 'login.html'; // Descomente para redirecionar
+                window.location.href = 'login.html'; // Descomente para redirecionar
             } else {
                 // Erro do servidor (ex: 409 Conflict - CPF/Email já cadastrado)
                 console.error('Erro no cadastro:', data);
-                alert(`Erro ao cadastrar: ${data.message || 'Verifique se o CPF/Email já está cadastrado.'}`);
             }
         } catch (error) {
             // Erro de rede (CORS ou servidor Java desligado)
             console.error('Falha de comunicação:', error);
-            alert('Falha ao conectar com o back-end. Verifique se o servidor Java está rodando.');
         }
     }
 }
