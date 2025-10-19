@@ -64,9 +64,6 @@ public class Usuario {
     @Column(columnDefinition = "LONGTEXT")
     private String fotoPerfil;
 
-    @Embedded
-    private Endereco endereco;
-
     @OneToMany(mappedBy = "usuario")
     private List<Evento> eventos;
 
