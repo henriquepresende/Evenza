@@ -1,9 +1,15 @@
+const API_URL_LOGIN = 'http://localhost:8080/auth/login';
+
 function exibirErro(mensagem, elemento) {
     let erro = $('<div>').addClass('mensagem-erro').text(mensagem);
     elemento.closest('.form-group').append(erro);
 }
 
-function validarLoginESenha(){
+async function validarLoginESenha(event) {
+    // 1. Impedir o recarregamento da página
+    event.preventDefault();
+
+    // 2. Coletar dados (como no seu código original)
     let email = $('input[type="email"]').val().trim();
     let senha = $('input[type="password"]').val();
 
@@ -12,6 +18,7 @@ function validarLoginESenha(){
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    // 3. Validar campos (como no seu código original)
     if (email === '') {
         exibirErro('O campo de e-mail não pode ficar vazio.', $('input[type="email"]'));
         formularioValido = false;
@@ -25,8 +32,47 @@ function validarLoginESenha(){
         formularioValido = false;
     }
 
+    // 4. Enviar ao Backend se o formulário for válido
     if (formularioValido) {
-        alert('Formulário válido! Pronto para enviar.');
+
+        // Criamos o objeto DTO que o backend espera (LoginRequestDTO)
+        const loginData = {
+            email: email,
+            senha: senha
+        };
+
+        try {
+            const response = await fetch(API_URL_LOGIN, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(loginData),
+            });
+
+            // 5. Lidar com a Resposta
+            if (response.ok) {
+                // Sucesso!
+                const data = await response.json(); // Pega o {name, token} do backend
+
+                // Salva o token no sessionStorage (como no vídeo)
+                sessionStorage.setItem('auth-token', data.token);
+                // Salva o nome do usuário para usar em outras páginas
+                sessionStorage.setItem('user-name', data.name); 
+                
+                // Redireciona para a página principal (ajuste o nome se for diferente)
+                window.location.href = '../index.html'; 
+
+            } else {
+                // Falha (ex: 400 Bad Request, 403 Forbidden)
+                alert('E-mail ou senha inválidos. Tente novamente.');
+            }
+
+        } catch (error) {
+            // Erro de rede (servidor offline, CORS, etc.)
+            console.error('Falha de comunicação:', error);
+            alert('Não foi possível conectar ao servidor. Tente novamente mais tarde.');
+        }
     }
 }
 
@@ -88,10 +134,7 @@ function carregarCampoLogin(main) {
 
     let containerLogo = formatarContainerLogo();
 
-    let form = $('<form>').attr('novalidate', 'novalidate').on('submit',function(event){
-        event.preventDefault();
-        validarLoginESenha();
-    });
+    let form = $('<form>').attr('novalidate', 'novalidate').on('submit', validarLoginESenha);
 
     let divPrimeiroInput = formatarInputLogin();
     let divSegundoInput = formatarInputSenha();
