@@ -12,3 +12,16 @@ const modalOverlay = document.getElementById('modalOverlay');
           alert("Conta excluída (aqui depois vai a lógica com JSON)");
           fecharModal();
         }
+
+        function toggleSenha() {
+          const senhaInput = document.getElementById('senha');
+          const toggleIcon = document.querySelector('.toggle-senha i');
+
+          if (senhaInput.type === 'password') {
+            senhaInput.type = 'text';
+            toggleIcon.className = 'fas fa-eye-slash';
+          } else {
+            senhaInput.type = 'password';
+            toggleIcon.className = 'fas fa-eye';
+          }
+        }
