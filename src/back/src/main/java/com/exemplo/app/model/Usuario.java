@@ -29,7 +29,7 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @Setter
-@ToString
+@ToString(exclude = {"eventos", "compras"})
 @EqualsAndHashCode()
 public class Usuario {
 
