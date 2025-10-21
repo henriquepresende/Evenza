@@ -34,17 +34,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 async function carregarDadosUsuario() {
-  const token = localStorage.getItem('token');
-  const email = localStorage.getItem('email');
 
-  if (!token || !email) {
-    console.error('Token ou email não encontrados. Faça login primeiro.');
+  const token = sessionStorage.getItem('auth-token');
+
+  if (!token) {
+    console.error('Token não encontrado. Faça login primeiro.');
     //window.location.href = '/login.html'; 
     return;
   }
 
   try {
-    const response = await fetch(`${API_URL}/usuarios/email/${email}`, {
+
+    const response = await fetch(`${API_URL}/usuarios/me`, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -52,6 +53,7 @@ async function carregarDadosUsuario() {
     });
 
     if (!response.ok) {
+      // Se o token for inválido ou expirado, o backend retornará 401 ou 403
       throw new Error('Falha ao buscar dados do usuário: ' + response.statusText);
     }
 
@@ -99,7 +101,7 @@ function setupUploadFoto() {
 }
 
 async function enviarFotoParaBackend(foto) {
-  const token = localStorage.getItem('token');
+  const token = sessionStorage.getItem('auth-token');
   if (!token) {
     console.error('Token não encontrado.');
     return;

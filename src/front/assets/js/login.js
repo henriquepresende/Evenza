@@ -57,8 +57,6 @@ async function validarLoginESenha(event) {
 
                 // Salva o token no sessionStorage (como no vídeo)
                 sessionStorage.setItem('auth-token', data.token);
-                // Salva o nome do usuário para usar em outras páginas
-                sessionStorage.setItem('user-name', data.name); 
                 
                 // Redireciona para a página principal (ajuste o nome se for diferente)
                 window.location.href = '../index.html'; 
@@ -91,7 +89,7 @@ function formatarTextoNaoCadastrado(){
     let texto1 = 'Não é cadastrado? ';
     let br = $('<br>');
     let texto2 = 'Crie sua conta ';
-    let linkAqui = $('<a>').attr('href', '#').text('aqui');
+    let linkAqui = $('<a>').attr('href', 'cadastro.html').text('aqui');
     paragrafo.text(texto1).append(br).append(texto2).append(linkAqui);
     return divNaoCadastrado.append(paragrafo);
 }
