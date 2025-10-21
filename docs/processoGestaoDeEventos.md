@@ -298,3 +298,15 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
 | Excluir ingresso | Fim atividade excluir ingresso  | (default/cancel/  ) |
+
+*Atividade Visualizar Mapa*
+
+![BPMN Compra/Venda Ingressos](images/ProtitipoMapa.png)
+
+| *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
+| ---             | ---              | ---            | ---               |
+| Banner do evento | Imagem  |                |                   |
+
+| *Comandos*         |  *Destino*                   | *Tipo*          |
+| ---                  | ---                            | ---               |
+| Imagem do evento | Início atividade visualizar um evento  | (default/cancel/  ) |
