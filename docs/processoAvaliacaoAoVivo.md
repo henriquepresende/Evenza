@@ -50,6 +50,8 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Nome evento carrosel secundário    | Caixa de texto             |                |                   |
 | Data e Hora carrosel secundário    | Caixa de texto             |                |                   |
 | Localização carrosel secundário    | Caixa de texto             |                |                   |
+| Imagem Carrosel Segundario    | Imagem                 |                |                   |
+
 
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
@@ -87,10 +89,12 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | ---             | ---              | ---            | ---               |
 | Nome do Evento |  Caixa de Texto                |                |                   |
 | Barra de Pesquisa | Caixa de texto  |                |                   |
-| Card Evento                 | Área de texto                 |                |                   |
-| Icone SVG                 | Caixa de texto                  |                |                   |
 | Local                |    Caixa de texto            |                |                   |
 | Estado                |     Caixa de Texto             |                |                   |
+| Imagem do evento   | Imagem              | ---            | ---               |
+| Status do Evento   | Caixa de Texto      | ---            | ---               |
+
+
 
 | *Comandos*         |  *Destino*                   | *Tipo*          |
 | ---                  | ---                            | ---               |
@@ -99,7 +103,6 @@ _* **Tabela** - campo formado por uma matriz de valores_
 | Botão Ingressos | Página Meus Ingressos  | (default/cancel/  ) |
 | Botão de Mostrar Mapa | Página de Mapa                   |                                |
 | Botão Meu Perfil | Página Meu Perfil  | (default/cancel/  ) |
-| Botão Icone svg | Página de Eventos filtrados  | (default/cancel/  ) |
 
 
 **Atividade Visualizar Comentários de um Evento**
@@ -185,7 +188,6 @@ _* **Tabela** - campo formado por uma matriz de valores_
 
 | *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
-| Nome do campo | tipo de dados  |                |                   |
 |                 |                  |                |                   |
 
 | *Comandos*         |  *Destino*                   | *Tipo*          |

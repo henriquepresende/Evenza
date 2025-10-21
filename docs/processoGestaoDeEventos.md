@@ -35,7 +35,7 @@ _* *Link* - campo que armazena uma URL_
 
 _* *Tabela* - campo formado por uma matriz de valores_
 
-*Visualizar Próximos Eventos*
+**Visualizar Próximos Eventos**
 
 ![Atividade: Visualizar Próximos Eventos](images/PrototipoTelaPaginaInicial.png)
 
@@ -49,6 +49,8 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Nome evento carrosel secundário    | Caixa de texto             |                |                   |
 | Data e Hora carrosel secundário    | Caixa de texto             |                |                   |
 | Localização carrosel secundário    | Caixa de texto             |                |                   |
+| Imagem Carrosel Segundario    | Imagem                 |                |                   |
+
 
 
 | *Comandos*         |  *Destino*                   | *Tipo*          |
@@ -72,10 +74,16 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Botão Icone svg Gastronomia | Página de Eventos de Gastronomia  | (default/cancel/  ) |
 | Botão Imagem evento secundario | Página de Descrição do Evento  | (default/cancel/  ) |
 | Botão Ver tudo | Página de todos os Eventos  | (default/cancel/  ) |
+| Botão Setinha pro lado carrosel segundario| Passar pra próxima imagem  | (default/cancel/  ) |
+| Botão de Imagem do carrosel segundario | Página do evento selecionado  | (default/cancel/  ) |
 
 
 
-*Atividade Visualizar um Evento*
+
+
+
+
+**Atividade Visualizar um Evento**
 
 ![Protipo da tela "Detalhes do evento"](images/detalhesEvento.png)
 
@@ -99,7 +107,7 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | [Comprar Ingresso]   | Atividade comprar ingresso      | default           |
 
 
-*Visualizar Todos os Eventos*
+**Visualizar Todos os Eventos**
 
 ![Atividade: isualizar Todos os Eventos](images/BuscarEventos.png)
 
@@ -128,7 +136,7 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Status         | Texto  | “Ativo” ou "Em Andamento"         | Ativo            | 
 
 
-*Visualizar Sumário Executivo*
+**Visualizar Sumário Executivo**
 
 ![Atividade: Visualizar Sumário Executivo](images/PrototipoSumarioExecutivo.png)
 
@@ -148,7 +156,7 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Editar Evento | Início Atividade Editar Evento  | (default/cancel/  ) |
 | Excluir Evento | Início Atividade Excluir evento   |                   |
 
-*Editar Evento*
+**Editar Evento**
 
 ![Atividade: Editar Evento](images/PrototipoCriarEvento.png)
 

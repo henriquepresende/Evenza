@@ -69,6 +69,8 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | ---             | ---              | ---            | ---               |
 | Valor do ingresso   |        Numero           |                |                   |
 | Tipo do ingresso   |        caixa de texto           |                |                   |
+| Quantidade de Ingerssos | caixa de texto             | ---            | ---               |
+
 
 | *Comandos*         |  *Destino*                   | *Tipo* |
 | ---                  | ---                            | ---               |
@@ -91,6 +93,8 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Imagem evento         |  Imagem               |             |                   |
 | Estado Disponivel        |  Caixa de Texto               |             |                   |
 | Subtotal Compra             |  Caixa de Texto               |             |                   |
+| Quantidade de Ingerssos | caixa de texto             | ---            | ---               |
+
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
@@ -105,7 +109,7 @@ _* *Tabela* - campo formado por uma matriz de valores_
 
 
 
-*Atividade Confirmar Dados*
+**Atividade Confirmar Dados**
 
 ![BPMN Compra/Venda Ingressos](images/PrototipoConfirmarDados.png)
 
@@ -121,13 +125,14 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | ---                  | ---                            | ---               |
 | Ir para o Pagamento | Início atividade Realizar Pagamento  |                |                   |
 
-*Atividade Realizar Pagamento*
+**Atividade Realizar Pagamento**
 
 ![BPMN Compra/Venda Ingressos](images/PrototipoTelaPagamentoPIX.png)
 
 | *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
 | [QR code     ] | [Imagem ]  |                |                   |
+| [Codigo PIX]            | ´[Caixa de texto]              | ---            | ---               |
 
 
 
@@ -168,5 +173,3 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Comando        | Destino            |*Tipo*          |
 | -------------- | ------------------ |------------------|
 | Botão Download | Baixa pdf do Ingresso |               |
-
-
