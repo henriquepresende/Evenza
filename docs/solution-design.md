@@ -7,7 +7,7 @@
 
 ### 4.2. Tecnologias
 
-_Descreva qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços Web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas._
+Para o desenvolvimento da solução proposta serão utilizadas tecnologias e ferramentas que possibilitam a criação de uma aplicação completa, interativa e de fácil manutenção, com recursos voltados ao armazenamento, exibição e atualização de dados de forma eficiente. Serão aplicados frameworks e bibliotecas que auxiliam na construção de interfaces modernas, responsivas e intuitivas, garantindo uma boa experiência ao usuário, além do uso de ferramentas de versionamento que facilitam o trabalho colaborativo e a organização das etapas do projeto. Essas tecnologias foram escolhidas por sua compatibilidade, praticidade e integração, contribuindo para uma implementação eficaz da solução proposta.
 
 | **Dimensão**   | **Tecnologia**  |
 | ---            | ---             |
