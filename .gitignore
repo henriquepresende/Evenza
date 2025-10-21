@@ -48,3 +48,6 @@ replay_pid*
 
 # Pasta de saída da compilação do Maven
 src/back/target/
+
+# Remover a pasta target do controle de versão, se já estiver sendo rastreada
+git rm -r --cached src/back/target
