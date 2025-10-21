@@ -147,6 +147,8 @@ _* *Tabela* - campo formado por uma matriz de valores_
 
 | *Campo*       | *Tipo*         | *Restrições* | *Valor default* |
 | ---             | ---              | ---            | ---               |
+| [QR code     ] | [Imagem ]  |                |                   |
+| Horario           | ´[Area de texto]              | ---            | ---               |
 | Nome Do Evento | Area de texto  |                |                   |
 | Data do Evento   |        Data           |                |                   |
 | Localização do Evento   |        Caixa de Texto           |                |                   |
