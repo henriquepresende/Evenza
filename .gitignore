@@ -45,3 +45,6 @@ replay_pid*
 # Histórico local do IDE
 .history/
 **/application.properties
+
+# Pasta de saída da compilação do Maven
+src/back/target/
