@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
   carregarFotoUsuario();
   setupUploadFoto();
   
-  // A lógica do botão "Salvar" foi removida e será feita por outra pessoa.
 });
 
 async function carregarFotoUsuario() {
@@ -41,7 +40,6 @@ async function carregarFotoUsuario() {
 
   } catch (error) {
     console.error('Erro ao carregar dados do usuário:', error);
-    // Não vamos mais alertar, para não interferir no trabalho da outra pessoa.
   }
 }
 
