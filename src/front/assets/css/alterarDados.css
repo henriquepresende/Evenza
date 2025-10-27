@@ -23,47 +23,97 @@ main {
     color: #1F4061;
 }
 
-.form-control {
-    background-color: #f5f5f5;
+/* Novo layout para dividir a tela */
+.alterar-dados-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar a linha em telas pequenas */
+    justify-content: space-between;
+}
+
+.form-data-container {
+    flex-basis: 50%; /* ATUALIZADO: Diminuído de 55% para empurrar a foto */
+    min-width: 300px; /* Largura mínima */
+}
+
+.foto-container-alterar {
+    flex-basis: 45%; /* ATUALIZADO: Aumentado de 40% */
+    min-width: 300px; /* Largura mínima */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+}
+
+/* --- Estilos dos campos (do seu original) --- */
+.form-control, .form-select {
+    background-color: #f5f5ff;
     border-left: none;
     color: #495057;
-    height: 1.8rem;
+    height: 2.2rem; /* Ajuste de altura */
     border-radius: 5px;
     border: none;
     font-size: 1.1em;
     box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
 }
 
-.form-control:focus {
+.form-control:focus, .form-select:focus {
     outline: none;
     background-color: #f5f5f5;
     border-color: #1170b7;
     box-shadow: 0 2px 5px rgba(17, 112, 183, 0.4);
 }
 
-.dropdown-toggle {
-    background-color: #f5f5f5;
-    border-left: none;
-    color: #495057 !important;
-    height: 1.7rem;
-    border-radius: 5px;
+.form-label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 0.2rem;
+    margin-top: 0.5rem;
+}
+
+small {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* --- Estilos da FOTO (copiados do consultarUsuario.css) --- */
+.foto-container {
+    position: relative;
+}
+
+.foto {
+    width: 350px; /* ATUALIZADO: Aumentado de 300px */
+    height: 350px; /* ATUALIZADO: Aumentado de 300px */
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #1F4061;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-editar-foto {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 35px;
+    height: 35px;
+    background-color: #1F4061;
+    color: white;
     border: none;
-    font-size: 1.1em;
-    padding: 0 14px;
-    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
-.dropdown-toggle:hover {
-    background-color: #ebebeb !important;
+.btn-editar-foto:hover {
+    background-color: #09508f;
+    transform: scale(1.1);
 }
-
 
 /*--------Botao Salvar --------*/
-
 .botao {
     display: flex;
     justify-content: flex-end;
-    margin-right: 60px;
+    margin-right: 0px; /* ATUALIZADO: Aumentado de 60px para mover mais à direita */
     margin-top: 40px;
 }
 
@@ -71,8 +121,10 @@ main {
     background-color: #1F4061;
     color: white;
     border-radius: 5px;
-    padding: 5px 14px;
+    padding: 10px 25px; /* Aumentei o padding */
     border: none;
+    font-size: 1.1em;
+    font-weight: 600;
     transition: background-color 0.3s ease;
 }
 
