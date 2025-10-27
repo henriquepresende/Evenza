@@ -138,3 +138,19 @@ small {
         max-width: 1600px;
     }
 }
+
+.btn-salvar{
+    background-color: #1F4061;
+    color: #fff;
+    border-radius: 5px;
+    padding: 5px 20px;
+    border: none;
+    display: inline-block;
+    text-align: center;
+}
+.btn-salvar:hover{
+    background-color: #09508f;
+    cursor: pointer;
+    color: #fff;
+    text-decoration: none;
+}
