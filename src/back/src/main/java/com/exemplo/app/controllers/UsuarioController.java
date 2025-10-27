@@ -31,6 +31,7 @@ public class UsuarioController {
                 usuarioLogado.getCodigoUsuario(),
                 usuarioLogado.getNomeCompleto(),
                 usuarioLogado.getEmail(),
+                usuarioLogado.getCpf(),
                 usuarioLogado.getTelefone(),
                 usuarioLogado.getDataNascimento().toString(),
                 usuarioLogado.getSexo(),

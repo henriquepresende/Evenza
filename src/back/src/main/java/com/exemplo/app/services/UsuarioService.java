@@ -72,7 +72,6 @@ public class UsuarioService {
         usuarioLogado.setSexo(dto.sexo());
         usuarioLogado.setNome(nome);
         usuarioLogado.setTelefone(dto.telefone());
-        usuarioLogado.setCpf(dto.cpf());
         usuarioLogado.setSobrenome(sobrenome);
         usuarioLogado.setDataNascimento(LocalDate.parse(dto.dataNascimento()));
 
