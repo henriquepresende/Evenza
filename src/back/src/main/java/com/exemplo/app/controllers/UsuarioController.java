@@ -70,7 +70,7 @@ public class UsuarioController {
     }
 
     @PutMapping("/alterar-senha")
-    public ResponseEntity<?> alterarSenha(@AuthenticationPrincipal Usuario usuarioLogado, AlterarSenhaDTO dto){
+    public ResponseEntity<?> alterarSenha(@AuthenticationPrincipal Usuario usuarioLogado, @RequestBody AlterarSenhaDTO dto){
         try {
             usuarioService.alterarSenha(usuarioLogado,dto);
             return new ResponseEntity<>("Senha alterada com sucesso", HttpStatus.OK);

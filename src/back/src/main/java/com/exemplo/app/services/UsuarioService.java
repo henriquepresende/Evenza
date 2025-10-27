@@ -91,6 +91,10 @@ public class UsuarioService {
     // Atualizar Senha
     @Transactional
     public void alterarSenha(Usuario usuarioLogado, AlterarSenhaDTO dto){
+        if (dto.senhaAtual() == null || dto.novaSenha() == null) {
+            throw new IllegalArgumentException("As senhas não podem ser nulas.");
+        }
+        
         if (!passwordEncoder.matches(dto.senhaAtual(), usuarioLogado.getSenhaHash())) {
             throw new IllegalArgumentException("A senha atual está incorreta.");
         }
