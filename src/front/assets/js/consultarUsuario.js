@@ -13,7 +13,6 @@ async function confirmarExclusao() {
 
   if (!token) {
     console.error('Token não encontrado. Não é possível excluir.');
-    alert('Você não está logado. Faça login novamente.');
     //window.location.href = 'login.html';
     return;
   }
@@ -27,17 +26,14 @@ async function confirmarExclusao() {
     });
 
     if (response.ok) {
-      alert('Sua conta foi excluída com sucesso.');
       sessionStorage.clear();
       window.location.href = 'login.html';
     } else {
       const erroMsg = await response.text();
       console.error('Falha ao excluir a conta:', erroMsg);
-      alert(`Não foi possível excluir sua conta: ${erroMsg}`);
     }
   } catch (error) {
     console.error('Erro de rede ao tentar excluir conta:', error);
-    alert('Ocorreu um erro de conexão. O servidor parece estar offline.');
   } finally {
     fecharModal();
   }
@@ -95,6 +91,5 @@ async function carregarDadosUsuario() {
     }
   } catch (error) {
     console.error('Erro ao carregar dados do usuário:', error);
-    alert('Não foi possível carregar seus dados. Tente recarregar a página.');
   }
 }
