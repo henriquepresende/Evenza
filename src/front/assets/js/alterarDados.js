@@ -1,5 +1,18 @@
 const API_URL = 'http://localhost:8080';
 
+function configurarTodasAsMascaras() {
+
+  VMasker($('#cpf')).maskPattern('999.999.999-99');
+
+  VMasker($('#telefone')).maskPattern('(99) 99999-9999');
+
+}
+
+function removerMascara(valor) {
+  // Remove todos os caracteres que não são dígitos (0-9)
+  return valor.replace(/\D/g, '');
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
   carregarDadosUsuario();
@@ -9,8 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnSalvar) {
     btnSalvar.addEventListener('click', atualizarDadosUsuario);
   }
-
-  aplicarMascaras();
 });
 
 
@@ -35,15 +46,17 @@ async function carregarDadosUsuario() {
 
     const usuario = await response.json();
 
-    
+
     document.getElementById('nome').value = usuario.nomeCompleto || '';
     document.getElementById('nascimento').value = usuario.dataNascimento || '';
-    document.getElementById('cpf').value = formatarCPF(usuario.cpf || '');
+    document.getElementById('cpf').value = usuario.cpf || '';
+    console.log(usuario.cpf)
     document.getElementById('sexo').value = usuario.sexo || '';
-    document.getElementById('telefone').value = formatarTelefone(usuario.telefone || '');
+    document.getElementById('telefone').value = usuario.telefone || '';
     document.getElementById('email').value = usuario.email || '';
 
-    
+    configurarTodasAsMascaras();
+
     if (usuario.fotoPerfil) {
       document.getElementById('img-perfil').src = usuario.fotoPerfil;
     }
@@ -62,11 +75,12 @@ async function atualizarDadosUsuario() {
     return;
   }
 
- 
+
   const nomeCompleto = document.getElementById('nome').value.trim();
   const dataNascimento = document.getElementById('nascimento').value;
   const sexo = document.getElementById('sexo').value;
-  const telefone = removerMascara(document.getElementById('telefone').value);
+  const telefoneInput = document.getElementById('telefone').value;
+  const telefone = removerMascara(telefoneInput);
   const email = document.getElementById('email').value.trim();
 
   if (!nomeCompleto || !email) {
@@ -161,42 +175,4 @@ async function enviarFotoParaBackend(foto) {
     console.error('Erro ao enviar foto: ', error);
     alert('Não foi possível atualizar sua foto.');
   }
-}
-
-/* ---------------- MÁSCARAS ---------------- */
-
-/**
- * Aplica máscaras nos campos ao digitar.
- */
-function aplicarMascaras() {
-  const telefoneInput = document.getElementById('telefone');
-
-  if (telefoneInput) {
-    telefoneInput.addEventListener('input', () => {
-      telefoneInput.value = formatarTelefone(telefoneInput.value);
-    });
-  }
-}
-
-
-function formatarCPF(cpf) {
-  cpf = cpf.replace(/\D/g, '');
-  cpf = cpf.substring(0, 11);
-  return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
-}
-
-
-function formatarTelefone(telefone) {
-  telefone = telefone.replace(/\D/g, '');
-  telefone = telefone.substring(0, 11);
-  if (telefone.length <= 10) {
-    return telefone.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
-  } else {
-    return telefone.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
-  }
-}
-
-
-function removerMascara(valor) {
-  return valor.replace(/\D/g, '');
 }
