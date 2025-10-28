@@ -7,6 +7,6 @@ public record UsuarioResponseDTO(
     String cpf,
     String telefone,
     String dataNascimento,
-    char sexo,
+    String sexo,
     String fotoPerfil
 ) {}

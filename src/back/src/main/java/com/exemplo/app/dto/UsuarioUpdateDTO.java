@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public record UsuarioUpdateDTO(
         String nomeCompleto,
         String dataNascimento,
-        char sexo,
+        String sexo,
         String telefone,
         String email
         ) {
