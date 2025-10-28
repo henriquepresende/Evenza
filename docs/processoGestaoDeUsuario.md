@@ -83,3 +83,17 @@ Nosso primeiro processo será a gestão de usuários. Contará com telas de Logi
 | ---                  | ---                            | ---               |
 | Salvar               | Atividade de salvar dados              | default           |
 | Upload de imagem               | Salva imagem no BD (64base)              | default           |
+
+
+**Alterar Senha**
+
+![Protótipo de Tela "Consultar Usuário](images/PrototipoAlterarSenha.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| senha atual        | Caixa de texto   | minimo 8 caracteres     |                   |
+| nova senha         | Caixa de Texto   |minimo 8 caracteres |                 |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| Salvar              | Salvar alteração no banco de dados | default         |
