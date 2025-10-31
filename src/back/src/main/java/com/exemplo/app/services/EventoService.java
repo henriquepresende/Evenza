@@ -1,5 +1,6 @@
 package com.exemplo.app.services;
 
+import com.exemplo.app.dto.EventoCardDTO;
 import com.exemplo.app.dto.EventoRegisterDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Usuario;
@@ -10,7 +11,10 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -44,5 +48,21 @@ public class EventoService {
 
             return eventoRepository.save(novoEvento);
 
+    }
+
+    public List<EventoCardDTO> listarTodosEventos(){
+        List<Evento> eventos = eventoRepository.findAll();
+
+        return eventos.stream()
+                .map(evento -> new EventoCardDTO(
+                        evento.getIdEvent(),
+                        evento.getNomeEvent(),
+                        evento.getDataInicio(),
+                        evento.getHorarioInicio(),
+                        evento.getNomeLocalEvent(),
+                        evento.getBannerEvent(),evento.getEndereco().getCidade(),
+                        evento.getEndereco().getUf()
+                ))
+                .collect(Collectors.toList());
     }
 }

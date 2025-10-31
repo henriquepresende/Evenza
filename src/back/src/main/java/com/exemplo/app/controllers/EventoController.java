@@ -1,5 +1,6 @@
 package com.exemplo.app.controllers;
 
+import com.exemplo.app.dto.EventoCardDTO;
 import com.exemplo.app.dto.EventoRegisterDTO;
 import com.exemplo.app.dto.ResponseDTO;
 import com.exemplo.app.model.Endereco;
@@ -16,6 +17,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/eventos")
@@ -35,6 +38,10 @@ public class EventoController {
     }
 
     @GetMapping("all")
+    public ResponseEntity<List<EventoCardDTO>> buscarTodosOsEventos(){
+        List<EventoCardDTO> eventos = eventoService.listarTodosEventos();
+        return ResponseEntity.ok(eventos);
+    }
 
     @GetMapping("{id}")
 
