@@ -10,6 +10,7 @@ public class EventoRegisterDTO {
 
     public Endereco endereco;
     public String nomeEvent;
+    public String nomeLocalEvent;
     public String bannerEvent;
     public GeneroEvento generoEvento;
     public String descricaoEvent;

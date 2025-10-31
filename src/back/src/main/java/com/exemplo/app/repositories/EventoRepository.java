@@ -8,6 +8,5 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 public interface EventoRepository extends JpaRepository<Evento, Integer> {
-    Optional<Evento> findByNomeEvent(String nome);
-    Optional<Evento> findByDataInicio(LocalDate dataInicio);
+    Optional<Evento> findByNomeEventAndDataInicioAndNomeLocalEvent(String nomeEvent, LocalDate dataInicio, String nomeLocalEvent);
 }
