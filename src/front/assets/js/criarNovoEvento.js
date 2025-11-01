@@ -1,3 +1,5 @@
+const API_URL = "http://localhost:8080/eventos/criar"
+
 //-------------------------------------- Função utilidade para criação de máscaras ----------------------
 function configurarTodasAsMascaras() {
 
@@ -15,20 +17,22 @@ function configurarTodasAsMascaras() {
 // -------------------------------------------- Todas as funções para seção 1 ------------------------------------------------
 // Função para inicialização do mapa (falta configurar o marker que aparecerá após o usuário inserir os dados)
 
+let map;
+let marker;
+
 async function initMap() {
     try {
         // Importa as classes necessárias de forma assíncrona
-        const {
-            AdvancedMarkerElement,
-            PinElement
-        } = await google.maps.importLibrary("marker");
+
+        const { Map } = await google.maps.importLibrary("maps"); // Importa o Mapa
+        const { AdvancedMarkerElement, PinElement } = await google.maps.importLibrary("marker");
 
         const position = {
             lat: -19.933584,
             lng: -43.950435
         };
 
-        const map = new google.maps.Map(document.getElementById('maps'), {
+        map = new google.maps.Map(document.getElementById('maps'), {
             zoom: 15,
             center: position,
             mapId: "DEMO_MAP_ID",
@@ -42,11 +46,70 @@ async function initMap() {
             scale: 1.2
         });
 
+        marker = new AdvancedMarkerElement({
+            map: map,
+            position: position,
+            content: pin.element,
+            title: 'Local do Evento'
+        });
+
     } catch (error) {
         console.error('Erro ao inicializar mapa:', error);
     }
 }
 
+async function buscarCoordenadasPorEndereco() {
+    const { Geocoder } = await google.maps.importLibrary("geocoding");
+    const geocoder = new Geocoder();
+
+    const endereco = $('#local-endereco').val();
+    const numero = $('#local-numero').val();
+    const bairro = $('#local-bairro').val();
+    const cidade = $('#local-cidade').val();
+    const estado = $('#local-uf-button').text(); // Pega o texto do botão do dropdown
+    const cep = $('#local-cep').val();
+
+    // 3. Monta a string de endereço (só busca se tiver dados mínimos)
+    // O Geocoder é inteligente, quanto mais informação, melhor.
+    if (!endereco || !numero || !cidade || !estado) {
+        console.log("Dados de endereço insuficientes para buscar coordenadas.");
+        return;
+    }
+
+    const addressString = `${endereco}, ${numero}, ${bairro}, ${cidade}, ${estado}, ${cep}`;
+    console.log("Buscando coordenadas para:", addressString);
+
+    // 4. Chama a API
+    try {
+        const { results } = await geocoder.geocode({ address: addressString });
+
+        if (results && results.length > 0) {
+            const location = results[0].geometry.location;
+            const lat = location.lat();
+            const lng = location.lng();
+
+            console.log(`Coordenadas encontradas: Lat: ${lat}, Lng: ${lng}`);
+
+            // 5. Atualiza o mapa
+            const newPosition = { lat: lat, lng: lng };
+            if (map && marker) {
+                map.setCenter(newPosition);
+                map.setZoom(17); // Dá um zoom maior no local
+                marker.position = newPosition; // Move o marcador
+            }
+
+            // Você pode salvar lat/lng em variáveis globais ou inputs escondidos
+            // para enviar ao backend no "Salvar Evento"
+            // Ex: $('#input-hidden-latitude').val(lat);
+            // Ex: $('#input-hidden-longitude').val(lng);
+
+        } else {
+            console.warn("Nenhum resultado encontrado para o endereço:", addressString);
+        }
+    } catch (e) {
+        console.error("Erro no Geocoding: ", e);
+    }
+}
 
 // Função de formatação da sessão 1 e seus elementos
 function formatarSecaoLocalEvento() {
@@ -56,14 +119,16 @@ function formatarSecaoLocalEvento() {
     let containerInputs = $('<div>').attr('id', 'container-inputs')
     let mapa = $('<div>').attr('id', 'maps');
     let inputs = [
-        { placeholder: 'Nome do Local', className: '' },
-        { placeholder: 'CEP', className: 'cep-input' },
-        { placeholder: 'Endereço', className: '' },
-        { placeholder: 'Número', className: '' },
-        { placeholder: 'Complemento', className: '' },
-        { placeholder: 'Bairro', className: '' },
-        { placeholder: 'Cidade', className: '' }
+        { placeholder: 'Nome do Local', className: '', id: 'local-nome' },
+        { placeholder: 'CEP', className: 'cep-input', id: 'local-cep' },
+        { placeholder: 'Endereço', className: '', id: 'local-endereco' },
+        { placeholder: 'Número', className: '', id: 'local-numero' },
+        { placeholder: 'Complemento', className: '', id: 'local-complemento' },
+        { placeholder: 'Bairro', className: '', id: 'local-bairro' },
+        { placeholder: 'Cidade', className: '', id: 'local-cidade' }
     ];
+
+    let estadoSelecionado;
 
     const estadosBrasil = [
         "Acre", "Alagoas", "Amapá",
@@ -84,7 +149,8 @@ function formatarSecaoLocalEvento() {
             type: 'text',
             class: 'form-control',
             placeholder: inputData.placeholder,
-            'aria-label': inputData.placeholder
+            'aria-label': inputData.placeholder,
+            id: inputData.id
         });
 
         if (inputData.className) {
@@ -98,12 +164,19 @@ function formatarSecaoLocalEvento() {
 
     let rowEstado = $('<div>').addClass('row mb-3 justify-content-start mb-3');
     let colEstado = $('<div>').addClass('col-3 btn-group dropend');
-    let dropdownBtn = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Estado');
+    let dropdownBtn = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100')
+        .attr('type', 'button')
+        .attr('data-bs-toggle', 'dropdown')
+        .attr('aria-expanded', 'false')
+        .attr('id', 'local-uf-button')
+        .text('Estado');
     let dropdownMenu = $('<ul>').addClass('dropdown-menu')
     estadosBrasil.forEach(estado => {
         dropdownMenu.append($('<li>').append(
             $('<button>').addClass('dropdown-item').attr('type', 'button').text(estado).on('click', function () {
                 dropdownBtn.text(estado);
+                estadoSelecionado = estado;
+                buscarCoordenadasPorEndereco();
             })
         ))
     })
@@ -374,7 +447,7 @@ function criarCardIngresso() {
     const tituloIngresso = $('#NomeIngresso').val().trim();
     const quantidadeIngresso = $('#quantidadeIngresso').val().trim();
     const valorIngresso = $('#valorIngresso').val().trim();
-    const valorTotalIngresso = $('#valorTotalIngresso').val().trim(); 
+    const valorTotalIngresso = $('#valorTotalIngresso').val().trim();
     const dataInicioVenda = $('#formIngresso input[placeholder="Data Inicio"]').val();
     const horarioInicioVenda = $('#formIngresso input[placeholder="Horário Inicio"]').val();
     const dataFimVenda = $('#formIngresso input[placeholder="Data Fim"]').val();
@@ -396,10 +469,10 @@ function criarCardIngresso() {
     const quantidade = $('<h5>').addClass('card-text').text(`Quantidade: ${quantidadeIngresso}`);
     const valor = $('<h5>').addClass('card-text').text(`Valor: ${valorTotalIngresso}`);
 
-    cardContent.append(titulo,quantidade,valor);
+    cardContent.append(titulo, quantidade, valor);
 
     const deleteButton = $('<button>').addClass('btn-close justify-self-end').attr('type', 'button').attr('aria-label', 'Close');
-    deleteButton.on('click', function() {
+    deleteButton.on('click', function () {
         $(this).closest('.card').remove();
     });
 
@@ -479,7 +552,7 @@ function formatarModalIngresso() {
     });
     divValorTotalIngresso.append(labelValorTotal, valorTotalIngresso);
     rowInputsPrincipais.append(formGroupNome, formGroupQuantidade, formGroupValor, divValorTotalIngresso);
-    
+
     // Segunda linha de inputs (datas e horários) - Agora dentro de uma div
     const rowPeriodoVenda = $('<div>').addClass('row g-4 justify-content-start');
     const tituloDuracaoIngressos = $('<h5>').attr('id', 'titulo-segunda-secao-modal').text('Período de Venda do Ingresso: ');
@@ -534,7 +607,7 @@ function formatarModalIngresso() {
     });
 
     const closeBtnFooter = $('<button>').addClass('btn btn-secondary').attr('data-bs-dismiss', 'modal').text('Cancelar');
-    const saveBtnFooter = $('<button>').addClass('btn btn-primary').attr('type', 'button').text('Criar ingresso').on('click',criarCardIngresso);
+    const saveBtnFooter = $('<button>').addClass('btn btn-primary').attr('type', 'button').text('Criar ingresso').on('click', criarCardIngresso);
 
     modalHeader.append(modalTitle, closeBtnHeader);
     modalFooter.append(closeBtnFooter, saveBtnFooter);
