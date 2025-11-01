@@ -3,7 +3,10 @@ package com.exemplo.app.services;
 import com.exemplo.app.dto.EventoCardDTO;
 import com.exemplo.app.dto.EventoRegisterDTO;
 import com.exemplo.app.dto.EventoResponseDTO;
+import com.exemplo.app.dto.EventoSumarioDTO;
 import com.exemplo.app.dto.IngressoDTO;
+import com.exemplo.app.dto.IngressoSumarioDTO;
+import com.exemplo.app.dto.MeusEventosCardDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.Usuario;
@@ -143,6 +146,60 @@ public class EventoService {
                 ))
                 .collect(Collectors.toList());
     }
+
+     public List<MeusEventosCardDTO> listarMeusEventos(Usuario usuarioLogado){
+        List<Evento> eventos = eventoRepository.findAllByUsuario(usuarioLogado);
+
+        return eventos.stream()
+                .map(evento -> new MeusEventosCardDTO(
+                        evento.getIdEvent(),
+                        evento.getNomeEvent(),
+                        evento.getDataInicio(),
+                        evento.getNomeLocalEvent(),
+                        evento.getBannerEvent(),
+                        evento.getEndereco().getCidade(),
+                        evento.getEndereco().getUf(),
+                        evento.getStatusADM()
+                ))
+                .collect(Collectors.toList());
+     }
+
+     public EventoSumarioDTO buscarMeuEventoPorId(Integer idEvento, Usuario usuarioLogado){
+        Evento eventoBD = eventoRepository.findById(idEvento)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+                if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
+                    throw new RuntimeException("Acesso negado: Este evento não pertence a você.");
+                }
+
+                List<IngressoSumarioDTO> ingressosSumario = eventoBD.getListaIngressos().stream()
+                        .map(ing -> new IngressoSumarioDTO(
+                            ing.getIdIngr(),
+                            ing.getNomeIngr(),
+                            ing.getQuantDisponivel(),
+                            ing.getQuantVendida(),
+                            ing.getValorIngr()
+                        ))
+                        .collect(Collectors.toList());
+
+                return new EventoSumarioDTO(
+                        eventoBD.getIdEvent(),
+                        eventoBD.getNomeEvent(),
+                        eventoBD.getDataInicio(),
+                        eventoBD.getStatusADM(),
+                        ingressosSumario
+                );
+    }
+
+    @Transactional
+    public void deletarEvento(Integer idEvento, Usuario usuarioLogado) {
+        Evento eventoBD = eventoRepository.findById(idEvento)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
+            throw new RuntimeException("Acesso negado: Somente o dono do evento pode excluí-lo.");
+        }    
+        eventoRepository.delete(eventoBD);
+    }    
+
 
 
 
