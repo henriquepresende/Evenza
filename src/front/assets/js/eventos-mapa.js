@@ -1,6 +1,5 @@
-// =============================================================
 // === 1. DADOS MOCKADOS (Simulação do Backend) ===
-// =============================================================
+
 const mockEventos = [
   {
     id: 1,
@@ -25,9 +24,8 @@ const mockEventos = [
   }
 ];
 
-// =============================================================
 // === 2. FUNÇÃO PRINCIPAL (initMap) ===
-// =============================================================
+
 function initMap() {
 
   const posicaoInicial = { lat: -19.9191, lng: -43.9386 };
@@ -45,9 +43,7 @@ function initMap() {
     createCustomMarker(map, evento, infoWindow);
   });
 
-  // =============================================================
   // === 3. FUNCIONALIDADE: Pesquisa com Sugestões ===
-  // =============================================================
   const input = document.getElementById("autocomplete-input");
   const suggestionsContainer = document.getElementById("search-suggestions");
 
@@ -110,9 +106,8 @@ function initMap() {
     }
   });
 
-  // =============================================================
   // === 4. FUNCIONALIDADE: Contador de Eventos Visíveis ===
-  // =============================================================
+
   const countElement = document.getElementById("visible-count");
 
   map.addListener("idle", () => {
@@ -136,12 +131,10 @@ function initMap() {
     countElement.textContent = visibleCount;
   });
 
-} // <-- FIM DA FUNÇÃO initMap()
+}
 
-
-// =============================================================
 // === 5. FUNÇÃO AUXILIAR: Criar Marcador Customizado ===
-// =============================================================
+
 function createCustomMarker(map, evento, infoWindow) {
   
   const markerDiv = document.createElement("div");
