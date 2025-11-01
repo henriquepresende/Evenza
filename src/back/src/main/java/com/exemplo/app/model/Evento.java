@@ -92,7 +92,7 @@ public class Evento {
     @NotNull(message = "O endereço não pode ser nulo.")
     private Endereco endereco;
 
-    @OneToMany(mappedBy = "evento",cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "evento",cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<Ingressos> listaIngressos;
 
     @ManyToOne

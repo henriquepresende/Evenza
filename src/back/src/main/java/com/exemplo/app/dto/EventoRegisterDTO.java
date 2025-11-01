@@ -5,6 +5,7 @@ import com.exemplo.app.model.enums.GeneroEvento;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class EventoRegisterDTO {
 
@@ -19,4 +20,5 @@ public class EventoRegisterDTO {
     public LocalDate dataFim;
     public LocalDateTime horarioFim;
 
+    public List<IngressoDTO> ingressos;
 }

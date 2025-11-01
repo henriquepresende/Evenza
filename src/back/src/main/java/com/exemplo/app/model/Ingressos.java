@@ -42,6 +42,8 @@ public class Ingressos {
     @Positive
     private int quantDisponivel;
 
+    private int quantVendida;
+
     @NotNull
     @Positive
     private BigDecimal valorIngr;
