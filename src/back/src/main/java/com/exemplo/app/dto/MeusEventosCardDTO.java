@@ -8,10 +8,11 @@ public record MeusEventosCardDTO(
     Integer idEvent,
     String nomeEvent,
     LocalDate dataInicio,
+    String nomeLocalEvent,
     String bannerEvent,
     String cidade,
     String uf,
-    StatusEventoADM statusEventoADM
+    StatusEventoADM statusADM
 
 ) {
 
