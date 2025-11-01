@@ -61,9 +61,12 @@ public class EventoController {
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<EventoResponseDTO> buscarEventoPorId(@PathVariable Integer id){
+    public ResponseEntity<?> buscarEventoPorId(@PathVariable Integer id){
         try {
-            EventoResponseDTO eventoResponseDTO = eventoService
+            EventoResponseDTO eventoResponseDTO = eventoService.buscarEventoPorId(id);
+            return ResponseEntity.ok(eventoResponseDTO);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 

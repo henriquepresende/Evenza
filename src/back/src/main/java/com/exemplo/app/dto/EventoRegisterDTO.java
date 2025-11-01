@@ -7,18 +7,19 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public class EventoRegisterDTO {
+public record EventoRegisterDTO(
+        Endereco endereco,
+        String nomeEvent,
+        String nomeLocalEvent,
+        String bannerEvent,
+        GeneroEvento generoEvento,
+        String descricaoEvent,
+        LocalDate dataInicio,
+        LocalDateTime horarioInicio,
+        LocalDate dataFim,
+        LocalDateTime horarioFim,
 
-    public Endereco endereco;
-    public String nomeEvent;
-    public String nomeLocalEvent;
-    public String bannerEvent;
-    public GeneroEvento generoEvento;
-    public String descricaoEvent;
-    public LocalDate dataInicio;
-    public LocalDateTime horarioInicio;
-    public LocalDate dataFim;
-    public LocalDateTime horarioFim;
+        List<IngressoDTO> ingressos) {
 
-    public List<IngressoDTO> ingressos;
+
 }

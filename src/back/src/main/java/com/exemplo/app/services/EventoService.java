@@ -31,7 +31,7 @@ public class EventoService {
     @Transactional
     public Evento criarEvento(EventoRegisterDTO dto, Usuario usuarioLogado){
         Optional<Evento> eventoExistente = this.eventoRepository
-                .findByNomeEventAndDataInicioAndNomeLocalEvent(dto.nomeEvent, dto.dataInicio, dto.nomeLocalEvent);
+                .findByNomeEventAndDataInicioAndNomeLocalEvent(dto.nomeEvent(), dto.dataInicio(), dto.nomeLocalEvent());
 
         if (eventoExistente.isPresent()){
             throw new RuntimeException("Um evento com este nome, data e local já existe.");
@@ -43,8 +43,8 @@ public class EventoService {
         novoEvento.setListaIngressos(new ArrayList<>());
 
         // 3. Mapear os DTOs de Ingresso para Entidades de Ingresso
-        if (dto.ingressos != null && !dto.ingressos.isEmpty()) {
-            for (IngressoDTO ingressoDTO : dto.ingressos) {
+        if (dto.ingressos() != null && !dto.ingressos().isEmpty()) {
+            for (IngressoDTO ingressoDTO : dto.ingressos()) {
                 Ingressos novoIngresso = new Ingressos();
                 mapearDtoParaEntidade(ingressoDTO,novoIngresso);
 
@@ -73,7 +73,7 @@ public class EventoService {
         // Cria a nova lista de ingressos que o evento terá
         List<Ingressos> novaListaIngressos = new ArrayList<>();
 
-        for (IngressoDTO ingDTO : dto.ingressos) {
+        for (IngressoDTO ingDTO : dto.ingressos()) {
             if (ingDTO.idIngr() == null) {
                 // Cenário 1: NOVO INGRESSO (ID é null)
                 Ingressos novoIngresso = new Ingressos();
@@ -97,16 +97,36 @@ public class EventoService {
         return eventoRepository.save(eventoBD);
     }
 
-    private void mapearDtoParaEntidade(IngressoDTO dto, Ingressos entidade) {
-        entidade.setNomeIngr(dto.nomeIngr());
-        entidade.setQuantDisponivel(dto.quantDisponivel());
-        entidade.setValorIngr(dto.valorIngr());
-        entidade.setDataIniVenda(dto.dataIniVenda());
-        entidade.setHoraIniVenda(dto.horaIniVenda());
-        entidade.setDataFimVenda(dto.dataFimVenda());
-        entidade.setHoraFimVenda(dto.horaFimVenda());
-    }
+    public EventoResponseDTO buscarEventoPorId(Integer id){
+        Evento eventoBD = eventoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + id));
 
+        EventoResponseDTO detalhesEvento = new EventoResponseDTO(
+                eventoBD.getIdEvent(),
+                eventoBD.getNomeEvent(),
+                eventoBD.getBannerEvent(),
+                eventoBD.getDescricaoEvent(),
+                eventoBD.getDataInicio(),
+                eventoBD.getHorarioInicio(),
+                eventoBD.getDataFim(),
+                eventoBD.getHorarioFim(),
+                eventoBD.getNomeLocalEvent(),
+                eventoBD.getListaIngressos().stream()
+                        .map(ingresso -> new IngressoDTO(
+                                ingresso.getIdIngr(),
+                                ingresso.getNomeIngr(),
+                                ingresso.getQuantDisponivel(),
+                                ingresso.getValorIngr(),
+                                ingresso.getDataIniVenda(),
+                                ingresso.getHoraIniVenda(),
+                                ingresso.getDataFimVenda(),
+                                ingresso.getHoraFimVenda()
+                        ))
+                        .collect(Collectors.toList())
+        );
+
+        return detalhesEvento;
+    }
 
     public List<EventoCardDTO> listarTodosEventos(){
         List<Evento> eventos = eventoRepository.findAll();
@@ -124,17 +144,29 @@ public class EventoService {
                 .collect(Collectors.toList());
     }
 
+
+
+    // ----------------------- Métodos utilitário -------------------------------
+    private void mapearDtoParaEntidade(IngressoDTO dto, Ingressos entidade) {
+        entidade.setNomeIngr(dto.nomeIngr());
+        entidade.setQuantDisponivel(dto.quantDisponivel());
+        entidade.setValorIngr(dto.valorIngr());
+        entidade.setDataIniVenda(dto.dataIniVenda());
+        entidade.setHoraIniVenda(dto.horaIniVenda());
+        entidade.setDataFimVenda(dto.dataFimVenda());
+        entidade.setHoraFimVenda(dto.horaFimVenda());
+    }
     private void settarDadosEvento(Evento evento, EventoRegisterDTO dto, Usuario usuarioLogado){
-        evento.setNomeEvent(dto.nomeEvent);
-        evento.setBannerEvent(dto.bannerEvent);
-        evento.setNomeLocalEvent(dto.nomeLocalEvent);
-        evento.setEndereco(dto.endereco);
-        evento.setGeneroEvent(dto.generoEvento);
-        evento.setDescricaoEvent(dto.descricaoEvent);
-        evento.setDataInicio(dto.dataInicio);
-        evento.setDataFim(dto.dataFim);
-        evento.setHorarioInicio(dto.horarioInicio);
-        evento.setHorarioFim(dto.horarioFim);
+        evento.setNomeEvent(dto.nomeEvent());
+        evento.setBannerEvent(dto.bannerEvent());
+        evento.setNomeLocalEvent(dto.nomeLocalEvent());
+        evento.setEndereco(dto.endereco());
+        evento.setGeneroEvent(dto.generoEvento());
+        evento.setDescricaoEvent(dto.descricaoEvent());
+        evento.setDataInicio(dto.dataInicio());
+        evento.setDataFim(dto.dataFim());
+        evento.setHorarioInicio(dto.horarioInicio());
+        evento.setHorarioFim(dto.horarioFim());
         evento.setStatusADM(StatusEventoADM.ATIVO);
         evento.setUsuario(usuarioLogado);
     }
