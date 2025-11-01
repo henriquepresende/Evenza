@@ -2,7 +2,10 @@ package com.exemplo.app.services;
 
 import com.exemplo.app.dto.EventoCardDTO;
 import com.exemplo.app.dto.EventoRegisterDTO;
+import com.exemplo.app.dto.EventoResponseDTO;
+import com.exemplo.app.dto.IngressoDTO;
 import com.exemplo.app.model.Evento;
+import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.model.enums.StatusEventoADM;
 import com.exemplo.app.repositories.EventoRepository;
@@ -13,7 +16,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,23 +37,76 @@ public class EventoService {
             throw new RuntimeException("Um evento com este nome, data e local já existe.");
         }
 
-            Evento novoEvento = new Evento();
-            novoEvento.setNomeEvent(dto.nomeEvent);
-            novoEvento.setBannerEvent(dto.bannerEvent);
-            novoEvento.setNomeLocalEvent(dto.nomeLocalEvent);
-            novoEvento.setEndereco(dto.endereco);
-            novoEvento.setGeneroEvent(dto.generoEvento);
-            novoEvento.setDescricaoEvent(dto.descricaoEvent);
-            novoEvento.setDataInicio(dto.dataInicio);
-            novoEvento.setDataFim(dto.dataFim);
-            novoEvento.setHorarioInicio(dto.horarioInicio);
-            novoEvento.setHorarioFim(dto.horarioFim);
-            novoEvento.setStatusADM(StatusEventoADM.ATIVO);
-            novoEvento.setUsuario(usuarioLogado);
+        Evento novoEvento = new Evento();
+        settarDadosEvento(novoEvento,dto,usuarioLogado);
+
+        novoEvento.setListaIngressos(new ArrayList<>());
+
+        // 3. Mapear os DTOs de Ingresso para Entidades de Ingresso
+        if (dto.ingressos != null && !dto.ingressos.isEmpty()) {
+            for (IngressoDTO ingressoDTO : dto.ingressos) {
+                Ingressos novoIngresso = new Ingressos();
+                mapearDtoParaEntidade(ingressoDTO,novoIngresso);
+
+                novoIngresso.setEvento(novoEvento);
+                novoEvento.getListaIngressos().add(novoIngresso);
+            }
+        }
 
             return eventoRepository.save(novoEvento);
 
     }
+
+    @Transactional
+    public Evento atualizarEvento (Integer idEvento, EventoRegisterDTO dto, Usuario usuarioLogado){
+        Evento eventoBD = eventoRepository.findById(idEvento).orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+
+        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())){
+            throw new RuntimeException("Acesso negado: Somente o dono do evento pode editar suas informações");
+        }
+
+        settarDadosEvento(eventoBD,dto,usuarioLogado);
+
+        Map<Integer, Ingressos> ingressosExistentesMap = eventoBD.getListaIngressos().stream()
+                .collect(Collectors.toMap(Ingressos::getIdIngr, Function.identity()));
+
+        // Cria a nova lista de ingressos que o evento terá
+        List<Ingressos> novaListaIngressos = new ArrayList<>();
+
+        for (IngressoDTO ingDTO : dto.ingressos) {
+            if (ingDTO.idIngr() == null) {
+                // Cenário 1: NOVO INGRESSO (ID é null)
+                Ingressos novoIngresso = new Ingressos();
+                mapearDtoParaEntidade(ingDTO, novoIngresso); // Mapeia os dados
+                novoIngresso.setEvento(eventoBD); // Linka com o evento
+                novaListaIngressos.add(novoIngresso);
+            } else {
+                // Cenário 2: INGRESSO EXISTENTE (ID preenchido)
+                Ingressos ingressoParaAtualizar = ingressosExistentesMap.get(ingDTO.idIngr());
+                if (ingressoParaAtualizar != null) {
+                    mapearDtoParaEntidade(ingDTO, ingressoParaAtualizar); // Apenas atualiza os dados
+                    novaListaIngressos.add(ingressoParaAtualizar);
+                }
+                // (Se for nulo, o front enviou um ID inválido. Ignoramos ou lançamos erro)
+            }
+        }
+
+        eventoBD.getListaIngressos().clear();
+        eventoBD.getListaIngressos().addAll(novaListaIngressos);
+
+        return eventoRepository.save(eventoBD);
+    }
+
+    private void mapearDtoParaEntidade(IngressoDTO dto, Ingressos entidade) {
+        entidade.setNomeIngr(dto.nomeIngr());
+        entidade.setQuantDisponivel(dto.quantDisponivel());
+        entidade.setValorIngr(dto.valorIngr());
+        entidade.setDataIniVenda(dto.dataIniVenda());
+        entidade.setHoraIniVenda(dto.horaIniVenda());
+        entidade.setDataFimVenda(dto.dataFimVenda());
+        entidade.setHoraFimVenda(dto.horaFimVenda());
+    }
+
 
     public List<EventoCardDTO> listarTodosEventos(){
         List<Evento> eventos = eventoRepository.findAll();
@@ -64,5 +122,20 @@ public class EventoService {
                         evento.getEndereco().getUf()
                 ))
                 .collect(Collectors.toList());
+    }
+
+    private void settarDadosEvento(Evento evento, EventoRegisterDTO dto, Usuario usuarioLogado){
+        evento.setNomeEvent(dto.nomeEvent);
+        evento.setBannerEvent(dto.bannerEvent);
+        evento.setNomeLocalEvent(dto.nomeLocalEvent);
+        evento.setEndereco(dto.endereco);
+        evento.setGeneroEvent(dto.generoEvento);
+        evento.setDescricaoEvent(dto.descricaoEvent);
+        evento.setDataInicio(dto.dataInicio);
+        evento.setDataFim(dto.dataFim);
+        evento.setHorarioInicio(dto.horarioInicio);
+        evento.setHorarioFim(dto.horarioFim);
+        evento.setStatusADM(StatusEventoADM.ATIVO);
+        evento.setUsuario(usuarioLogado);
     }
 }
