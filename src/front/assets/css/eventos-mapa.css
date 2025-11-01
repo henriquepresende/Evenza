@@ -51,3 +51,36 @@
 #map-overlay.active {
   opacity: 1;                 
 }
+
+/* === NOVOS ESTILOS PARA A PESQUISA (ADICIONADOS) === */
+
+/* Este é o "embrulho" da barra de pesquisa na Navbar */
+.search-wrapper {
+  position: relative; /* Essencial para o dropdown se posicionar */
+  flex-grow: 1;     /* Faz a barra ocupar o espaço na navbar */
+  margin-right: 15px; /* Dá um espaço antes dos links "Ao vivo", "Mapa" */
+}
+
+/* A lista flutuante de sugestões */
+#search-suggestions {
+  position: absolute;
+  top: 100%; /* Aparece logo abaixo da barra de pesquisa */
+  left: 0;
+  right: 0;
+  z-index: 1000; /* Garante que a lista fique NA FRENTE do mapa */
+  
+  /* Escondido por padrão */
+  display: none; 
+
+  /* Estilos para o dropdown */
+  max-height: 300px; /* Altura máxima antes de mostrar a barra de rolagem */
+  overflow-y: auto;
+  border-top-left-radius: 0;  /* Ajustes para grudar na barra */
+  border-top-right-radius: 0;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+/* Deixa os itens da lista com "mãozinha" de clique */
+#search-suggestions .list-group-item {
+  cursor: pointer;
+}
