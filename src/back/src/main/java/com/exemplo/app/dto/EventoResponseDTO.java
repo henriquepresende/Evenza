@@ -9,10 +9,10 @@ public record EventoResponseDTO(
         String nomeEvent,
         String bannerEvent,
         String descricaoEvent,
-        LocalDate dataInicio,
-        LocalDateTime horarioInicio,
-        LocalDate dataFim,
-        LocalDateTime horarioFim,
+
+        LocalDateTime inicioEvento,
+        LocalDateTime fimEvento,
+
         String nomeLocalEvent,
 
         List<IngressoDTO> ingressos

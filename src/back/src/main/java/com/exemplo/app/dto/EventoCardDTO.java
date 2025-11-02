@@ -7,8 +7,7 @@ public record EventoCardDTO(
 
         Integer idEvent,
         String nomeEvent,
-        LocalDate dataIncio,
-        LocalDateTime horarioIncio,
+        LocalDateTime inicioEvento,
         String nomeLocalEvent,
         String bannerEvent,
         String cidade,

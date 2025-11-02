@@ -14,10 +14,9 @@ public record EventoRegisterDTO(
         String bannerEvent,
         GeneroEvento generoEvento,
         String descricaoEvent,
-        LocalDate dataInicio,
-        LocalDateTime horarioInicio,
-        LocalDate dataFim,
-        LocalDateTime horarioFim,
+
+        LocalDateTime inicioEvento,
+        LocalDateTime fimEvento,
 
         List<IngressoDTO> ingressos) {
 
