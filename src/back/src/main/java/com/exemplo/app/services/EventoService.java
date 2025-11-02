@@ -35,7 +35,7 @@ public class EventoService {
     @Transactional
     public Evento criarEvento(EventoRegisterDTO dto, Usuario usuarioLogado){
         Optional<Evento> eventoExistente = this.eventoRepository
-                .findByNomeEventAndDataInicioAndNomeLocalEvent(dto.nomeEvent(), dto.dataInicio(), dto.nomeLocalEvent());
+                .findByNomeEventAndInicioEventoAndNomeLocalEvent(dto.nomeEvent(), dto.inicioEvento(), dto.nomeLocalEvent());
 
         if (eventoExistente.isPresent()){
             throw new RuntimeException("Um evento com este nome, data e local já existe.");
@@ -110,10 +110,8 @@ public class EventoService {
                 eventoBD.getNomeEvent(),
                 eventoBD.getBannerEvent(),
                 eventoBD.getDescricaoEvent(),
-                eventoBD.getDataInicio(),
-                eventoBD.getHorarioInicio(),
-                eventoBD.getDataFim(),
-                eventoBD.getHorarioFim(),
+                eventoBD.getInicioEvento(),
+                eventoBD.getFimEvento(),
                 eventoBD.getNomeLocalEvent(),
                 eventoBD.getListaIngressos().stream()
                         .map(ingresso -> new IngressoDTO(
@@ -139,8 +137,7 @@ public class EventoService {
                 .map(evento -> new EventoCardDTO(
                         evento.getIdEvent(),
                         evento.getNomeEvent(),
-                        evento.getDataInicio(),
-                        evento.getHorarioInicio(),
+                        evento.getInicioEvento(),
                         evento.getNomeLocalEvent(),
                         evento.getBannerEvent(),evento.getEndereco().getCidade(),
                         evento.getEndereco().getUf()
@@ -155,7 +152,7 @@ public class EventoService {
                 .map(evento -> new MeusEventosCardDTO(
                         evento.getIdEvent(),
                         evento.getNomeEvent(),
-                        evento.getDataInicio(),
+                        evento.getInicioEvento(),
                         evento.getNomeLocalEvent(),
                         evento.getStatusADM()
                 ))
@@ -182,7 +179,7 @@ public class EventoService {
                 return new EventoSumarioDTO(
                         eventoBD.getIdEvent(),
                         eventoBD.getNomeEvent(),
-                        eventoBD.getDataInicio(),
+                        eventoBD.getInicioEvento(),
                         eventoBD.getStatusADM(),
                         ingressosSumario
                 );
@@ -231,10 +228,8 @@ public class EventoService {
         evento.setEndereco(dto.endereco());
         evento.setGeneroEvent(dto.generoEvento());
         evento.setDescricaoEvent(dto.descricaoEvent());
-        evento.setDataInicio(dto.dataInicio());
-        evento.setDataFim(dto.dataFim());
-        evento.setHorarioInicio(dto.horarioInicio());
-        evento.setHorarioFim(dto.horarioFim());
+        evento.setInicioEvento(dto.inicioEvento());
+        evento.setFimEvento(dto.fimEvento());
         evento.setStatusADM(StatusEventoADM.ATIVO);
         evento.setUsuario(usuarioLogado);
     }

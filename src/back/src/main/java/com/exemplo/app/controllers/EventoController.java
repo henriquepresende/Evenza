@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/eventos")
@@ -36,7 +37,9 @@ public class EventoController {
     public ResponseEntity<?> cadastrarEvento(@Valid @RequestBody EventoRegisterDTO dto, @AuthenticationPrincipal Usuario usuarioLogado){
         try {
             Evento novoEvento = eventoService.criarEvento(dto, usuarioLogado);
-            return new ResponseEntity<>(novoEvento, HttpStatus.OK);
+            return ResponseEntity
+                    .status(HttpStatus.CREATED) 
+                    .body(Map.of("idEvent", novoEvento.getIdEvent(), "message", "Evento criado com sucesso"));
         } catch (RuntimeException e){
             return ResponseEntity.badRequest().body(e.getMessage());
         }

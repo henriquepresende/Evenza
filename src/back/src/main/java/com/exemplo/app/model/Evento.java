@@ -49,20 +49,12 @@ public class Evento {
     private String nomeEvent;
 
     @Future
-    @Column(columnDefinition = "DATE")
-    private LocalDate dataInicio;
+    @Column(columnDefinition = "DATETIME")
+    private LocalDateTime inicioEvento;
 
     @Future
     @Column(columnDefinition = "DATETIME")
-    private LocalDateTime horarioInicio;
-
-    @Future
-    @Column(columnDefinition = "DATE")
-    private LocalDate dataFim;
-
-    @Future
-    @Column(columnDefinition = "DATETIME")
-    private LocalDateTime horarioFim;
+    private LocalDateTime fimEvento;
 
     @NotBlank
     @Lob
