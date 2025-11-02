@@ -336,17 +336,49 @@ function formatarSecaoInfoInicial() {
     let rowGenero = $('<div>').addClass('row g-6 justify-content-start mb-3');
     let colGenero = $('<div>').addClass('col-4 btn-group dropend');
     let dropdownBtnGenero = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Genero');
-    let dropdownMenuGenero = $('<ul>').addClass('dropdown-menu').append(
-        $('<li>').append($('<button>').addClass('dropdown-item').attr('type', 'button').text('Action')),
-        $('<li>').append($('<button>').addClass('dropdown-item').attr('type', 'button').text('Another action')),
-        $('<li>').append($('<button>').addClass('dropdown-item').attr('type', 'button').text('Something else here'))
-    );
+    let dropdownMenuGenero = $('<ul>').addClass('dropdown-menu');
+
+    $.get("http://localhost:8080/utils/generos")
+        .done(function(generos) {
+            // 'generos' será um array: ["FESTA", "SHOW", "BOATE", ...]
+            
+            dropdownMenuGenero.empty(); // Limpa o menu (caso algo dê errado)
+            
+            generos.forEach(genero => {
+                // Para cada gênero, cria um item no dropdown
+                let item = $('<li>').append(
+                    $('<button>').addClass('dropdown-item').attr('type', 'button')
+                    .text(formatarNomeGenero(genero)) // Formata para ficar bonito (ex: "Festa")
+                    .on('click', function() {
+                        // Ao clicar, atualiza o texto do botão
+                        dropdownBtnGenero.text(formatarNomeGenero(genero));
+                        // Salva o valor REAL (ex: "FESTA") no próprio botão
+                        dropdownBtnGenero.data('valor-real', genero); 
+                    })
+                );
+                dropdownMenuGenero.append(item);
+            });
+
+            // Reabilita o botão e coloca o texto padrão
+            dropdownBtnGenero.text('Gênero').prop('disabled', false);
+
+        })
+        .fail(function() {
+            console.error("Falha ao carregar gêneros.");
+            dropdownBtnGenero.text('Erro ao carregar').addClass('btn-danger');
+        });
     colGenero.append(dropdownBtnGenero, dropdownMenuGenero);
     rowGenero.append(colGenero);
 
     section.append(titulo, rowNomeEvento, rowUpload, rowGenero);
 
     return section;
+}
+
+function formatarNomeGenero(generoEnum) {
+    if (!generoEnum) return '';
+    let palavras = generoEnum.toLowerCase().split('_');
+    return palavras.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
 }
 
 

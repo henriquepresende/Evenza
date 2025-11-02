@@ -35,6 +35,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/eventos/all").permitAll()
                         .requestMatchers(HttpMethod.GET, "/eventos/{id}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/eventos/mapa").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/utils/generos").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 )
