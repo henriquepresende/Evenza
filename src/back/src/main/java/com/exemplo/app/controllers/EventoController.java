@@ -1,12 +1,11 @@
 package com.exemplo.app.controllers;
 
 import com.exemplo.app.dto.EventoCardDTO;
+import com.exemplo.app.dto.EventoMapaDTO;
 import com.exemplo.app.dto.EventoRegisterDTO;
 import com.exemplo.app.dto.EventoResponseDTO;
 import com.exemplo.app.dto.EventoSumarioDTO;
 import com.exemplo.app.dto.MeusEventosCardDTO;
-import com.exemplo.app.dto.ResponseDTO;
-import com.exemplo.app.model.Endereco;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.services.EventoService;
@@ -43,7 +42,7 @@ public class EventoController {
         }
     }
 
-    @PutMapping("meus-eventos/{id}/editar")
+    @PutMapping("/meus-eventos/{id}/editar")
     public ResponseEntity<?> atualizarEvento(
             @PathVariable Integer id,
             @Valid @RequestBody EventoRegisterDTO dto,
@@ -57,13 +56,13 @@ public class EventoController {
     }
 
 
-    @GetMapping("all")
+    @GetMapping("/all")
     public ResponseEntity<List<EventoCardDTO>> buscarTodosOsEventos(){
         List<EventoCardDTO> eventos = eventoService.listarTodosEventos();
         return ResponseEntity.ok(eventos);
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<?> buscarEventoPorId(@PathVariable Integer id){
         try {
             EventoResponseDTO eventoResponseDTO = eventoService.buscarEventoPorId(id);
@@ -73,7 +72,7 @@ public class EventoController {
         }
     }
 
-    @GetMapping("meus-eventos")
+    @GetMapping("/meus-eventos")
     public ResponseEntity<List<MeusEventosCardDTO>> buscarMeusEventos(
             @AuthenticationPrincipal Usuario usuarioLogado
     ) {
@@ -81,7 +80,7 @@ public class EventoController {
         return ResponseEntity.ok(eventos);
     }
 
-    @GetMapping("meus-eventos/{id}")
+    @GetMapping("/meus-eventos/{id}")
     public ResponseEntity<?> buscarMeuEventoPorId(
             @PathVariable Integer id,
             @AuthenticationPrincipal Usuario usuarioLogado
@@ -94,7 +93,13 @@ public class EventoController {
         }
     }
 
-    @DeleteMapping("meus-eventos/{id}")
+    @GetMapping("/mapa")
+    public ResponseEntity<List<EventoMapaDTO>> buscarEventosMapa(){
+        List<EventoMapaDTO> eventoMapaDTOList = eventoService.buscarEventosMapa();
+        return ResponseEntity.ok(eventoMapaDTOList);
+    }
+
+    @DeleteMapping("/meus-eventos/{id}")
     public ResponseEntity<?> deletarEvento(
             @PathVariable Integer id,
             @AuthenticationPrincipal Usuario usuarioLogado

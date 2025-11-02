@@ -1,6 +1,7 @@
 package com.exemplo.app.services;
 
 import com.exemplo.app.dto.EventoCardDTO;
+import com.exemplo.app.dto.EventoMapaDTO;
 import com.exemplo.app.dto.EventoRegisterDTO;
 import com.exemplo.app.dto.EventoResponseDTO;
 import com.exemplo.app.dto.EventoSumarioDTO;
@@ -156,9 +157,6 @@ public class EventoService {
                         evento.getNomeEvent(),
                         evento.getDataInicio(),
                         evento.getNomeLocalEvent(),
-                        evento.getBannerEvent(),
-                        evento.getEndereco().getCidade(),
-                        evento.getEndereco().getUf(),
                         evento.getStatusADM()
                 ))
                 .collect(Collectors.toList());
@@ -200,7 +198,20 @@ public class EventoService {
         eventoRepository.delete(eventoBD);
     }    
 
+    @Transactional
+    public List<EventoMapaDTO> buscarEventosMapa(){
+        List<Evento> eventos = eventoRepository.findAll();
 
+        return eventos.stream()
+                .map(evento -> new EventoMapaDTO(
+                        evento.getIdEvent(),
+                        evento.getNomeEvent(),
+                        evento.getBannerEvent(),
+                        evento.getEndereco().getLatitude(),
+                        evento.getEndereco().getLongitude()
+                )).collect(Collectors.toList());
+
+    }
 
 
     // ----------------------- Métodos utilitário -------------------------------
