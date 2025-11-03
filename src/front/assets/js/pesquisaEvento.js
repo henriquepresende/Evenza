@@ -15,7 +15,62 @@ const filtroData = document.getElementById("filtro-data");
 const filtroPreco = document.getElementById("filtro-preco");
 
 // =============================================================
-// === 3. Função de Renderização ===
+// === 3. NOVAS Funções de Setup (Filtros e URL) ===
+// =============================================================
+
+/**
+ * Popula o <select> de categorias dinamicamente.
+ * Os valores são baseados no Enum GeneroEvento do backend.
+ */
+function popularFiltros() {
+  // Mapeia o valor do Enum para o texto amigável
+  const generos = {
+    "FESTAS_SHOWS": "Festas e Shows",
+    "CURSOS": "Cursos",
+    "STAND_UP": "Stand-up",
+    "TEATRO": "Teatro",
+    "ESPORTES": "Esportes",
+    "PASSEIOS": "Passeios",
+    "DESCONTOS": "Descontos",
+    "PALESTRAS": "Palestras",
+    "ONLINE": "Online",
+    "GASTRONOMIA": "Gastronomia"
+  };
+
+  // Cria um <option> para cada gênero
+  Object.entries(generos).forEach(([valorEnum, textoAmigavel]) => {
+    const option = document.createElement('option');
+    // O valor do <option> é minúsculo (ex: "festas_shows")
+    // para bater com o dado que vem da API (via EventoService)
+    option.value = valorEnum.toLowerCase(); 
+    option.textContent = textoAmigavel;
+    filtroCategoria.appendChild(option);
+  });
+}
+
+/**
+ * Lê o parâmetro 'genero' da URL e o seleciona no dropdown.
+ */
+function lerParametroURL() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const generoParam = urlParams.get('genero'); // ex: 'FESTAS_SHOWS'
+
+  if (generoParam) {
+    // Converte o parâmetro da URL (ex: 'FESTAS_SHOWS')
+    // para o valor minúsculo usado no dropdown (ex: 'festas_shows')
+    const valorFiltro = generoParam.toLowerCase();
+    
+    // Verifica se essa opção existe no select
+    if (filtroCategoria.querySelector(`option[value="${valorFiltro}"]`)) {
+      filtroCategoria.value = valorFiltro;
+    } else {
+      console.warn(`Valor de gênero "${generoParam}" da URL não é um filtro válido.`);
+    }
+  }
+}
+
+// =============================================================
+// === 4. Função de Renderização (Sem alterações) ===
 // =============================================================
 function renderEventos(eventos) {
   container.innerHTML = "";
@@ -43,6 +98,8 @@ function renderEventos(eventos) {
     const card = document.createElement("div");
     card.classList.add("card");
     
+    // O backend envia um LocalDateTime (ex: 2025-11-20T20:00:00)
+    // O JS do seu amigo já formatava
     const dataFormatada = new Date(evento.date).toLocaleDateString('pt-BR', { 
       weekday: 'short', 
       day: '2-digit', 
@@ -66,22 +123,25 @@ function renderEventos(eventos) {
 }
 
 // =============================================================
-// === 4. Função Central de Filtragem ===
+// === 5. Função Central de Filtragem (Sem alterações) ===
 // =============================================================
+// Esta função do seu amigo já estava correta e pronta!
 function atualizarFiltros() {
   const texto = inputPesquisaHeader.value.toLowerCase();
-  const categoria = filtroCategoria.value;
+  const categoria = filtroCategoria.value; // ex: "festas_shows"
   const data = filtroData.value; 
-  const preco = filtroPreco.value;
+  const preco = filtroPreco.value; // ex: "gratis"
 
   const eventosFiltrados = todosEventos.filter(evento => {
-    const filtroTextoOk = !texto || evento.title.toLowerCase().includes(texto);
-    
-    // Filtros de Categoria e Preço AGORA FUNCIONAM
+    // O 'evento.categoria' (ex: "festas_shows") vem do map na carga inicial
     const filtroCategoriaOk = !categoria || evento.categoria === categoria;
+    
+    // O 'evento.preco' (ex: "gratis") vem do map na carga inicial
     const filtroPrecoOk = !preco || evento.preco === preco;
     
-    const dataEvento = evento.date.split('T')[0];
+    const filtroTextoOk = !texto || evento.title.toLowerCase().includes(texto);
+    
+    const dataEvento = evento.date.split('T')[0]; // Pega só 'AAAA-MM-DD'
     const filtroDataOk = !data || dataEvento === data;
 
     // Retorna true APENAS se todos os filtros baterem
@@ -92,7 +152,7 @@ function atualizarFiltros() {
 }
 
 // =============================================================
-// === 5. Lógica da Barra de Pesquisa (com Sugestões) ===
+// === 6. Lógica da Barra de Pesquisa (Sem alterações) ===
 // =============================================================
 inputPesquisaHeader.addEventListener("input", () => {
   const termoBusca = inputPesquisaHeader.value.trim().toLowerCase();
@@ -136,24 +196,33 @@ document.addEventListener("click", (e) => {
 });
 
 // =============================================================
-// === 6. Conectar Eventos (Event Listeners) ===
+// === 7. Conectar Eventos (Event Listeners) (Sem alterações) ===
 // =============================================================
 filtroCategoria.addEventListener("change", atualizarFiltros);
 filtroData.addEventListener("change", atualizarFiltros);
 filtroPreco.addEventListener("change", atualizarFiltros);
 
 // =============================================================
-// === 7. Carga Inicial (API) ===
+// === 8. Carga Inicial (API) (MODIFICADA) ===
 // =============================================================
 document.addEventListener("DOMContentLoaded", async () => {
+  
+  // 1. Popula os dropdowns ANTES de tudo
+  popularFiltros(); 
+  
+  // 2. Lê o parâmetro da URL e pré-seleciona o filtro
+  lerParametroURL(); 
+
+  // 3. Busca os dados da API
   try {
-    const response = await fetch(`${API_URL}/eventos/all`);
+    const response = await fetch(`${API_URL}/eventos/all`); //
     if (!response.ok) {
       throw new Error(`Falha ao buscar eventos: ${response.statusText}`);
     }
     const eventosDoBackend = await response.json(); 
 
-    // FAZ O "DE-PARA" COMPLETO
+    // O map do seu amigo estava quase perfeito.
+    // O backend já envia 'categoria' em minúsculo
     todosEventos = eventosDoBackend.map(evento => {
       let imageUrl = evento.bannerEvent;
       if (imageUrl && !imageUrl.startsWith('data:image')) {
@@ -161,17 +230,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       return {
-        id: evento.idEvent, // O ID que você confirmou
+        id: evento.idEvent,
         img: imageUrl,
         title: evento.nomeEvent,
+        // O backend envia 'cidade' e 'uf'
         local: `${evento.cidade.toUpperCase()} – ${evento.uf.toUpperCase()}`,
-        date: evento.inicioEvento,
-        categoria: evento.categoria.toLowerCase(), // O campo novo
-        preco: evento.preco // O campo novo
+        date: evento.inicioEvento, // O backend envia 'inicioEvento'
+        categoria: evento.categoria, // CORREÇÃO: Já vem minúsculo do backend
+        preco: evento.preco // O backend envia 'preco'
       };
     });
 
-    renderEventos(todosEventos);
+    // 4. Renderiza os eventos JÁ FILTRADOS
+    // A função lerParametroURL() já setou o dropdown.
+    // Esta função vai ler o dropdown e filtrar a 'todosEventos'
+    atualizarFiltros();
 
   } catch (error) {
     console.error("Erro ao carregar eventos:", error);
