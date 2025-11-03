@@ -1,12 +1,9 @@
-// =============================================================
-// === 1. Configurações e Variáveis Globais ===
-// =============================================================
+
+// === 1. Configurações e Variáveis Globais ==
 const API_URL = 'http://localhost:8080';
 let todosEventos = []; 
 
-// =============================================================
-// === 2. Seletores de Elementos (DOM) ===
-// =============================================================
+// === 2. Seletores de Elementos (DOM) ==
 const container = document.getElementById("cards-container");
 const inputPesquisaHeader = document.getElementById("autocomplete-input");
 const suggestionsContainer = document.getElementById("search-suggestions");
@@ -14,10 +11,7 @@ const filtroCategoria = document.getElementById("filtro-categoria");
 const filtroData = document.getElementById("filtro-data");
 const filtroPreco = document.getElementById("filtro-preco");
 
-// =============================================================
-// === 3. Funções de Setup (Filtros e URL) ===
-// =============================================================
-
+// === 3. Funções de Setup (Filtros e URL) ==
 function popularFiltros() {
   const generos = {
     "FESTAS_SHOWS": "Festas e Shows",
@@ -40,12 +34,9 @@ function popularFiltros() {
   });
 }
 
-/**
- * Lê o parâmetro 'genero' da URL e o seleciona no dropdown.
- */
 function lerParametroURLGenero() {
   const urlParams = new URLSearchParams(window.location.search);
-  const generoParam = urlParams.get('genero'); // ex: 'FESTAS_SHOWS'
+  const generoParam = urlParams.get('genero'); 
 
   if (generoParam) {
     const valorFiltro = generoParam.toLowerCase();
@@ -58,24 +49,16 @@ function lerParametroURLGenero() {
   }
 }
 
-/**
- * --- NOVA FUNÇÃO ---
- * Lê o parâmetro 'busca' da URL e o preenche no campo de pesquisa.
- */
 function lerParametroURLBusca() {
     const urlParams = new URLSearchParams(window.location.search);
-    const buscaParam = urlParams.get('busca'); // ex: 'PALESTRA'
+    const buscaParam = urlParams.get('busca'); 
 
     if (buscaParam) {
-        // 1. Decodifica o termo da URL (ex: "S%C3%A3o%20Paulo" vira "São Paulo")
-        // 2. Coloca o texto no campo de busca da página
         inputPesquisaHeader.value = decodeURIComponent(buscaParam);
     }
 }
 
-// =============================================================
-// === 4. Função de Renderização (Sem alterações) ===
-// =============================================================
+// === 4. Função de Renderização (MODIFICADA) ==
 function renderEventos(eventos) {
   container.innerHTML = "";
 
@@ -87,21 +70,26 @@ function renderEventos(eventos) {
   const [destaque, ...eventosRestantes] = eventos;
 
   if(destaque) {
-    const bigCard = document.createElement("div");
-    bigCard.classList.add("card", "card-big");
-    bigCard.innerHTML = `
+    const linkDestaque = document.createElement("a");
+    linkDestaque.href = `detalhes.html?id=${destaque.id}`; 
+    linkDestaque.classList.add("card", "card-big");
+    linkDestaque.style.textDecoration = 'none';
+
+    linkDestaque.innerHTML = `
       <h2>Destaque</h2>    
       <div class="card-image big-image">
         <img src="${destaque.img}" alt="${destaque.title}" onerror="this.onerror=null; this.src='../assets/img/placeholder.png';">
       </div>
     `;
-    container.appendChild(bigCard);
+    container.appendChild(linkDestaque);
   }
 
   eventosRestantes.forEach(evento => {
-    const card = document.createElement("div");
-    card.classList.add("card");
-    
+    const linkCard = document.createElement("a");
+    linkCard.href = `detalhes.html?id=${evento.id}`; 
+    linkCard.classList.add("card");
+    linkCard.style.textDecoration = 'none';
+
     const dataFormatada = new Date(evento.date).toLocaleDateString('pt-BR', { 
       weekday: 'short', 
       day: '2-digit', 
@@ -110,7 +98,7 @@ function renderEventos(eventos) {
       minute: '2-digit' 
     }).toUpperCase();
 
-    card.innerHTML = `
+    linkCard.innerHTML = `
       <div class="card-image">
         <img src="${evento.img}" alt="${evento.title}" onerror="this.onerror=null; this.src='../assets/img/placeholder.png';">
       </div>
@@ -120,13 +108,11 @@ function renderEventos(eventos) {
         <p class="date">${dataFormatada}</p>
       </div>
     `;
-    container.appendChild(card);
+    container.appendChild(linkCard);
   });
 }
 
-// =============================================================
-// === 5. Função Central de Filtragem (Sem alterações) ===
-// =============================================================
+// === 5. Função Central de Filtragem ==
 function atualizarFiltros() {
   const texto = inputPesquisaHeader.value.toLowerCase();
   const categoria = filtroCategoria.value; 
@@ -147,9 +133,7 @@ function atualizarFiltros() {
   renderEventos(eventosFiltrados);
 }
 
-// =============================================================
-// === 6. Lógica da Barra de Pesquisa (Sem alterações) ===
-// =============================================================
+// === 6. Lógica da Barra de Pesquisa ==
 inputPesquisaHeader.addEventListener("input", () => {
   const termoBusca = inputPesquisaHeader.value.trim().toLowerCase();
   suggestionsContainer.innerHTML = ""; 
@@ -191,26 +175,18 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// =============================================================
-// === 7. Conectar Eventos (Event Listeners) (Sem alterações) ===
-// =============================================================
+// === 7. Conectar Eventos (Event Listeners) ==
 filtroCategoria.addEventListener("change", atualizarFiltros);
 filtroData.addEventListener("change", atualizarFiltros);
 filtroPreco.addEventListener("change", atualizarFiltros);
 
-// =============================================================
-// === 8. Carga Inicial (API) (MODIFICADA) ===
-// =============================================================
+// === 8. Carga Inicial (API) ==
 document.addEventListener("DOMContentLoaded", async () => {
   
-  // 1. Popula os dropdowns ANTES de tudo
   popularFiltros(); 
-  
-  // 2. Lê os parâmetros da URL
   lerParametroURLGenero(); 
-  lerParametroURLBusca(); // <-- CHAMADA DA NOVA FUNÇÃO
+  lerParametroURLBusca(); 
 
-  // 3. Busca os dados da API
   try {
     const response = await fetch(`${API_URL}/eventos/all`);
     if (!response.ok) {
@@ -235,9 +211,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       };
     });
 
-    // 4. Renderiza os eventos JÁ FILTRADOS
-    // A função lerParametroURLBusca() já preencheu o campo de texto.
-    // A função atualizarFiltros() vai ler esse campo e filtrar.
     atualizarFiltros();
 
   } catch (error) {
