@@ -2,11 +2,17 @@
 
 /* Banner */
 .banner {
-    width: 100%;
-    height: 250px;
-    background: url("https://via.placeholder.com/950x250.png?text=Banner+do+Evento") no-repeat center/cover;
+    width: fit-content;
+    height: 350px; /* Altura fixa que você quer */
     border-radius: 8px;
     margin-bottom: 20px;
+    background-color: #f0f0f0; /* Cor de fundo para o "letterbox" */
+}
+
+#bannerEvento {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* <-- 'Contain' (conter) em vez de 'cover' (cobrir) */
 }
 
 .evento-info {
@@ -44,6 +50,7 @@
 .descricao {
     flex: 1;
     min-width: 65%;
+    min-height: 154px;
     background: #fdf6eb;
     border: 1px solid #e0cfa9;
     border-radius: 8px;
