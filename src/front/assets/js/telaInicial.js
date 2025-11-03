@@ -1,45 +1,136 @@
-// Inicializa o primeiro carrossel de eventos ('mais comprados')
-const swiperEventos1 = new Swiper('.event-carousel-1', {
-    // Quantos slides mostrar. 'auto' permite larguras diferentes
-    slidesPerView: 'auto', 
-    // Espaço entre os slides
-    spaceBetween: 20, 
-    // Habilita os botões de navegação
-    navigation: {
-      nextEl: '.event-carousel-1 .swiper-button-next',
-      prevEl: '.event-carousel-1 .swiper-button-prev',
-    },
-    // Breakpoints para responsividade (opcional, mas recomendado)
-    breakpoints: {
-        // quando a tela for >= 768px
-        768: {
-          slidesPerView: 3,
-          spaceBetween: 20,
-        },
-        // quando a tela for >= 1024px
-        1024: {
-          slidesPerView: 4,
-          spaceBetween: 20,
-        },
-    }
-});
+// URL da sua API
+const API_URL = 'http://localhost:8080';
 
-// Inicializa o segundo carrossel de eventos ('o que fazer hoje')
-const swiperEventos2 = new Swiper('.event-carousel-2', {
-    slidesPerView: 'auto',
-    spaceBetween: 20,
-    navigation: {
-      nextEl: '.event-carousel-2 .swiper-button-next',
-      prevEl: '.event-carousel-2 .swiper-button-prev',
-    },
-    breakpoints: {
-        768: {
-          slidesPerView: 3,
-          spaceBetween: 20,
-        },
-        1024: {
-          slidesPerView: 4,
-          spaceBetween: 20,
-        },
+// Adiciona um "ouvinte" para rodar o código apenas quando o HTML estiver 100% carregado
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- LÓGICA DE LOGOUT (Correta) ---
+    const logoutButton = document.getElementById('logout-button');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            sessionStorage.clear();
+            window.location.href = 'pages/login.html'; 
+        });
     }
+
+    // --- LÓGICA DE CARREGAR EVENTOS (Correta) ---
+    
+    async function carregarEventosDaAPI() {
+        try {
+            const response = await fetch(`${API_URL}/eventos/all`);
+            if (!response.ok) {
+                throw new Error(`Falha ao buscar eventos: ${response.statusText}`);
+            }
+            const todosEventos = await response.json(); 
+
+            renderizarCarrossel('.event-carousel-1', todosEventos);
+            renderizarCarrossel('.event-carousel-2', todosEventos);
+
+        } catch (error) {
+            console.error('Erro ao carregar eventos:', error);
+        }
+    }
+
+    function renderizarCarrossel(swiperSelector, eventos) {
+        const swiperWrapper = document.querySelector(`${swiperSelector} .swiper-wrapper`);
+        if (!swiperWrapper) {
+            console.error(`Seletor do Swiper Wrapper não encontrado: ${swiperSelector} .swiper-wrapper`);
+            return;
+        }
+
+        swiperWrapper.innerHTML = ''; 
+
+        if (eventos.length === 0) {
+            swiperWrapper.innerHTML = '<p class="text-center p-3">Nenhum evento encontrado no momento.</p>';
+        }
+
+        eventos.forEach(evento => {
+            const slideHTML = criarCardEventoHTML(evento);
+            swiperWrapper.insertAdjacentHTML('beforeend', slideHTML);
+        });
+
+        new Swiper(swiperSelector, {
+            slidesPerView: 'auto',
+            spaceBetween: 20,
+            navigation: {
+                nextEl: `${swiperSelector} .swiper-button-next`,
+                prevEl: `${swiperSelector} .swiper-button-prev`,
+            },
+            breakpoints: {
+                768: { slidesPerView: 3, spaceBetween: 20 },
+                1024: { slidesPerView: 4, spaceBetween: 20 },
+            }
+        });
+    }
+
+    function criarCardEventoHTML(evento) {
+        let imageUrl = evento.bannerEvent; 
+        if (imageUrl && !imageUrl.startsWith('data:image')) {
+            imageUrl = `data:image/jpeg;base64,${evento.bannerEvent}`;
+        } else if (!imageUrl) {
+            imageUrl = 'https://picsum.photos/seed/placeholder/400/400';
+        }
+        
+        const dataFormatada = formatarDataEvento(evento.inicioEvento); 
+        const localFormatado = `${evento.cidade} - ${evento.uf}`;
+
+        return `
+            <div class="swiper-slide event-card">
+                <img src="${imageUrl}" alt="${evento.nomeEvent}">
+                <div class="info">
+                    <h3>${evento.nomeEvent}</h3>
+                    <p class="event-details">${dataFormatada}</p>
+                    <p class="event-location">${localFormatado.toUpperCase()}</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function formatarDataEvento(dataIso) {
+        try {
+            const data = new Date(dataIso);
+            const opcoes = {
+                weekday: 'short', 
+                day: '2-digit',   
+                month: 'short',   
+                hour: '2-digit',  
+                minute: '2-digit'
+            };
+            let formatado = new Intl.DateTimeFormat('pt-BR', opcoes).format(data).toUpperCase();
+            formatado = formatado.replace(/, /g, ' ').replace(' ', ' AS ');
+            return formatado;
+        } catch (e) {
+            console.error("Erro ao formatar data:", dataIso, e);
+            return "Data inválida";
+        }
+    }
+
+    // Inicializa o carregamento dos eventos
+    carregarEventosDaAPI();
+
+
+    // --- FUNÇÃO DE PESQUISA (NAVBAR) ---
+    
+    const formPesquisa = document.getElementById('form-pesquisa-nav');
+    const inputPesquisa = document.getElementById('input-pesquisa-nav');
+
+    if (formPesquisa && inputPesquisa) {
+        
+        formPesquisa.addEventListener('submit', (event) => {
+            
+            event.preventDefault(); 
+            
+            const termoBusca = inputPesquisa.value.trim();
+            
+            if (termoBusca) {
+                const termoCodificado = encodeURIComponent(termoBusca);
+                
+                // --- CORREÇÃO DE TYPO AQUI (pesquisar -> pesquisa) ---
+                window.location.href = `pages/pesquisaEvento.html?busca=${termoCodificado}`;
+            }
+        });
+    }
+    // --- FIM DA FUNÇÃO DE PESQUISA ---
+
 });

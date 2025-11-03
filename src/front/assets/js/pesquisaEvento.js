@@ -15,7 +15,66 @@ const filtroData = document.getElementById("filtro-data");
 const filtroPreco = document.getElementById("filtro-preco");
 
 // =============================================================
-// === 3. Função de Renderização ===
+// === 3. Funções de Setup (Filtros e URL) ===
+// =============================================================
+
+function popularFiltros() {
+  const generos = {
+    "FESTAS_SHOWS": "Festas e Shows",
+    "CURSOS": "Cursos",
+    "STAND_UP": "Stand-up",
+    "TEATRO": "Teatro",
+    "ESPORTES": "Esportes",
+    "PASSEIOS": "Passeios",
+    "DESCONTOS": "Descontos",
+    "PALESTRAS": "Palestras",
+    "ONLINE": "Online",
+    "GASTRONOMIA": "Gastronomia"
+  };
+
+  Object.entries(generos).forEach(([valorEnum, textoAmigavel]) => {
+    const option = document.createElement('option');
+    option.value = valorEnum.toLowerCase(); 
+    option.textContent = textoAmigavel;
+    filtroCategoria.appendChild(option);
+  });
+}
+
+/**
+ * Lê o parâmetro 'genero' da URL e o seleciona no dropdown.
+ */
+function lerParametroURLGenero() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const generoParam = urlParams.get('genero'); // ex: 'FESTAS_SHOWS'
+
+  if (generoParam) {
+    const valorFiltro = generoParam.toLowerCase();
+    
+    if (filtroCategoria.querySelector(`option[value="${valorFiltro}"]`)) {
+      filtroCategoria.value = valorFiltro;
+    } else {
+      console.warn(`Valor de gênero "${generoParam}" da URL não é um filtro válido.`);
+    }
+  }
+}
+
+/**
+ * --- NOVA FUNÇÃO ---
+ * Lê o parâmetro 'busca' da URL e o preenche no campo de pesquisa.
+ */
+function lerParametroURLBusca() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const buscaParam = urlParams.get('busca'); // ex: 'PALESTRA'
+
+    if (buscaParam) {
+        // 1. Decodifica o termo da URL (ex: "S%C3%A3o%20Paulo" vira "São Paulo")
+        // 2. Coloca o texto no campo de busca da página
+        inputPesquisaHeader.value = decodeURIComponent(buscaParam);
+    }
+}
+
+// =============================================================
+// === 4. Função de Renderização (Sem alterações) ===
 // =============================================================
 function renderEventos(eventos) {
   container.innerHTML = "";
@@ -66,25 +125,22 @@ function renderEventos(eventos) {
 }
 
 // =============================================================
-// === 4. Função Central de Filtragem ===
+// === 5. Função Central de Filtragem (Sem alterações) ===
 // =============================================================
 function atualizarFiltros() {
   const texto = inputPesquisaHeader.value.toLowerCase();
-  const categoria = filtroCategoria.value;
+  const categoria = filtroCategoria.value; 
   const data = filtroData.value; 
-  const preco = filtroPreco.value;
+  const preco = filtroPreco.value; 
 
   const eventosFiltrados = todosEventos.filter(evento => {
-    const filtroTextoOk = !texto || evento.title.toLowerCase().includes(texto);
-    
-    // Filtros de Categoria e Preço AGORA FUNCIONAM
     const filtroCategoriaOk = !categoria || evento.categoria === categoria;
     const filtroPrecoOk = !preco || evento.preco === preco;
+    const filtroTextoOk = !texto || evento.title.toLowerCase().includes(texto);
     
     const dataEvento = evento.date.split('T')[0];
     const filtroDataOk = !data || dataEvento === data;
 
-    // Retorna true APENAS se todos os filtros baterem
     return filtroTextoOk && filtroCategoriaOk && filtroPrecoOk && filtroDataOk;
   });
 
@@ -92,7 +148,7 @@ function atualizarFiltros() {
 }
 
 // =============================================================
-// === 5. Lógica da Barra de Pesquisa (com Sugestões) ===
+// === 6. Lógica da Barra de Pesquisa (Sem alterações) ===
 // =============================================================
 inputPesquisaHeader.addEventListener("input", () => {
   const termoBusca = inputPesquisaHeader.value.trim().toLowerCase();
@@ -136,16 +192,25 @@ document.addEventListener("click", (e) => {
 });
 
 // =============================================================
-// === 6. Conectar Eventos (Event Listeners) ===
+// === 7. Conectar Eventos (Event Listeners) (Sem alterações) ===
 // =============================================================
 filtroCategoria.addEventListener("change", atualizarFiltros);
 filtroData.addEventListener("change", atualizarFiltros);
 filtroPreco.addEventListener("change", atualizarFiltros);
 
 // =============================================================
-// === 7. Carga Inicial (API) ===
+// === 8. Carga Inicial (API) (MODIFICADA) ===
 // =============================================================
 document.addEventListener("DOMContentLoaded", async () => {
+  
+  // 1. Popula os dropdowns ANTES de tudo
+  popularFiltros(); 
+  
+  // 2. Lê os parâmetros da URL
+  lerParametroURLGenero(); 
+  lerParametroURLBusca(); // <-- CHAMADA DA NOVA FUNÇÃO
+
+  // 3. Busca os dados da API
   try {
     const response = await fetch(`${API_URL}/eventos/all`);
     if (!response.ok) {
@@ -153,7 +218,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const eventosDoBackend = await response.json(); 
 
-    // FAZ O "DE-PARA" COMPLETO
     todosEventos = eventosDoBackend.map(evento => {
       let imageUrl = evento.bannerEvent;
       if (imageUrl && !imageUrl.startsWith('data:image')) {
@@ -161,17 +225,20 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       return {
-        id: evento.idEvent, // O ID que você confirmou
+        id: evento.idEvent,
         img: imageUrl,
         title: evento.nomeEvent,
         local: `${evento.cidade.toUpperCase()} – ${evento.uf.toUpperCase()}`,
         date: evento.inicioEvento,
-        categoria: evento.categoria.toLowerCase(), // O campo novo
-        preco: evento.preco // O campo novo
+        categoria: evento.categoria,
+        preco: evento.preco
       };
     });
 
-    renderEventos(todosEventos);
+    // 4. Renderiza os eventos JÁ FILTRADOS
+    // A função lerParametroURLBusca() já preencheu o campo de texto.
+    // A função atualizarFiltros() vai ler esse campo e filtrar.
+    atualizarFiltros();
 
   } catch (error) {
     console.error("Erro ao carregar eventos:", error);

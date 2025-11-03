@@ -34,10 +34,16 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
-                    <div class="input-group" id="pesquisa">
+                    
+                    <form id="form-pesquisa-nav" class="input-group">
                         <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
-                        <input type="search" class="form-control" placeholder="Buscar Momentos">
-                    </div>
+                        <input 
+                            type="search" 
+                            class="form-control" 
+                            id="input-pesquisa-nav" 
+                            placeholder="Buscar Momentos"
+                        >
+                    </form>
 
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item" id="ao-vivo">
@@ -66,7 +72,7 @@
                                     <li>
                                         <hr class="dropdown-divider">
                                     </li>
-                                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                                    <li><a class="dropdown-item" href="#" id="logout-button">Logout</a></li>
                                 </ul>
                             </div>
                         </li>
@@ -80,24 +86,52 @@
                 <div class="carousel-area">
                     <div class="swiper">
                         <div class="swiper-wrapper">
-                            <div class="swiper-slide"><img src="https://picsum.photos/id/1015/600/400" alt=""></div>
-                            <div class="swiper-slide"><img src="https://picsum.photos/id/1016/600/400" alt=""></div>
-                            <div class="swiper-slide"><img src="https://picsum.photos/id/1018/600/400" alt=""></div>
-                            <div class="swiper-slide"><img src="https://picsum.photos/id/1019/600/400" alt=""></div>
-                            <div class="swiper-slide"><img src="https://picsum.photos/id/1020/600/400" alt=""></div>
-                        </div>
+                            
+                            <div class="swiper-slide" 
+                                 data-evento-nome="A ORIGEM DOS ROSA, O SHOW" 
+                                 data-evento-local="Belo Horizonte - MG" 
+                                 data-evento-data="Domingo, 23 de Nov às 18:00">
+                                <img src="https://picsum.photos/id/1015/600/400" alt="">
+                            </div>
+                            
+                            <div class="swiper-slide"
+                                 data-evento-nome="FESTIVAL DE JAZZ"
+                                 data-evento-local="São Paulo - SP"
+                                 data-evento-data="Sexta, 21 de Nov às 20:00">
+                                <img src="https://picsum.photos/id/1016/600/400" alt="">
+                            </div>
+                            
+                            <div class="swiper-slide"
+                                 data-evento-nome="EXPOSIÇÃO DE ARTE MODERNA"
+                                 data-evento-local="Rio de Janeiro - RJ"
+                                 data-evento-data="Sábado, 22 de Nov às 10:00">
+                                <img src="https://picsum.photos/id/1018/600/400" alt="">
+                            </div>
+                            
+                            <div class="swiper-slide"
+                                 data-evento-nome="SHOW DE COMÉDIA STAND-UP"
+                                 data-evento-local="Curitiba - PR"
+                                 data-evento-data="Quinta, 20 de Nov às 21:00">
+                                <img src="https://picsum.photos/id/1019/600/400" alt="">
+                            </div>
+                            
+                            <div class="swiper-slide"
+                                 data-evento-nome="MARATONA TECH"
+                                 data-evento-local="Evento Online"
+                                 data-evento-data="Terça, 18 de Nov às 09:00">
+                                <img src="https://picsum.photos/id/1020/600/400" alt="">
+                            </div>
+                            </div>
                         <div class="swiper-button-next"></div>
                         <div class="swiper-button-prev"></div>
                         <div class="swiper-pagination"></div>
                     </div>
 
                     <div class="event-info">
-                        <h3>A ORIGEM DOS ROSA, O SHOW</h3>
-                        <p><i class="fa-solid fa-location-dot"></i> Belo Horizonte - MG
-                            <i class="fa-solid fa-calendar-days"></i> Domingo, 23 de Nov às 18:00
-                        </p>
+                        <h3></h3>
+                        <p></p>
                     </div>
-                </div>
+                    </div>
 
                 <div class="icones-cards">
                     <section class="collections-section">
@@ -105,49 +139,50 @@
                             <h2>Explore nossas coleções</h2>
                             <a href="#" class="view-all-link">Ver tudo</a>
                         </div>
+                        
                         <div class="category-grid">
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=FESTAS_SHOWS" class="category-item">
                                 <i class="fa-solid fa-music"></i>
                                 <span>Festas e Shows</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=TEATRO" class="category-item">
                                 <i class="fa-solid fa-masks-theater"></i>
                                 <span>Teatros</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=STAND_UP" class="category-item">
                                 <i class="fa-solid fa-microphone-stand"></i>
                                 <span>Stand Up</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=PASSEIOS" class="category-item">
                                 <i class="fa-solid fa-map-pin"></i>
                                 <span>Passeios</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=ESPORTES" class="category-item">
                                 <i class="fa-solid fa-person-running"></i>
                                 <span>Esportes</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=PALESTRAS" class="category-item">
                                 <i class="fa-solid fa-chalkboard-user"></i>
                                 <span>Palestras</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=DESCONTOS" class="category-item">
                                 <i class="fa-solid fa-percent"></i>
                                 <span>Descontos</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=CURSOS" class="category-item">
                                 <i class="fa-solid fa-graduation-cap"></i>
                                 <span>Cursos</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=ONLINE" class="category-item">
                                 <i class="fa-solid fa-computer"></i>
                                 <span>Online</span>
                             </a>
-                            <a href="#" class="category-item">
+                            <a href="pages/pesquisaEvento.html?genero=GASTRONOMIA" class="category-item">
                                 <i class="fa-solid fa-utensils"></i>
                                 <span>Gastronomia</span>
                             </a>
                         </div>
-                    </section>
+                        </section>
 
                     <section class="event-section">
                         <div class="section-header">
@@ -156,39 +191,7 @@
                         </div>
                         <div class="swiper event-carousel-1">
                             <div class="swiper-wrapper">
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/sexta1/400/400" alt="Santa Sexta">
-                                    <div class="info">
-                                        <h3>SANTA SEXTA - OPEN BAR</h3>
-                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
-                                        <p class="event-location">RIO DE JANEIRO - RIO DE JANEIRO, RJ</p>
-                                    </div>
                                 </div>
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/sexta2/400/400" alt="Santa Sexta">
-                                    <div class="info">
-                                        <h3>SANTA SEXTA - OPEN BAR</h3>
-                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
-                                        <p class="event-location">RIO DE JANEIRO - RIO DE JANEIRO, RJ</p>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/sexta3/400/400" alt="Santa Sexta">
-                                    <div class="info">
-                                        <h3>SANTA SEXTA - OPEN BAR</h3>
-                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
-                                        <p class="event-location">RIO DE JANEIRO - RIO DE JANEIRO, RJ</p>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/sexta4/400/400" alt="Santa Sexta">
-                                    <div class="info">
-                                        <h3>SANTA SEXTA - OPEN BAR</h3>
-                                        <p class="event-details">SEX 03 DE OUT AS 23:00</p>
-                                        <p class="event-location">RIO DE JANEiro - RIO DE JANEIRO, RJ</p>
-                                    </div>
-                                </div>
-                            </div>
                             <div class="swiper-button-next"></div>
                             <div class="swiper-button-prev"></div>
                         </div>
@@ -201,44 +204,12 @@
                         </div>
                         <div class="swiper event-carousel-2">
                             <div class="swiper-wrapper">
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/show1/400/400" alt="Show">
-                                    <div class="info">
-                                        <h3>FESTIVAL DE ROCK</h3>
-                                        <p class="event-details">SAB 11 DE OUT AS 18:00</p>
-                                        <p class="event-location">ESPLANADA DO MINEIRÃO - BELO HORIZONTE, MG</p>
-                                    </div>
                                 </div>
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/show2/400/400" alt="Show">
-                                    <div class="info">
-                                        <h3>SAMBA PRIME</h3>
-                                        <p class="event-details">DOM 12 DE OUT AS 16:00</p>
-                                        <p class="event-location">MIRANTE BEAGÁ - BELO HORIZONTE, MG</p>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/show3/400/400" alt="Show">
-                                    <div class="info">
-                                        <h3>VINTAGE CULTURE</h3>
-                                        <p class="event-details">SEX 17 DE OUT AS 22:00</p>
-                                        <p class="event-location">ARENA STAR - BELO HORIZONTE, MG</p>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide event-card">
-                                    <img src="https://picsum.photos/seed/show4/400/400" alt="Show">
-                                    <div class="info">
-                                        <h3>BAILE DA DIRETORIA</h3>
-                                        <p class="event-details">SAB 18 DE OUT AS 23:00</p>
-                                        <p class="event-location">LA CAVA - BELO HORIZONTE, MG</p>
-                                    </div>
-                                </div>
-                            </div>
                             <div class="swiper-button-next"></div>
                             <div class="swiper-button-prev"></div>
                         </div>
                     </section>
-                </div>
+                    </div>
             </div>
         </main>
 
