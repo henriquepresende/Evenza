@@ -119,10 +119,8 @@ public class EventoService {
                                 ingresso.getNomeIngr(),
                                 ingresso.getQuantDisponivel(),
                                 ingresso.getValorIngr(),
-                                ingresso.getDataIniVenda(),
-                                ingresso.getHoraIniVenda(),
-                                ingresso.getDataFimVenda(),
-                                ingresso.getHoraFimVenda()
+                                ingresso.getInicioIngresso(),
+                                ingresso.getFimIngresso()
                         ))
                         .collect(Collectors.toList())
         );
@@ -216,10 +214,8 @@ public class EventoService {
         entidade.setNomeIngr(dto.nomeIngr());
         entidade.setQuantDisponivel(dto.quantDisponivel());
         entidade.setValorIngr(dto.valorIngr());
-        entidade.setDataIniVenda(dto.dataIniVenda());
-        entidade.setHoraIniVenda(dto.horaIniVenda());
-        entidade.setDataFimVenda(dto.dataFimVenda());
-        entidade.setHoraFimVenda(dto.horaFimVenda());
+        entidade.setInicioIngresso(dto.inicioIngresso());
+        entidade.setFimIngresso(dto.fimIngresso());
     }
     private void settarDadosEvento(Evento evento, EventoRegisterDTO dto, Usuario usuarioLogado){
         evento.setNomeEvent(dto.nomeEvent());

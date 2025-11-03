@@ -2,6 +2,7 @@ package com.exemplo.app.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public record IngressoDTO(
@@ -9,9 +10,7 @@ public record IngressoDTO(
         String nomeIngr,
         int quantDisponivel,
         BigDecimal valorIngr,
-        LocalDate dataIniVenda,
-        LocalTime horaIniVenda,
-        LocalDate dataFimVenda,
-        LocalTime horaFimVenda
+        LocalDateTime inicioIngresso,
+        LocalDateTime fimIngresso
 ) {
 }

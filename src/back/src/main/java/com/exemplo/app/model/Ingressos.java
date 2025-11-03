@@ -2,6 +2,7 @@ package com.exemplo.app.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 import jakarta.persistence.Entity;
@@ -10,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -48,19 +50,14 @@ public class Ingressos {
     @Positive
     private BigDecimal valorIngr;
 
-    @NotNull
-    @FutureOrPresent
-    private LocalDate dataIniVenda;
 
     @NotNull
-    private LocalTime horaIniVenda;
+    @Future
+    private LocalDateTime inicioIngresso;
 
     @NotNull
-    @FutureOrPresent
-    private LocalDate dataFimVenda;
-
-    @NotNull
-    private LocalTime horaFimVenda;
+    @Future
+    private LocalDateTime fimIngresso;
 
     @NotNull
     @ManyToOne

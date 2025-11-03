@@ -498,6 +498,9 @@ function criarCardIngresso() {
     const dataFimVenda = $('#formIngresso input[placeholder="Data Fim"]').val();
     const horarioFimVenda = $('#formIngresso input[placeholder="Horário Fim"]').val();
 
+    const inicioIngresso = (dataInicioVenda && horarioInicioVenda) ? `${dataInicioVenda}T${horarioInicioVenda}` : null;
+    const fimIngresso = (dataFimVenda && horarioFimVenda) ? `${dataFimVenda}T${horarioFimVenda}` : null;
+
     if (!tituloIngresso || !quantidadeIngresso || !valorIngresso || !dataInicioVenda || !horarioInicioVenda || !dataFimVenda || !horarioFimVenda) {
         alert('Por favor, preencha todos os campos do ingresso.');
         return;
@@ -512,10 +515,8 @@ function criarCardIngresso() {
         nomeIngr: tituloIngresso,
         quantDisponivel: parseInt(quantidadeIngresso),
         valorIngr: valorNumerico,
-        dataIniVenda: dataInicioVenda,
-        horaIniVenda: horarioInicioVenda,
-        dataFimVenda: dataFimVenda,
-        horaFimVenda: horarioFimVenda
+        inicioIngresso: inicioIngresso,
+        fimIngresso: fimIngresso
     };
 
     ingressosArray.push(ingressoDTO);
