@@ -5,7 +5,7 @@ public record RegisterRequestDTO(
         String cpf,
         String email,
         String telefone,
-        char sexo,
+        String sexo,
         String dataNascimento,
         String senha
 ) {}

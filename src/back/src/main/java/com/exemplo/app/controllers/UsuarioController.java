@@ -21,7 +21,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 @RequiredArgsConstructor
 public class UsuarioController {
 
-    private final UsuarioRepository usuarioRepository;
     private final UsuarioService usuarioService;
 
     @GetMapping("/me")
@@ -31,6 +30,7 @@ public class UsuarioController {
                 usuarioLogado.getCodigoUsuario(),
                 usuarioLogado.getNomeCompleto(),
                 usuarioLogado.getEmail(),
+                usuarioLogado.getCpf(),
                 usuarioLogado.getTelefone(),
                 usuarioLogado.getDataNascimento().toString(),
                 usuarioLogado.getSexo(),
@@ -69,7 +69,7 @@ public class UsuarioController {
     }
 
     @PutMapping("/alterar-senha")
-    public ResponseEntity<?> alterarSenha(@AuthenticationPrincipal Usuario usuarioLogado, AlterarSenhaDTO dto){
+    public ResponseEntity<?> alterarSenha(@AuthenticationPrincipal Usuario usuarioLogado, @RequestBody AlterarSenhaDTO dto){
         try {
             usuarioService.alterarSenha(usuarioLogado,dto);
             return new ResponseEntity<>("Senha alterada com sucesso", HttpStatus.OK);

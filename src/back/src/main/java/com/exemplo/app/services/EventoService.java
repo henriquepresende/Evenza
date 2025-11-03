@@ -1,0 +1,236 @@
+package com.exemplo.app.services;
+
+import com.exemplo.app.dto.EventoCardDTO;
+import com.exemplo.app.dto.EventoMapaDTO;
+import com.exemplo.app.dto.EventoRegisterDTO;
+import com.exemplo.app.dto.EventoResponseDTO;
+import com.exemplo.app.dto.EventoSumarioDTO;
+import com.exemplo.app.dto.IngressoDTO;
+import com.exemplo.app.dto.IngressoSumarioDTO;
+import com.exemplo.app.dto.MeusEventosCardDTO;
+import com.exemplo.app.model.Evento;
+import com.exemplo.app.model.Ingressos;
+import com.exemplo.app.model.Usuario;
+import com.exemplo.app.model.enums.StatusEventoADM;
+import com.exemplo.app.repositories.EventoRepository;
+import com.exemplo.app.repositories.UsuarioRepository;
+import jakarta.transaction.Transactional;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+@Service
+@AllArgsConstructor
+public class EventoService {
+
+    private final EventoRepository eventoRepository;
+    private final UsuarioRepository usuarioRepository;
+
+    @Transactional
+    public Evento criarEvento(EventoRegisterDTO dto, Usuario usuarioLogado){
+        Optional<Evento> eventoExistente = this.eventoRepository
+                .findByNomeEventAndInicioEventoAndNomeLocalEvent(dto.nomeEvent(), dto.inicioEvento(), dto.nomeLocalEvent());
+
+        if (eventoExistente.isPresent()){
+            throw new RuntimeException("Um evento com este nome, data e local já existe.");
+        }
+
+        Evento novoEvento = new Evento();
+        settarDadosEvento(novoEvento,dto,usuarioLogado);
+
+        novoEvento.setListaIngressos(new ArrayList<>());
+
+        // 3. Mapear os DTOs de Ingresso para Entidades de Ingresso
+        if (dto.ingressos() != null && !dto.ingressos().isEmpty()) {
+            for (IngressoDTO ingressoDTO : dto.ingressos()) {
+                Ingressos novoIngresso = new Ingressos();
+                mapearDtoParaEntidade(ingressoDTO,novoIngresso);
+
+                novoIngresso.setEvento(novoEvento);
+                novoEvento.getListaIngressos().add(novoIngresso);
+            }
+        }
+
+            return eventoRepository.save(novoEvento);
+
+    }
+
+    @Transactional
+    public Evento atualizarEvento (Integer idEvento, EventoRegisterDTO dto, Usuario usuarioLogado){
+        Evento eventoBD = eventoRepository.findById(idEvento).orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+
+        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())){
+            throw new RuntimeException("Acesso negado: Somente o dono do evento pode editar suas informações");
+        }
+
+        settarDadosEvento(eventoBD,dto,usuarioLogado);
+
+        Map<Integer, Ingressos> ingressosExistentesMap = eventoBD.getListaIngressos().stream()
+                .collect(Collectors.toMap(Ingressos::getIdIngr, Function.identity()));
+
+        // Cria a nova lista de ingressos que o evento terá
+        List<Ingressos> novaListaIngressos = new ArrayList<>();
+
+        for (IngressoDTO ingDTO : dto.ingressos()) {
+            if (ingDTO.idIngr() == null) {
+                // Cenário 1: NOVO INGRESSO (ID é null)
+                Ingressos novoIngresso = new Ingressos();
+                mapearDtoParaEntidade(ingDTO, novoIngresso); // Mapeia os dados
+                novoIngresso.setEvento(eventoBD); // Linka com o evento
+                novaListaIngressos.add(novoIngresso);
+            } else {
+                // Cenário 2: INGRESSO EXISTENTE (ID preenchido)
+                Ingressos ingressoParaAtualizar = ingressosExistentesMap.get(ingDTO.idIngr());
+                if (ingressoParaAtualizar != null) {
+                    mapearDtoParaEntidade(ingDTO, ingressoParaAtualizar); // Apenas atualiza os dados
+                    novaListaIngressos.add(ingressoParaAtualizar);
+                }
+                // (Se for nulo, o front enviou um ID inválido. Ignoramos ou lançamos erro)
+            }
+        }
+
+        eventoBD.getListaIngressos().clear();
+        eventoBD.getListaIngressos().addAll(novaListaIngressos);
+
+        return eventoRepository.save(eventoBD);
+    }
+
+    public EventoResponseDTO buscarEventoPorId(Integer id){
+        Evento eventoBD = eventoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + id));
+
+        EventoResponseDTO detalhesEvento = new EventoResponseDTO(
+                eventoBD.getIdEvent(),
+                eventoBD.getNomeEvent(),
+                eventoBD.getBannerEvent(),
+                eventoBD.getDescricaoEvent(),
+                eventoBD.getInicioEvento(),
+                eventoBD.getFimEvento(),
+                eventoBD.getNomeLocalEvent(),
+                eventoBD.getListaIngressos().stream()
+                        .map(ingresso -> new IngressoDTO(
+                                ingresso.getIdIngr(),
+                                ingresso.getNomeIngr(),
+                                ingresso.getQuantDisponivel(),
+                                ingresso.getValorIngr(),
+                                ingresso.getDataIniVenda(),
+                                ingresso.getHoraIniVenda(),
+                                ingresso.getDataFimVenda(),
+                                ingresso.getHoraFimVenda()
+                        ))
+                        .collect(Collectors.toList())
+        );
+
+        return detalhesEvento;
+    }
+
+    public List<EventoCardDTO> listarTodosEventos(){
+        List<Evento> eventos = eventoRepository.findAll();
+
+        return eventos.stream()
+                .map(evento -> new EventoCardDTO(
+                        evento.getIdEvent(),
+                        evento.getNomeEvent(),
+                        evento.getInicioEvento(),
+                        evento.getNomeLocalEvent(),
+                        evento.getBannerEvent(),evento.getEndereco().getCidade(),
+                        evento.getEndereco().getUf()
+                ))
+                .collect(Collectors.toList());
+    }
+
+     public List<MeusEventosCardDTO> listarMeusEventos(Usuario usuarioLogado){
+        List<Evento> eventos = eventoRepository.findAllByUsuario(usuarioLogado);
+
+        return eventos.stream()
+                .map(evento -> new MeusEventosCardDTO(
+                        evento.getIdEvent(),
+                        evento.getNomeEvent(),
+                        evento.getInicioEvento(),
+                        evento.getNomeLocalEvent(),
+                        evento.getStatusADM()
+                ))
+                .collect(Collectors.toList());
+     }
+
+     public EventoSumarioDTO buscarMeuEventoPorId(Integer idEvento, Usuario usuarioLogado){
+        Evento eventoBD = eventoRepository.findById(idEvento)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+                if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
+                    throw new RuntimeException("Acesso negado: Este evento não pertence a você.");
+                }
+
+                List<IngressoSumarioDTO> ingressosSumario = eventoBD.getListaIngressos().stream()
+                        .map(ing -> new IngressoSumarioDTO(
+                            ing.getIdIngr(),
+                            ing.getNomeIngr(),
+                            ing.getQuantDisponivel(),
+                            ing.getQuantVendida(),
+                            ing.getValorIngr()
+                        ))
+                        .collect(Collectors.toList());
+
+                return new EventoSumarioDTO(
+                        eventoBD.getIdEvent(),
+                        eventoBD.getNomeEvent(),
+                        eventoBD.getInicioEvento(),
+                        eventoBD.getStatusADM(),
+                        ingressosSumario
+                );
+    }
+
+    @Transactional
+    public void deletarEvento(Integer idEvento, Usuario usuarioLogado) {
+        Evento eventoBD = eventoRepository.findById(idEvento)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
+            throw new RuntimeException("Acesso negado: Somente o dono do evento pode excluí-lo.");
+        }    
+        eventoRepository.delete(eventoBD);
+    }    
+
+    @Transactional
+    public List<EventoMapaDTO> buscarEventosMapa(){
+        List<Evento> eventos = eventoRepository.findAll();
+
+        return eventos.stream()
+                .map(evento -> new EventoMapaDTO(
+                        evento.getIdEvent(),
+                        evento.getNomeEvent(),
+                        evento.getBannerEvent(),
+                        evento.getEndereco().getLatitude(),
+                        evento.getEndereco().getLongitude()
+                )).collect(Collectors.toList());
+
+    }
+
+
+    // ----------------------- Métodos utilitário -------------------------------
+    private void mapearDtoParaEntidade(IngressoDTO dto, Ingressos entidade) {
+        entidade.setNomeIngr(dto.nomeIngr());
+        entidade.setQuantDisponivel(dto.quantDisponivel());
+        entidade.setValorIngr(dto.valorIngr());
+        entidade.setDataIniVenda(dto.dataIniVenda());
+        entidade.setHoraIniVenda(dto.horaIniVenda());
+        entidade.setDataFimVenda(dto.dataFimVenda());
+        entidade.setHoraFimVenda(dto.horaFimVenda());
+    }
+    private void settarDadosEvento(Evento evento, EventoRegisterDTO dto, Usuario usuarioLogado){
+        evento.setNomeEvent(dto.nomeEvent());
+        evento.setBannerEvent(dto.bannerEvent());
+        evento.setNomeLocalEvent(dto.nomeLocalEvent());
+        evento.setEndereco(dto.endereco());
+        evento.setGeneroEvent(dto.generoEvento());
+        evento.setDescricaoEvent(dto.descricaoEvent());
+        evento.setInicioEvento(dto.inicioEvento());
+        evento.setFimEvento(dto.fimEvento());
+        evento.setStatusADM(StatusEventoADM.ATIVO);
+        evento.setUsuario(usuarioLogado);
+    }
+}

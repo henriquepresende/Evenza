@@ -47,7 +47,7 @@ Nosso primeiro processo será a gestão de usuários. Contará com telas de Logi
 | nome            | Caixa de texto   |texto comum     |                   |
 | email           | Caixa de Texto   |formato de e-mail |                 |
 | senha           | Caixa de Texto   | mínimo de 8 caracteres |           |
-| foto            | Upload de arquivo   | apenas imagens (jpeg, png, etc.) |           |
+| foto            | Imagem   |         |           |
 
 | **Comandos**         |  **Destino**                   | **Tipo**          |
 | ---                  | ---                            | ---               |
@@ -75,14 +75,25 @@ Nosso primeiro processo será a gestão de usuários. Contará com telas de Logi
 | sexo           | Caixa de Texto   | texto comum |                |
 | data de nascimento           | Caixa de Texto   | formato de data |           |
 | telefone           | Caixa de Texto   | formato de telefone |                |
-| Endereco          | Caixa de Texto   | formato de endereco |                |
-| Bairro          | Caixa de Texto   | formato de bairro |                |
-| Numero         | Caixa de Texto   | texto comum |                |
-| Complemento          | Caixa de Texto   | texto comum |                |
-| cep          | Caixa de Texto   | formato de cep |                |
+| imagem          | Imagem   |        |                |
 
 
 
 | **Comandos**         |  **Destino**                  | **Tipo** |
 | ---                  | ---                            | ---               |
 | Salvar               | Atividade de salvar dados              | default           |
+| Upload de imagem               | Salva imagem no BD (64base)              | default           |
+
+
+**Alterar Senha**
+
+![Protótipo de Tela "Consultar Usuário](images/PrototipoAlterarSenha.png)
+
+| **Campo**       | **Tipo**         | **Restrições** | **Valor default** |
+| ---             | ---              | ---            | ---               |
+| senha atual        | Caixa de texto   | minimo 8 caracteres     |                   |
+| nova senha         | Caixa de Texto   |minimo 8 caracteres |                 |
+
+| **Comandos**         |  **Destino**                   | **Tipo**          |
+| ---                  | ---                            | ---               |
+| Salvar              | Salvar alteração no banco de dados | default         |

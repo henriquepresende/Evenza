@@ -51,3 +51,32 @@
 #map-overlay.active {
   opacity: 1;                 
 }
+
+/* CSS DA PESQUISA */
+.search-wrapper {
+  position: relative;
+  flex-grow: 1; 
+  margin-right: 15px; 
+}
+
+/* A lista flutuante de sugestões */
+#search-suggestions {
+  position: absolute;
+  top: 100%; 
+  left: 0;
+  right: 0;
+  z-index: 1000; 
+  
+  display: none; 
+
+  /* Estilos para o dropdown */
+  max-height: 300px;
+  overflow-y: auto;
+  border-top-left-radius: 0;  
+  border-top-right-radius: 0;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+#search-suggestions .list-group-item {
+  cursor: pointer;
+}

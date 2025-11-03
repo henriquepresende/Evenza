@@ -11,7 +11,8 @@
   <script src="https://kit.fontawesome.com/89e63f38c8.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/consultarUsuario.css">
-  <link rel="stylesheet" href="../assets/css/excluirUsuario.css"> <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="../assets/css/excluirUsuario.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Righteous&display=swap"
@@ -33,40 +34,33 @@
         <i class="fa-solid fa-circle-user"></i>
       </div>
     </nav>
-
-   <aside class="barra-lateral" id="sidebar">
+    <aside class="barra-lateral" id="sidebar">
       <div class="d-flex flex-column flex-shrink-0 p-3 custom-sidebar"
         style="width: 100%; min-height: 89.9vh; background-color: #142031;">
         <hr>
         <ul class="nav nav-pills flex-column mb-auto">
           <li class="nav-item">
-            <a href="#" class="nav-link link-body-emphasis" aria-current="page">
+            <a href="../pages/consultarUsuario.html" class="nav-link active " aria-current="page">
               <i class="fa-solid fa-house"></i>
               Perfil
             </a>
           </li>
           <li>
-            <a href="#" class="nav-link active">
+            <a href="../pages/alterarDados.html" class="nav-link link-body-emphasis">
               <i class="fa-solid fa-id-card"></i>
               Meus Dados
             </a>
           </li>
           <li>
-            <a href="#" class="nav-link link-body-emphasis">
+            <a href="../pages/meusEventos.html" class="nav-link link-body-emphasis">
               <i class="fa-regular fa-file-lines"></i>
               Meus Eventos
             </a>
           </li>
           <li>
-            <a href="#" class="nav-link link-body-emphasis">
+            <a href="../pages/MeusIngressos.html" class="nav-link link-body-emphasis">
               <i class="fa-solid fa-ticket"></i>
               Meus Pedidos
-            </a>
-          </li>
-          <li>
-            <a href="#" class="nav-link link-body-emphasis">
-              <i class="fa-solid fa-dollar-sign"></i>
-              Meus Pagamentos
             </a>
           </li>
         </ul>
@@ -88,7 +82,7 @@
         <div class="email">
           <h3>Email</h3>
           <div class="linha">
-             <input type="email" id="email" value="Carregando..." readonly class="form-control" />
+            <input type="email" id="email" value="Carregando..." readonly class="form-control" />
           </div>
         </div>
 
@@ -105,22 +99,18 @@
         <div class="foto-perfil">
           <div class="foto-container">
             <img src="../assets/img/profile.png" alt="Foto de Perfil" class="foto" id="img-perfil">
-            <button class="btn-editar-foto" id="btn-editar-foto">
-              <i class="fas fa-pencil-alt"></i>
-            </button>
-            <input type="file" id="input-foto" accept="image/*" style="display: none;" />
           </div>
         </div>
 
         <div class="botao">
-          <button id="excluir" onclick="document.getElementById('modalOverlay').style.display='flex'">Excluir</button>
+          <button id="excluir" onclick="abrirModal()">Excluir</button>
         </div>
       </div>
     </main>
 
     <div class="modal-overlay" id="modalOverlay" style="display:none;">
       <div class="modal-custom">
-        <span class="close-btn" onclick="document.getElementById('modalOverlay').style.display='none'">&times;</span>
+        <span class="close-btn" onclick="fecharModal()">&times;</span>
         <h2>Excluir Conta</h2>
         <p class="warning">Você tem certeza que deseja deletar sua conta?</p>
         <p class="small">Não será possível desfazer essa ação!</p>
@@ -135,7 +125,7 @@
     crossorigin="anonymous"></script>
 
   <script src="../assets/js/consultarUsuario.js"></script>
-  
+
 </body>
 
 </html>
