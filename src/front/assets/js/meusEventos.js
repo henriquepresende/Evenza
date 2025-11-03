@@ -48,7 +48,7 @@ function preencherEventos(eventos) {
 
   eventos.forEach(evento => {
     const card = document.createElement('a');
-    card.href = `evento.html?id=${evento.idEvent}`;
+    card.href = `sumarioExecutivo.html?id=${evento.idEvent}`;
     card.classList.add('evento-card');
 
     // Imagem do banner (fallback se não houver)
@@ -107,10 +107,6 @@ function preencherEventos(eventos) {
   container.appendChild(addCard);
 }
 
-/**
- * Formata a data do evento para exibição amigável
- * Ex: "Terça-Feira 12/11/2026"
- */
 function formatarData(dataStr) {
   const data = new Date(dataStr);
   if (isNaN(data)) return '';

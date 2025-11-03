@@ -170,7 +170,7 @@ public class EventoService {
                         evento.getIdEvent(),
                         evento.getNomeEvent(),
                         evento.getInicioEvento(),
-                        evento.getNomeLocalEvent(),
+                        evento.getBannerEvent(),
                         evento.getStatusADM()
                 ))
                 .collect(Collectors.toList());
