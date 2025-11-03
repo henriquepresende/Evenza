@@ -11,7 +11,8 @@ public record EventoCardDTO(
         String nomeLocalEvent,
         String bannerEvent,
         String cidade,
-        String uf
-
+        String uf,
+        String categoria,
+        String preco
 ) {
 }

@@ -18,8 +18,11 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -132,14 +135,30 @@ public class EventoService {
         List<Evento> eventos = eventoRepository.findAll();
 
         return eventos.stream()
-                .map(evento -> new EventoCardDTO(
-                        evento.getIdEvent(),
-                        evento.getNomeEvent(),
-                        evento.getInicioEvento(),
-                        evento.getNomeLocalEvent(),
-                        evento.getBannerEvent(),evento.getEndereco().getCidade(),
-                        evento.getEndereco().getUf()
-                ))
+                .map(evento -> {
+
+                    // Lógica do Preço: Pega o menor valor de ingresso. Se for 0 ou não tiver, é 'gratis'.
+                    BigDecimal minPrice = evento.getListaIngressos().stream()
+                            .map(Ingressos::getValorIngr)
+                            .min(Comparator.naturalOrder())
+                            .orElse(BigDecimal.ZERO);
+
+                    String preco = (minPrice.compareTo(BigDecimal.ZERO) > 0) ? "pago" : "gratis";
+
+                    String categoria = evento.getGeneroEvent().name().toLowerCase();
+
+                    return new EventoCardDTO(
+                            evento.getIdEvent(),
+                            evento.getNomeEvent(),
+                            evento.getInicioEvento(),
+                            evento.getNomeLocalEvent(),
+                            evento.getBannerEvent(),
+                            evento.getEndereco().getCidade(),
+                            evento.getEndereco().getUf(),
+                            categoria,
+                            preco
+                    );
+                })
                 .collect(Collectors.toList());
     }
 
