@@ -156,3 +156,11 @@
 .event-section .swiper-button-next {
     right: 0;
 }
+
+#form-pesquisa-nav {
+    width: 100%;           
+    max-width: 450px;      
+    min-width: 200px;      
+    margin-left: 20px;
+    margin-right: auto;
+}
