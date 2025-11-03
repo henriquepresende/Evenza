@@ -27,7 +27,7 @@ async function initMap() {
         id: evento.id,
         nome: evento.nomeEvent,
         imageUrl: imageUrl,
-        paginaUrl: `detalhes-evento.html?id=${evento.id}`,
+        paginaUrl: `detalhes.html?id=${evento.id}`,
         posicao: {
           lat: evento.latitude,
           lng: evento.longitude
