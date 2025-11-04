@@ -797,6 +797,7 @@ function enviarRequisicao() {
     .done(function(response) {
         console.log("Evento criado:", response);
         alert("Evento criado com sucesso!");
+        window.location.href = "pages/meusEventos.html" 
     })
     .fail(function(jqXHR, textStatus, errorThrown) {
         // Erro (HTTP 4xx, 5xx)

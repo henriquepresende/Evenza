@@ -79,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return `
             <div class="swiper-slide event-card">
+            <a href="pages/detalhes.html?id=${evento.idEvent}">
                 <img src="${imageUrl}" alt="${evento.nomeEvent}">
                 <div class="info">
                     <h3>${evento.nomeEvent}</h3>
