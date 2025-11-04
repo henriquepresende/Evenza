@@ -189,14 +189,22 @@ public class EventoService {
                             ing.getNomeIngr(),
                             ing.getQuantDisponivel(),
                             ing.getQuantVendida(),
-                            ing.getValorIngr()
+                            ing.getValorIngr(),
+                            ing.getInicioIngresso(),
+                            ing.getFimIngresso()
                         ))
                         .collect(Collectors.toList());
 
                 return new EventoSumarioDTO(
                         eventoBD.getIdEvent(),
                         eventoBD.getNomeEvent(),
+                        eventoBD.getBannerEvent(),
+                        eventoBD.getDescricaoEvent(),
                         eventoBD.getInicioEvento(),
+                        eventoBD.getFimEvento(),
+                        eventoBD.getNomeLocalEvent(),
+                        eventoBD.getEndereco(),
+                        eventoBD.getGeneroEvent(),
                         eventoBD.getStatusADM(),
                         ingressosSumario
                 );
