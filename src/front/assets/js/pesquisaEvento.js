@@ -183,12 +183,9 @@ filtroPreco.addEventListener("change", atualizarFiltros);
 // === 8. Carga Inicial (API) ==
 document.addEventListener("DOMContentLoaded", async () => {
   
-<<<<<<< HEAD
-=======
   verificarEstadoLogin();
 
   // 1. Popula os dropdowns ANTES de tudo
->>>>>>> 5f0dc2658cd1c033455b27fc495939101a0f81cc
   popularFiltros(); 
   lerParametroURLGenero(); 
   lerParametroURLBusca(); 
