@@ -1,9 +1,8 @@
-
-// === 1. Configurações e Variáveis Globais ==
+// === 1. Configurações e Variáveis Globais ===
 const API_URL = 'http://localhost:8080';
 let todosEventos = []; 
 
-// === 2. Seletores de Elementos (DOM) ==
+// === 2. Seletores de Elementos (DOM) ===
 const container = document.getElementById("cards-container");
 const inputPesquisaHeader = document.getElementById("autocomplete-input");
 const suggestionsContainer = document.getElementById("search-suggestions");
@@ -11,7 +10,7 @@ const filtroCategoria = document.getElementById("filtro-categoria");
 const filtroData = document.getElementById("filtro-data");
 const filtroPreco = document.getElementById("filtro-preco");
 
-// === 3. Funções de Setup (Filtros e URL) ==
+// === 3. Funções de Setup (Filtros e URL) ===
 function popularFiltros() {
   const generos = {
     "FESTAS_SHOWS": "Festas e Shows",
@@ -58,7 +57,7 @@ function lerParametroURLBusca() {
     }
 }
 
-// === 4. Função de Renderização (MODIFICADA) ==
+// === 4. Função de Renderização ===
 function renderEventos(eventos) {
   container.innerHTML = "";
 
@@ -67,24 +66,7 @@ function renderEventos(eventos) {
     return;
   }
 
-  const [destaque, ...eventosRestantes] = eventos;
-
-  if(destaque) {
-    const linkDestaque = document.createElement("a");
-    linkDestaque.href = `detalhes.html?id=${destaque.id}`; 
-    linkDestaque.classList.add("card", "card-big");
-    linkDestaque.style.textDecoration = 'none';
-
-    linkDestaque.innerHTML = `
-      <h2>Destaque</h2>    
-      <div class="card-image big-image">
-        <img src="${destaque.img}" alt="${destaque.title}" onerror="this.onerror=null; this.src='../assets/img/placeholder.png';">
-      </div>
-    `;
-    container.appendChild(linkDestaque);
-  }
-
-  eventosRestantes.forEach(evento => {
+  eventos.forEach(evento => {
     const linkCard = document.createElement("a");
     linkCard.href = `detalhes.html?id=${evento.id}`; 
     linkCard.classList.add("card");
@@ -112,7 +94,7 @@ function renderEventos(eventos) {
   });
 }
 
-// === 5. Função Central de Filtragem ==
+// === 5. Função Central de Filtragem ===
 function atualizarFiltros() {
   const texto = inputPesquisaHeader.value.toLowerCase();
   const categoria = filtroCategoria.value; 
@@ -133,7 +115,7 @@ function atualizarFiltros() {
   renderEventos(eventosFiltrados);
 }
 
-// === 6. Lógica da Barra de Pesquisa ==
+// === 6. Lógica da Barra de Pesquisa ===
 inputPesquisaHeader.addEventListener("input", () => {
   const termoBusca = inputPesquisaHeader.value.trim().toLowerCase();
   suggestionsContainer.innerHTML = ""; 
@@ -175,17 +157,16 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// === 7. Conectar Eventos (Event Listeners) ==
+// === 7. Conectar Eventos (Event Listeners) ===
 filtroCategoria.addEventListener("change", atualizarFiltros);
 filtroData.addEventListener("change", atualizarFiltros);
 filtroPreco.addEventListener("change", atualizarFiltros);
 
-// === 8. Carga Inicial (API) ==
+// === 8. Carga Inicial (API) ===
 document.addEventListener("DOMContentLoaded", async () => {
   
   verificarEstadoLogin();
 
-  // 1. Popula os dropdowns ANTES de tudo
   popularFiltros(); 
   lerParametroURLGenero(); 
   lerParametroURLBusca(); 
@@ -222,6 +203,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
+// === 9. Funções de Login (Navbar) ===
 async function verificarEstadoLogin() {
     const token = sessionStorage.getItem('auth-token');
     const userNavContainer = document.getElementById('user'); 
@@ -229,7 +211,6 @@ async function verificarEstadoLogin() {
     if (!userNavContainer) return; 
 
     if (token) {
-        // --- ESTADO LOGADO ---
         try {
             const response = await fetch(`${API_URL}/usuarios/me`, {
                 headers: { 'Authorization': `Bearer ${token}` }
@@ -256,20 +237,15 @@ async function verificarEstadoLogin() {
             mostrarBotaoLogin(userNavContainer);
         }
     } else {
-        // --- ESTADO DESLOGADO ---
         mostrarBotaoLogin(userNavContainer);
     }
 }
 
-/**
- * Substitui o conteúdo do container de usuário pelo botão de Login.
- * @param {HTMLElement} container - O elemento <li> com id="user".
- */
 function mostrarBotaoLogin(container) {
     container.innerHTML = ''; 
 
     const loginLink = document.createElement('a');
-    loginLink.href = 'login.html'; // Caminho relativo para a página de login
+    loginLink.href = 'login.html'; 
     loginLink.textContent = 'Login';
     loginLink.className = 'btn'; 
     
