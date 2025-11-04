@@ -4,13 +4,15 @@ const API_URL = 'http://localhost:8080';
 // Adiciona um "ouvinte" para rodar o código apenas quando o HTML estiver 100% carregado
 document.addEventListener('DOMContentLoaded', () => {
 
+    verificarEstadoLogin();
+
     // --- LÓGICA DE LOGOUT (Correta) ---
     const logoutButton = document.getElementById('logout-button');
     if (logoutButton) {
         logoutButton.addEventListener('click', (event) => {
             event.preventDefault();
             sessionStorage.clear();
-            window.location.href = 'pages/login.html'; 
+            window.location.href = 'index.html'; 
         });
     }
 
@@ -134,3 +136,64 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- FIM DA FUNÇÃO DE PESQUISA ---
 
 });
+
+async function verificarEstadoLogin() {
+    const token = sessionStorage.getItem('auth-token');
+    const userNavContainer = document.getElementById('user'); 
+
+    if (!userNavContainer) return; 
+
+    if (token) {
+        // --- ESTADO LOGADO ---
+        try {
+            const response = await fetch(`${API_URL}/usuarios/me`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            if (!response.ok) {
+                throw new Error('Token inválido');
+            }
+            
+            const usuario = await response.json(); 
+            
+            const botaoUser = document.getElementById('botao-user');
+            if (botaoUser) {
+                const nomeCompleto = usuario.nomeCompleto;
+                const partesNome = nomeCompleto.split(' ');
+                const nomeExibicao = partesNome.slice(0, 2).join(' ');
+                botaoUser.textContent = nomeExibicao;
+            }
+            userNavContainer.style.display = 'block'; 
+
+        } catch (error) {
+            console.error("Erro ao buscar usuário, tratando como deslogado:", error);
+            sessionStorage.clear();
+            mostrarBotaoLogin(userNavContainer);
+        }
+    } else {
+        // --- ESTADO DESLOGADO ---
+        mostrarBotaoLogin(userNavContainer);
+    }
+}
+
+/**
+ * Substitui o conteúdo do container de usuário pelo botão de Login.
+ * @param {HTMLElement} container - O elemento <li> com id="user".
+ */
+function mostrarBotaoLogin(container) {
+    container.innerHTML = ''; 
+
+    const loginLink = document.createElement('a');
+    loginLink.href = 'pages/login.html';
+    loginLink.textContent = 'Login';
+    loginLink.className = 'btn'; 
+    
+    // Adiciona estilos para fazer o <a> preencher o <li>
+    loginLink.style.width = '100%';
+    loginLink.style.height = '100%';
+    loginLink.style.borderRadius = '16px'; 
+    loginLink.style.lineHeight = '1.5'; 
+
+    container.appendChild(loginLink);
+    container.style.display = 'block'; 
+}
