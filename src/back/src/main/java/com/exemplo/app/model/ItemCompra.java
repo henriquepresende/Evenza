@@ -38,7 +38,7 @@ public class ItemCompra {
 
     @NotNull
     @Positive
-    private int QuantItem;
+    private int quantItem;
 
     @NotNull
     @Positive
