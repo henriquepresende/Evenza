@@ -12,6 +12,7 @@ import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.model.enums.StatusEventoADM;
+import com.exemplo.app.model.enums.StatusIngresso;
 import com.exemplo.app.repositories.EventoRepository;
 import com.exemplo.app.repositories.UsuarioRepository;
 import jakarta.transaction.Transactional;
@@ -22,7 +23,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -55,6 +55,7 @@ public class EventoService {
                 Ingressos novoIngresso = new Ingressos();
                 mapearDtoParaEntidade(ingressoDTO,novoIngresso);
 
+                novoIngresso.setStatusIngresso(StatusIngresso.ABERTO);
                 novoIngresso.setEvento(novoEvento);
                 novoEvento.getListaIngressos().add(novoIngresso);
             }
@@ -84,17 +85,17 @@ public class EventoService {
             if (ingDTO.idIngr() == null) {
                 // Cenário 1: NOVO INGRESSO (ID é null)
                 Ingressos novoIngresso = new Ingressos();
-                mapearDtoParaEntidade(ingDTO, novoIngresso); // Mapeia os dados
-                novoIngresso.setEvento(eventoBD); // Linka com o evento
+                mapearDtoParaEntidade(ingDTO, novoIngresso);
+                novoIngresso.setStatusIngresso(StatusIngresso.ABERTO);
+                novoIngresso.setEvento(eventoBD);
                 novaListaIngressos.add(novoIngresso);
             } else {
                 // Cenário 2: INGRESSO EXISTENTE (ID preenchido)
                 Ingressos ingressoParaAtualizar = ingressosExistentesMap.get(ingDTO.idIngr());
                 if (ingressoParaAtualizar != null) {
-                    mapearDtoParaEntidade(ingDTO, ingressoParaAtualizar); // Apenas atualiza os dados
+                    mapearDtoParaEntidade(ingDTO, ingressoParaAtualizar);
                     novaListaIngressos.add(ingressoParaAtualizar);
                 }
-                // (Se for nulo, o front enviou um ID inválido. Ignoramos ou lançamos erro)
             }
         }
 
@@ -123,7 +124,8 @@ public class EventoService {
                                 ingresso.getQuantDisponivel(),
                                 ingresso.getValorIngr(),
                                 ingresso.getInicioIngresso(),
-                                ingresso.getFimIngresso()
+                                ingresso.getFimIngresso(),
+                                ingresso.getStatusIngresso()
                         ))
                         .collect(Collectors.toList())
         );
@@ -191,7 +193,8 @@ public class EventoService {
                             ing.getQuantVendida(),
                             ing.getValorIngr(),
                             ing.getInicioIngresso(),
-                            ing.getFimIngresso()
+                            ing.getFimIngresso(),
+                            ing.getStatusIngresso()
                         ))
                         .collect(Collectors.toList());
 

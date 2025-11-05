@@ -1,5 +1,7 @@
 package com.exemplo.app.dto;
 
+import com.exemplo.app.model.enums.StatusIngresso;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,6 +13,7 @@ public record IngressoDTO(
         int quantDisponivel,
         BigDecimal valorIngr,
         LocalDateTime inicioIngresso,
-        LocalDateTime fimIngresso
+        LocalDateTime fimIngresso,
+        StatusIngresso statusIngresso
 ) {
 }
