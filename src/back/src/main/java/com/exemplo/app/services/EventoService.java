@@ -19,12 +19,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -66,41 +61,63 @@ public class EventoService {
 
     @Transactional
     public Evento atualizarEvento (Integer idEvento, EventoRegisterDTO dto, Usuario usuarioLogado){
-        Evento eventoBD = eventoRepository.findById(idEvento).orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+        Evento eventoBD = eventoRepository.findById(idEvento)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
 
         if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())){
             throw new RuntimeException("Acesso negado: Somente o dono do evento pode editar suas informações");
         }
 
-        settarDadosEvento(eventoBD,dto,usuarioLogado);
+        // 1. Atualiza os dados do Evento (método auxiliar)
+        settarDadosEvento(eventoBD, dto, usuarioLogado);
 
+        // 2. Mapa dos ingressos existentes no banco de dados
         Map<Integer, Ingressos> ingressosExistentesMap = eventoBD.getListaIngressos().stream()
                 .collect(Collectors.toMap(Ingressos::getIdIngr, Function.identity()));
 
-        // Cria a nova lista de ingressos que o evento terá
-        List<Ingressos> novaListaIngressos = new ArrayList<>();
+        // 3. Conjunto de IDs dos ingressos que vieram do DTO (frontend)
+        //    (Ignoramos os novos, que têm ID nulo)
+        Set<Integer> idsDoDTO = dto.ingressos().stream()
+                .filter(ingDTO -> ingDTO.idIngr() != null)
+                .map(IngressoDTO::idIngr)
+                .collect(Collectors.toSet());
 
+        // 4. Identifica os ingressos para REMOVER
+        //    (Aqueles que estão no mapa do DB, mas não vieram no conjunto de IDs do DTO)
+        List<Ingressos> ingressosParaRemover = ingressosExistentesMap.values().stream()
+                .filter(ing -> !idsDoDTO.contains(ing.getIdIngr()))
+                .toList();
+
+        // 5. Remove os ingressos da lista (o orphanRemoval=true cuidará da exclusão do DB)
+        eventoBD.getListaIngressos().removeAll(ingressosParaRemover);
+
+        // 6. Itera sobre o DTO para ADICIONAR ou ATUALIZAR
         for (IngressoDTO ingDTO : dto.ingressos()) {
             if (ingDTO.idIngr() == null) {
                 // Cenário 1: NOVO INGRESSO (ID é null)
                 Ingressos novoIngresso = new Ingressos();
                 mapearDtoParaEntidade(ingDTO, novoIngresso); // Mapeia os dados
                 novoIngresso.setEvento(eventoBD); // Linka com o evento
-                novaListaIngressos.add(novoIngresso);
+                eventoBD.getListaIngressos().add(novoIngresso); // Adiciona à lista gerenciada
             } else {
-                // Cenário 2: INGRESSO EXISTENTE (ID preenchido)
+                // Cenário 2: INGRESSO EXISTENTE (Atualizar)
+                // Pega a entidade gerenciada do mapa
                 Ingressos ingressoParaAtualizar = ingressosExistentesMap.get(ingDTO.idIngr());
                 if (ingressoParaAtualizar != null) {
-                    mapearDtoParaEntidade(ingDTO, ingressoParaAtualizar); // Apenas atualiza os dados
-                    novaListaIngressos.add(ingressoParaAtualizar);
+                    // Apenas atualiza os dados na entidade que o JPA já está gerenciando
+                    mapearDtoParaEntidade(ingDTO, ingressoParaAtualizar);
                 }
-                // (Se for nulo, o front enviou um ID inválido. Ignoramos ou lançamos erro)
+                // Se for nulo, o front enviou um ID inválido, mas não quebra a lógica.
+                // O ingresso já está na lista 'eventoBD.getListaIngressos()',
+                // então não precisamos adicioná-lo novamente.
             }
         }
 
-        eventoBD.getListaIngressos().clear();
-        eventoBD.getListaIngressos().addAll(novaListaIngressos);
+        // NÃO PRECISA MAIS DESTE BLOCO:
+        // eventoBD.getListaIngressos().clear();
+        // eventoBD.getListaIngressos().addAll(novaListaIngressos);
 
+        // 7. Salva o evento. O JPA agora sabe exatamente o que fazer.
         return eventoRepository.save(eventoBD);
     }
 
