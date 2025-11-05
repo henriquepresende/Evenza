@@ -161,7 +161,15 @@ function manipularArquivos(files) {
             const reader = new FileReader();
             reader.onload = function (e) {
                 const base64StringComPrefixo = e.target.result; 
-                bannerEventBase64 = base64StringComPrefixo.split(',')[1] || base64StringComPrefixo;
+                
+                // ==========================================================
+                //  INÍCIO DA CORREÇÃO 1: Salvar o Data URI completo
+                // ==========================================================
+                bannerEventBase64 = base64StringComPrefixo; // Salva a string completa (ex: "data:image/png;base64,...")
+                // ==========================================================
+                //  FIM DA CORREÇÃO 1
+                // ==========================================================
+
                 mostrarBanner(base64StringComPrefixo); 
             };
             reader.readAsDataURL(file);
@@ -571,15 +579,21 @@ function preencherFormulario(evento) {
         $('#dropdown-genero').data('valor-real', evento.generoEvento);
     }
     
+    // ==========================================================
+    //  INÍCIO DA CORREÇÃO 2: Lidar com o Data URI completo
+    // ==========================================================
     if (evento.bannerEvent && evento.bannerEvent.length > 100) { 
+        // O evento.bannerEvent já é a URL completa (ex: data:image/png;base64,...)
         let imageUrl = evento.bannerEvent;
-        if (!imageUrl.startsWith('data:image')) {
-            // Usa o tipo de imagem correto que descobrimos
-            imageUrl = `data:image/avif;base64,${imageUrl}`;
-        }
-        bannerEventBase64 = imageUrl.replace(/^data:image\/[a-z]+;base64,/, ""); 
+        
+        // Salva o string completo para o caso do usuário não alterar a imagem
+        bannerEventBase64 = imageUrl; 
+        
         mostrarBanner(imageUrl); 
     }
+    // ==========================================================
+    //  FIM DA CORREÇÃO 2
+    // ==========================================================
 
     if (evento.descricaoEvent) {
         quill.root.innerHTML = evento.descricaoEvent;
@@ -664,7 +678,7 @@ function atualizarEvento() {
         endereco: endereco,
         nomeEvent: nomeEvent,
         nomeLocalEvent: nomeLocalEvent,
-        bannerEvent: bannerEventBase64, 
+        bannerEvent: bannerEventBase64, // Agora envia o Data URI completo
         generoEvento: generoEvento,
         descricaoEvent: descricaoEvent,
         inicioEvento: inicioEvento,
