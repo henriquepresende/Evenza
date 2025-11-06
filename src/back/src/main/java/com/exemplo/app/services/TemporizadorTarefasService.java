@@ -9,9 +9,13 @@ import org.springframework.stereotype.Service;
 public class TemporizadorTarefasService {
 
     private final IngressoService ingressoService;
+    private final EventoService eventoService;
 
     @Scheduled(fixedRate = 60000)
     public void executarTarefasAgendadas(){
+
         ingressoService.verificarStatusIngresso();
+
+        eventoService.verificarStatusEvento();
     }
 }
