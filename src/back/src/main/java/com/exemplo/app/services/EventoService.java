@@ -20,6 +20,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -35,6 +36,7 @@ public class EventoService {
     private final EventoRepository eventoRepository;
     private final UsuarioRepository usuarioRepository;
 
+    // -------------------------------------------- REQUISIÇÃO POST ------------------------------------------------------------
     @Transactional
     public Evento criarEvento(EventoRegisterDTO dto, Usuario usuarioLogado){
         Optional<Evento> eventoExistente = this.eventoRepository
@@ -65,6 +67,7 @@ public class EventoService {
 
     }
 
+    // ----------------------------------------------- REQUISIÇÃO PUT(UPDATE) -----------------------------------------
     @Transactional
     public Evento atualizarEvento (Integer idEvento, EventoRegisterDTO dto, Usuario usuarioLogado){
         Evento eventoBD = eventoRepository.findById(idEvento).orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
@@ -133,6 +136,8 @@ public class EventoService {
         return detalhesEvento;
     }
 
+
+    //---------------------------------------- METODOS DE REQUISIÇÃO GET ----------------------------------------------
     public List<EventoCardDTO> listarTodosEventos(){
         List<Evento> eventos = eventoRepository.findAll();
 
@@ -214,16 +219,6 @@ public class EventoService {
     }
 
     @Transactional
-    public void deletarEvento(Integer idEvento, Usuario usuarioLogado) {
-        Evento eventoBD = eventoRepository.findById(idEvento)
-                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
-        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
-            throw new RuntimeException("Acesso negado: Somente o dono do evento pode excluí-lo.");
-        }    
-        eventoRepository.delete(eventoBD);
-    }    
-
-    @Transactional
     public List<EventoMapaDTO> buscarEventosMapa(){
         List<Evento> eventos = eventoRepository.findAll();
 
@@ -238,8 +233,37 @@ public class EventoService {
 
     }
 
+    //------------------------------------------- REQUISIÇÃO DELETE --------------------------------------------
+    @Transactional
+    public void deletarEvento(Integer idEvento, Usuario usuarioLogado) {
+        Evento eventoBD = eventoRepository.findById(idEvento)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
+            throw new RuntimeException("Acesso negado: Somente o dono do evento pode excluí-lo.");
+        }
+        eventoRepository.delete(eventoBD);
+    }
 
-    // ----------------------- Métodos utilitário -------------------------------
+
+    // ----------------------------------------- MÉTODOS TEMPORIZADOS ------------------------------------------------
+    @Transactional
+    public void verificarStatusEvento(){
+        LocalDateTime agora = LocalDateTime.now();
+
+        List<Evento> paraIniciar = eventoRepository.findAllByStatusADMAndInicioEventoBefore(StatusEventoADM.ATIVO,agora);
+        for (Evento evento : paraIniciar){
+            evento.setStatusADM(StatusEventoADM.ATIVO);
+            eventoRepository.save(evento);
+        }
+
+        List<Evento> paraEncerra = eventoRepository.findAllByStatusADMAndFimEventoBefore(StatusEventoADM.EM_ANDAMENTO,agora);
+        for (Evento evento : paraEncerra){
+            evento.setStatusADM(StatusEventoADM.ENCERRADO);
+            eventoRepository.save(evento);
+        }
+    }
+
+    // --------------------------------- Métodos utilitários ---------------------------------------------------------
     private void mapearDtoParaEntidade(IngressoDTO dto, Ingressos entidade) {
         entidade.setNomeIngr(dto.nomeIngr());
         entidade.setQuantDisponivel(dto.quantDisponivel());
