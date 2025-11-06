@@ -252,7 +252,7 @@ public class EventoService {
 
         List<Evento> paraIniciar = eventoRepository.findAllByStatusADMAndInicioEventoBefore(StatusEventoADM.ATIVO,agora);
         for (Evento evento : paraIniciar){
-            evento.setStatusADM(StatusEventoADM.ATIVO);
+            evento.setStatusADM(StatusEventoADM.EM_ANDAMENTO);
             eventoRepository.save(evento);
         }
 

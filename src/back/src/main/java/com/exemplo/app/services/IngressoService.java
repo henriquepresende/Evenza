@@ -40,20 +40,21 @@ public class IngressoService {
         }
     }
 
-    @Transactional
-    public void alterarStatusIngresso(Integer id){
+
+    // ----------------------------------- Metodos Utilitário ---------------------------------------------------------------
+    public boolean verificarDisponibilidadeIngresso(Integer id, int quantidadeSolicitada){
         Ingressos ingressoBD = ingressoRepository.findById(id).orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
 
         if (ingressoBD.getStatusIngresso() != StatusIngresso.DISPONIVEL) {
-            return;
+            return false;
         }
 
-        if (ingressoBD.getQuantDisponivel() == 0){
+        if (ingressoBD.getQuantDisponivel() == 0 || ingressoBD.getQuantDisponivel() < quantidadeSolicitada){
             ingressoBD.setStatusIngresso(StatusIngresso.ESGOTADO);
-        } else if (ingressoBD.getFimIngresso().isBefore(LocalDateTime.now())){
-            ingressoBD.setStatusIngresso(StatusIngresso.ENCERRADO);
+            return false;
         }
 
+        return true;
     }
 
 

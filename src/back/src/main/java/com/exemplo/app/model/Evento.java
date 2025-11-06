@@ -48,11 +48,9 @@ public class Evento {
     @Column(nullable = false, length = 100)
     private String nomeEvent;
 
-    @Future
     @Column(columnDefinition = "DATETIME")
     private LocalDateTime inicioEvento;
 
-    @Future
     @Column(columnDefinition = "DATETIME")
     private LocalDateTime fimEvento;
 

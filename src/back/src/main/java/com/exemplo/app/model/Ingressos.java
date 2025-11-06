@@ -61,11 +61,11 @@ public class Ingressos {
     private StatusIngresso statusIngresso;
 
     @NotNull
-    @Future
+    @Column(columnDefinition = "DATETIME")
     private LocalDateTime inicioIngresso;
 
     @NotNull
-    @Future
+    @Column(columnDefinition = "DATETIME")
     private LocalDateTime fimIngresso;
 
     @NotNull
