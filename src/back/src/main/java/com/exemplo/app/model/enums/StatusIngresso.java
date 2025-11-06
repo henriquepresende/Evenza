@@ -1,7 +1,8 @@
 package com.exemplo.app.model.enums;
 
 public enum StatusIngresso {
-    ABERTO,
+    AGENDADO,
+    DISPONIVEL,
     ESGOTADO,
     ENCERRADO
 }

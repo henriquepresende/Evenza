@@ -55,7 +55,7 @@ public class EventoService {
                 Ingressos novoIngresso = new Ingressos();
                 mapearDtoParaEntidade(ingressoDTO,novoIngresso);
 
-                novoIngresso.setStatusIngresso(StatusIngresso.ABERTO);
+                novoIngresso.setStatusIngresso(StatusIngresso.AGENDADO);
                 novoIngresso.setEvento(novoEvento);
                 novoEvento.getListaIngressos().add(novoIngresso);
             }
@@ -86,7 +86,7 @@ public class EventoService {
                 // Cenário 1: NOVO INGRESSO (ID é null)
                 Ingressos novoIngresso = new Ingressos();
                 mapearDtoParaEntidade(ingDTO, novoIngresso);
-                novoIngresso.setStatusIngresso(StatusIngresso.ABERTO);
+                novoIngresso.setStatusIngresso(StatusIngresso.AGENDADO);
                 novoIngresso.setEvento(eventoBD);
                 novaListaIngressos.add(novoIngresso);
             } else {
