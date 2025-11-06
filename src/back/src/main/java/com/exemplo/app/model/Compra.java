@@ -2,9 +2,11 @@ package com.exemplo.app.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -36,7 +38,7 @@ public class Compra {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idCompra;
+    private Integer idCompra;
 
     @NotNull
     @ManyToOne
@@ -48,7 +50,8 @@ public class Compra {
 
     @NotNull
     @FutureOrPresent
-    private LocalDate dataCompra;
+    @Column(columnDefinition = "DATETIME")
+    private LocalDateTime dataCompra;
 
     @OneToMany(mappedBy = "compra",cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<ItemCompra> itens;

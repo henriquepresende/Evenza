@@ -18,6 +18,6 @@ import lombok.Setter;
 @EqualsAndHashCode
 public class ItemCompraId implements Serializable {
     
-    private int idCompra;
-    private int idIngr;
+    private Integer idCompra;
+    private Integer idIngr;
 }

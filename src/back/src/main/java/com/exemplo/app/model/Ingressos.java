@@ -40,7 +40,7 @@ public class Ingressos {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idIngr;
+    private Integer idIngr;
 
     @NotBlank
     private String nomeIngr;
@@ -72,5 +72,13 @@ public class Ingressos {
     @ManyToOne
     @JoinColumn(name = "evento_id")
     private Evento evento;
-    
+
+    public void realizarCompra(int quantidadeSolicitada){
+        if (quantidadeSolicitada <= 0 || quantidadeSolicitada>quantDisponivel){
+            throw new RuntimeException("Quantidade Solicitada Indisponível");
+        }
+
+        quantVendida+=quantidadeSolicitada;
+        quantDisponivel-=quantidadeSolicitada;
+    }
 }
