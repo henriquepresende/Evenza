@@ -1,7 +1,11 @@
 const API_URL = 'http://localhost:8080'
 
+// Variáveis globais para guardar os dados carregados
+let ingressoAtual = null;
+let eventoAtual = null;
+
 document.addEventListener("DOMContentLoaded", async () => {
-  verificarEstadoLogin()
+  verificarEstadoLogin();
 
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
@@ -15,124 +19,164 @@ document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch(`${API_URL}/eventos/${id}`);
     if (!response.ok) throw new Error("Erro ao buscar o evento");
 
-    const evento = await response.json(); // Este é o seu EventoResponseDTO
+    eventoAtual = await response.json();
 
-    document.getElementById("nomeEvento").textContent = evento.nomeEvent || '';
-    document.getElementById("bannerEvento").src = evento.bannerEvent || '';
-    document.getElementById("localizacaoEvento").textContent = evento.nomeLocalEvent || 'Local a definir';
-
+    // --- Preenchimento dos elementos HTML ---
+    document.getElementById("nomeEvento").textContent = eventoAtual.nomeEvent || '';
+    const bannerEl = document.getElementById("bannerEvento");
+    if (bannerEl) bannerEl.src = eventoAtual.bannerEvent || '../assets/img/banner-padrao.png';
+    
+    document.getElementById("localizacaoEvento").textContent = eventoAtual.nomeLocalEvent || 'Local a definir';
     const descEl = document.getElementById("detalhesDoEvento");
-    if (descEl) {
-      descEl.innerHTML = evento.descricaoEvent || 'Sem descrição.';
-    }
+    if (descEl) descEl.innerHTML = eventoAtual.descricaoEvent || 'Sem descrição.';
 
-    if (evento.inicioEvento) {
-      const dataHora = new Date(evento.inicioEvento);
-
-      const formatadorData = new Intl.DateTimeFormat('pt-BR', {
-        day: '2-digit', month: '2-digit', year: 'numeric'
-      });
-      const formatadorHora = new Intl.DateTimeFormat('pt-BR', {
-        hour: '2-digit', minute: '2-digit'
-      });
-      const formatadorDiaSemana = new Intl.DateTimeFormat('pt-BR', {
-        weekday: 'long'
-      });
-      
-      const diaFormatado = formatadorDiaSemana.format(dataHora);
-
-      document.getElementById("dataEvento").textContent = formatadorData.format(dataHora);
-      document.getElementById("horaEvento").textContent = formatadorHora.format(dataHora) + 'h';
+    // Formatação de data e hora
+    if (eventoAtual.inicioEvento) {
+      const dataHora = new Date(eventoAtual.inicioEvento);
+      document.getElementById("dataEvento").textContent = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(dataHora);
+      document.getElementById("horaEvento").textContent = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' }).format(dataHora) + 'h';
       
       const diaSemanaEl = document.getElementById("diaSemana");
       if(diaSemanaEl) {
-         diaSemanaEl.textContent = diaFormatado.charAt(0).toUpperCase() + diaFormatado.slice(1);
+         const dia = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' }).format(dataHora);
+         diaSemanaEl.textContent = dia.charAt(0).toUpperCase() + dia.slice(1);
       }
     }
 
+    // Configuração do Ingresso
     const valorIngressoEl = document.getElementById("valorIngresso");
     const tipoIngressoEl = document.getElementById("tipoIngresso");
+    const btnComprar = document.getElementById("btnComprar");
 
-    if (evento.listaIngressos && evento.listaIngressos.length > 0) {
-      const primeiroIngresso = evento.listaIngressos[0];
+    if (eventoAtual.listaIngressos && eventoAtual.listaIngressos.length > 0) {
+      // Pega o primeiro ingresso da lista (pode adaptar se tiver mais tipos)
+      ingressoAtual = eventoAtual.listaIngressos[0]; 
 
-      if (valorIngressoEl && primeiroIngresso.valorIngr !== undefined) {
-        valorIngressoEl.textContent = `R$ ${primeiroIngresso.valorIngr.toFixed(2)}`;
-      } else {
-         valorIngressoEl.textContent = "Gratuito"; 
+      if (valorIngressoEl) {
+          valorIngressoEl.textContent = (ingressoAtual.valorIngr !== undefined && ingressoAtual.valorIngr > 0) 
+            ? `R$ ${ingressoAtual.valorIngr.toFixed(2)}` 
+            : "Gratuito";
       }
+      if (tipoIngressoEl) tipoIngressoEl.textContent = ingressoAtual.nomeIngr;
 
-      if (tipoIngressoEl) {
-        tipoIngressoEl.textContent = primeiroIngresso.nomeIngr;
+      // Se estiver esgotado ou indísponivel no status
+      if (ingressoAtual.statusIngresso !== 'DISPONIVEL') {
+          btnComprar.disabled = true;
+          btnComprar.textContent = "Indisponível";
+          if (tipoIngressoEl) tipoIngressoEl.textContent += " (Esgotado)";
       }
 
     } else {
-      if (valorIngressoEl) valorIngressoEl.textContent = "Gratuito";
-      if (tipoIngressoEl) tipoIngressoEl.textContent = "Ingressos não disponíveis";
+      if (valorIngressoEl) valorIngressoEl.textContent = "-";
+      if (tipoIngressoEl) tipoIngressoEl.textContent = "Vendas não iniciadas";
+      if (btnComprar) btnComprar.disabled = true;
     }
 
   } catch (error) {
     console.error(error);
-    alert("Erro ao carregar os dados do evento");
+    alert("Erro ao carregar os dados do evento.");
+  }
+
+  // --- LISTENER DO BOTÃO COMPRAR ---
+  const btnComprar = document.getElementById("btnComprar");
+  if (btnComprar) {
+      btnComprar.addEventListener("click", async () => {
+          if (!ingressoAtual) return;
+
+          const qtdInput = document.getElementById("qtdIngresso");
+          const quantidade = parseInt(qtdInput.value) || 1;
+
+          if (quantidade < 1) {
+              alert("Selecione pelo menos 1 ingresso.");
+              return;
+          }
+
+          // Desabilita botão para evitar múltiplos cliques
+          btnComprar.disabled = true;
+          btnComprar.textContent = "Verificando...";
+
+          const disponivel = await verificarDisponibilidade(ingressoAtual.idIngr, quantidade);
+          
+          if (disponivel) {
+              adicionarAoCarrinho(eventoAtual, ingressoAtual, quantidade);
+              const modalCarrinho = new bootstrap.Modal(document.getElementById('modalCarrinho'));
+              modalCarrinho.show();
+          } else {
+              alert("Quantidade indisponível no momento.");
+          }
+
+          // Reabilita o botão
+          btnComprar.disabled = false;
+          btnComprar.textContent = "Comprar Ingresso";
+      });
   }
 });
+
+// --- FUNÇÕES AUXILIARES ---
+
+async function verificarDisponibilidade(idIngresso, quantidade) {
+    try {
+        const token = sessionStorage.getItem('auth-token');
+        // REQUER QUE O BACKEND SEJA @PostMapping("/disponibilidade")
+        const response = await fetch(`${API_URL}/ingressos/disponibilidade`, {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                idIngresso: idIngresso,
+                quantidadeSolicitada: quantidade
+            })
+        });
+        return response.ok;
+    } catch (error) {
+        console.error("Erro na verificação de disponibilidade:", error);
+        return false;
+    }
+}
+
+function adicionarAoCarrinho(evento, ingresso, quantidade) {
+    let carrinho = JSON.parse(sessionStorage.getItem('carrinho')) || [];
+
+    const index = carrinho.findIndex(item => item.idIngresso === ingresso.idIngr);
+    if (index !== -1) {
+        carrinho[index].quantidade += quantidade;
+    } else {
+        carrinho.push({
+            idEvento: evento.idEvent,
+            nomeEvento: evento.nomeEvent,
+            imagemEvento: evento.bannerEvent,
+            idIngresso: ingresso.idIngr,
+            nomeIngresso: ingresso.nomeIngr,
+            valorUnitario: ingresso.valorIngr,
+            quantidade: quantidade
+        });
+    }
+    sessionStorage.setItem('carrinho', JSON.stringify(carrinho));
+}
 
 async function verificarEstadoLogin() {
     const token = sessionStorage.getItem('auth-token');
     const userNavContainer = document.getElementById('user'); 
-
     if (!userNavContainer) return; 
 
     if (token) {
-        // --- ESTADO LOGADO ---
         try {
             const response = await fetch(`${API_URL}/usuarios/me`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
-
-            if (!response.ok) {
-                throw new Error('Token inválido');
+            if (response.ok) {
+                const usuario = await response.json();
+                const botaoUser = document.getElementById('botao-user');
+                if (botaoUser) botaoUser.textContent = usuario.nomeCompleto.split(' ').slice(0, 2).join(' ');
+                userNavContainer.style.display = 'block';
+                return;
             }
-            
-            const usuario = await response.json();
-            
-            const botaoUser = document.getElementById('botao-user');
-            if (botaoUser) {
-                const nomeCompleto = usuario.nomeCompleto;
-                const partesNome = nomeCompleto.split(' ');
-                const nomeExibicao = partesNome.slice(0, 2).join(' ');
-                botaoUser.textContent = nomeExibicao;
-            }
-            userNavContainer.style.display = 'block'; 
-
-        } catch (error) {
-            console.error("Erro ao buscar usuário, tratando como deslogado:", error);
-            sessionStorage.clear();
-            mostrarBotaoLogin(userNavContainer);
-        }
-    } else {
-        // --- ESTADO DESLOGADO ---
-        mostrarBotaoLogin(userNavContainer);
+        } catch (e) { console.error(e); }
     }
-}
-
-/**
- * Substitui o conteúdo do container de usuário pelo botão de Login.
- * @param {HTMLElement} container - O elemento <li> com id="user".
- */
-function mostrarBotaoLogin(container) {
-    container.innerHTML = ''; 
-
-    const loginLink = document.createElement('a');
-    loginLink.href = 'login.html'; // Caminho relativo para a página de login
-    loginLink.textContent = 'Login';
-    loginLink.className = 'btn'; 
-    
-    loginLink.style.width = '100%';
-    loginLink.style.height = '100%';
-    loginLink.style.borderRadius = '16px'; 
-    loginLink.style.lineHeight = '1.5'; 
-
-    container.appendChild(loginLink);
-    container.style.display = 'block'; 
+    // Se chegou aqui, não está logado ou token expirou
+    sessionStorage.removeItem('auth-token');
+    userNavContainer.innerHTML = '<a href="login.html" class="btn" style="width:100%;height:100%;border-radius:16px;line-height:1.5;">Login</a>';
+    userNavContainer.style.display = 'block';
 }
