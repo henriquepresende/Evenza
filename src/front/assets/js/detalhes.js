@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     eventoAtual = await response.json();
 
-    // --- Preenchimento dos elementos HTML ---
+    // --- Preenchimento dos dados do Evento ---
     document.getElementById("nomeEvento").textContent = eventoAtual.nomeEvent || '';
     const bannerEl = document.getElementById("bannerEvento");
     if (bannerEl) bannerEl.src = eventoAtual.bannerEvent || '../assets/img/banner-padrao.png';
@@ -30,7 +30,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const descEl = document.getElementById("detalhesDoEvento");
     if (descEl) descEl.innerHTML = eventoAtual.descricaoEvent || 'Sem descrição.';
 
-    // Formatação de data e hora
     if (eventoAtual.inicioEvento) {
       const dataHora = new Date(eventoAtual.inicioEvento);
       document.getElementById("dataEvento").textContent = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(dataHora);
@@ -43,33 +42,62 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
 
-    // Configuração do Ingresso
+    // --- Configuração do Ingresso e Status ---
     const valorIngressoEl = document.getElementById("valorIngresso");
     const tipoIngressoEl = document.getElementById("tipoIngresso");
     const btnComprar = document.getElementById("btnComprar");
+    const qtdInput = document.getElementById("qtdIngresso");
 
     if (eventoAtual.listaIngressos && eventoAtual.listaIngressos.length > 0) {
-      // Pega o primeiro ingresso da lista (pode adaptar se tiver mais tipos)
+      // Usa o primeiro ingresso da lista como principal
       ingressoAtual = eventoAtual.listaIngressos[0]; 
 
+      // Exibe Nome e Preço
+      if (tipoIngressoEl) tipoIngressoEl.textContent = ingressoAtual.nomeIngr;
       if (valorIngressoEl) {
           valorIngressoEl.textContent = (ingressoAtual.valorIngr !== undefined && ingressoAtual.valorIngr > 0) 
             ? `R$ ${ingressoAtual.valorIngr.toFixed(2)}` 
             : "Gratuito";
       }
-      if (tipoIngressoEl) tipoIngressoEl.textContent = ingressoAtual.nomeIngr;
 
-      // Se estiver esgotado ou indísponivel no status
-      if (ingressoAtual.statusIngresso !== 'DISPONIVEL') {
-          btnComprar.disabled = true;
-          btnComprar.textContent = "Indisponível";
-          if (tipoIngressoEl) tipoIngressoEl.textContent += " (Esgotado)";
+      // Lógica de Status conforme Enums do Backend
+      switch (ingressoAtual.statusIngresso) {
+          case 'DISPONIVEL':
+              btnComprar.disabled = false;
+              btnComprar.textContent = "Comprar Ingresso";
+              if (qtdInput) qtdInput.disabled = false;
+              break;
+          case 'AGENDADO':
+              btnComprar.disabled = true;
+              btnComprar.textContent = "Vendas não iniciadas";
+              if (qtdInput) qtdInput.disabled = true;
+              break;
+          case 'ESGOTADO':
+              btnComprar.disabled = true;
+              btnComprar.textContent = "Esgotado";
+              btnComprar.classList.add('btn-secondary'); // Opcional: muda cor para cinza
+              if (qtdInput) qtdInput.disabled = true;
+              break;
+          case 'ENCERRADO':
+              btnComprar.disabled = true;
+              btnComprar.textContent = "Vendas Encerradas";
+              if (qtdInput) qtdInput.disabled = true;
+              break;
+          default:
+              btnComprar.disabled = true;
+              btnComprar.textContent = "Indisponível";
+              if (qtdInput) qtdInput.disabled = true;
       }
 
     } else {
+      // Caso não tenha nenhum ingresso cadastrado para o evento
       if (valorIngressoEl) valorIngressoEl.textContent = "-";
-      if (tipoIngressoEl) tipoIngressoEl.textContent = "Vendas não iniciadas";
-      if (btnComprar) btnComprar.disabled = true;
+      if (tipoIngressoEl) tipoIngressoEl.textContent = "Sem ingressos";
+      if (btnComprar) {
+          btnComprar.disabled = true;
+          btnComprar.textContent = "Indisponível";
+      }
+      if (qtdInput) qtdInput.disabled = true;
     }
 
   } catch (error) {
@@ -81,7 +109,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const btnComprar = document.getElementById("btnComprar");
   if (btnComprar) {
       btnComprar.addEventListener("click", async () => {
-          if (!ingressoAtual) return;
+          if (!ingressoAtual || btnComprar.disabled) return;
 
           const qtdInput = document.getElementById("qtdIngresso");
           const quantidade = parseInt(qtdInput.value) || 1;
@@ -91,7 +119,6 @@ document.addEventListener("DOMContentLoaded", async () => {
               return;
           }
 
-          // Desabilita botão para evitar múltiplos cliques
           btnComprar.disabled = true;
           btnComprar.textContent = "Verificando...";
 
@@ -102,12 +129,14 @@ document.addEventListener("DOMContentLoaded", async () => {
               const modalCarrinho = new bootstrap.Modal(document.getElementById('modalCarrinho'));
               modalCarrinho.show();
           } else {
-              alert("Quantidade indisponível no momento.");
+              alert("Desculpe, quantidade indisponível no momento.");
           }
 
-          // Reabilita o botão
-          btnComprar.disabled = false;
-          btnComprar.textContent = "Comprar Ingresso";
+          // Restaura o botão se ainda estiver disponível
+          if (ingressoAtual.statusIngresso === 'DISPONIVEL') {
+              btnComprar.disabled = false;
+              btnComprar.textContent = "Comprar Ingresso";
+          }
       });
   }
 });
@@ -117,7 +146,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function verificarDisponibilidade(idIngresso, quantidade) {
     try {
         const token = sessionStorage.getItem('auth-token');
-        // REQUER QUE O BACKEND SEJA @PostMapping("/disponibilidade")
         const response = await fetch(`${API_URL}/ingressos/disponibilidade`, {
             method: 'POST', 
             headers: {
@@ -131,15 +159,15 @@ async function verificarDisponibilidade(idIngresso, quantidade) {
         });
         return response.ok;
     } catch (error) {
-        console.error("Erro na verificação de disponibilidade:", error);
+        console.error("Erro na verificação:", error);
         return false;
     }
 }
 
 function adicionarAoCarrinho(evento, ingresso, quantidade) {
     let carrinho = JSON.parse(sessionStorage.getItem('carrinho')) || [];
-
     const index = carrinho.findIndex(item => item.idIngresso === ingresso.idIngr);
+    
     if (index !== -1) {
         carrinho[index].quantidade += quantidade;
     } else {
@@ -175,7 +203,6 @@ async function verificarEstadoLogin() {
             }
         } catch (e) { console.error(e); }
     }
-    // Se chegou aqui, não está logado ou token expirou
     sessionStorage.removeItem('auth-token');
     userNavContainer.innerHTML = '<a href="login.html" class="btn" style="width:100%;height:100%;border-radius:16px;line-height:1.5;">Login</a>';
     userNavContainer.style.display = 'block';
