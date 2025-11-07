@@ -12,7 +12,6 @@ import com.exemplo.app.repositories.IngressoRepository;
 import com.exemplo.app.repositories.UsuarioRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 
 @Service
@@ -25,18 +24,22 @@ public class CompraService {
 
     public void realizarCompra(Usuario usuarioLogado, RealizarCompraDTO dto){
         Compra novaCompra = new Compra();
+        // Não precisa mais de novaCompra.setItens(new ArrayList<>()) se arrumou na Entidade!
 
         for (ItemCompraDTO itemCompraDTO : dto.itemsCompra()){
             ItemCompraId itemCompraId = new ItemCompraId();
-            itemCompraId.setIdCompra(novaCompra.getIdCompra());
+            // LINHA REMOVIDA AQUI: itemCompraId.setIdCompra(...) - O @MapsId resolve isso!
             itemCompraId.setIdIngr(itemCompraDTO.idIngresso());
 
-            Ingressos ingressoItemSelecionado = ingressoRepository.findById(itemCompraDTO.idIngresso()).orElseThrow(() -> new RuntimeException("Ingresso não encontrado com id"));
+            Ingressos ingressoItemSelecionado = ingressoRepository.findById(itemCompraDTO.idIngresso())
+                .orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
+            
+            // Bloco try-catch mantido como você fez
             try {
                 ingressoItemSelecionado.realizarCompra(itemCompraDTO.quantidadeSolicitada());
                 ingressoRepository.save(ingressoItemSelecionado);
             } catch (RuntimeException e){
-                throw new RuntimeException("Quantidade Indisponível para ingresso de id: " + itemCompraDTO.idIngresso());
+                throw new RuntimeException("Quantidade Indisponível para ingresso: " + itemCompraDTO.idIngresso());
             }
 
             ItemCompra itemCompra = new ItemCompra();
@@ -49,14 +52,13 @@ public class CompraService {
             novaCompra.getItens().add(itemCompra);
         }
 
-        Usuario usuarioComprador = usuarioRepository.findById(usuarioLogado.getCodigoUsuario()).orElseThrow(() -> new RuntimeException("Usuário não encontrado com id: " + usuarioLogado.getCodigoUsuario()));
-        usuarioComprador.getCompras().add(novaCompra);
+        Usuario usuarioComprador = usuarioRepository.findById(usuarioLogado.getCodigoUsuario())
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        
         novaCompra.setUsuario(usuarioComprador);
-
         novaCompra.setDataCompra(LocalDateTime.now());
         novaCompra.setValorTotCompra(dto.totalCompra());
 
         compraRepository.save(novaCompra);
     }
-
 }
