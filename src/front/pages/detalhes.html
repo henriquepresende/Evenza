@@ -100,10 +100,14 @@
             <div class="ingressos">
               <h3>Ingressos</h3>
               <div class="ticket">
-                <span id="tipoIngresso"></span><br>
-                <small id="valorIngresso"></small>
+                <span id="tipoIngresso">Ingresso Padrão</span><br>
+                <small id="valorIngresso">R$ 0,00</small>
               </div>
-              <button class="comprar-btn">Comprar Ingresso</button>
+              <div class="mb-3 d-flex align-items-center ticket-qtd">
+                  <label for="qtdIngresso" class="form-label me-3 mb-0">Quantidade:</label>
+                  <input type="number" id="qtdIngresso" class="form-control" value="1" min="1" style="width: 80px;">
+              </div>
+              <button id="btnComprar" class="comprar-btn">Comprar Ingresso</button>
             </div>
           </div>
 
@@ -185,7 +189,25 @@
       </div>
     </footer>
   </div>
-
+  <div class="modal fade" id="modalCarrinho" tabindex="-1" aria-labelledby="modalCarrinhoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCarrinhoLabel">Ingresso adicionado!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          O ingresso foi adicionado ao seu carrinho com sucesso.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continuar comprando</button>
+          <a href="carrinhos.html" class="btn btn-success">Ir para o carrinho</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
