@@ -81,9 +81,13 @@ function formatarContainerDetalhes(evento, estatisticas) {
     let h2 = $('<h2>').text('Detalhes do Evento');
     let estatisticasDiv = $('<div>').attr('id', 'estatisticas-evento').addClass('d-flex flex-wrap gap-3');
 
-    // Se o backend retornou estatisticas, usa; senão monta com defaults/calculadas
+    // O DTO (EventoSumarioDTO) chama o campo 'statusEventoADM'.
+    // ***** ESSA LINHA PRECISA ESTAR AQUI *****
+    const statusEvento = evento?.statusEventoADM || 'Desconhecido';
+
+    // Os dados para os cards
     let dadosEst = {
-        'Status': evento?.statusEventoADM ? evento.statusEventoADM : (evento?.statusADM || 'Desconhecido'),
+        'Status': statusEvento, // Usando a variável definida acima
         'Visualizações a sua página': estatisticas?.visualizacoes ?? '—',
         'Total Vendido': estatisticas?.totalVendidoFormatted ?? 'R$ 0,00',
         'Total a Receber': estatisticas?.totalAReceberFormatted ?? 'R$ 0,00'
@@ -93,8 +97,57 @@ function formatarContainerDetalhes(evento, estatisticas) {
         let idKey = key.toLowerCase().replace(/\s/g, '').replace('á', 'a').replace(/[^\w-]/g,'');
         let div = $('<div>').attr('id', idKey).addClass('estatistica-card p-3 bg-light rounded');
         let h3 = $('<h3>').text(key).css({'fontSize':'14px','margin':'0 0 6px 0'});
-        let p = $('<p>').text(value).css({'margin':0,'fontWeight':'600'});
-        div.append(h3, p);
+
+        // ----- INÍCIO DA MODIFICAÇÃO -----
+        // Se o card for o de 'Status', aplicamos a lógica da "bola"
+        if (key === 'Status') {
+            
+            // 1. O container para a bola e o texto
+            let conteudoStatus = $('<div>').css({
+                'display': 'flex', 
+                'alignItems': 'center' // Alinha a bola e o texto verticalmente
+            });
+
+            // 2. A "bola" (span)
+            let statusBola = $('<span>').css({
+                'display': 'inline-block',
+                'width': '12px',
+                'height': '12px',
+                'borderRadius': '50%',
+                'marginRight': '8px', // Espaço entre a bola e o texto
+                'flexShrink': '0'
+            });
+
+            // 3. Definir a cor (lógica de meusEventos.js)
+            // O 'value' aqui é o statusEvento (ex: "ATIVO")
+            if (value === 'ATIVO') {
+                statusBola.css('backgroundColor', 'green');
+            } else if (value === 'EM_ANDAMENTO') {
+                statusBola.css('backgroundColor', 'yellow');
+            } else {
+                // REPROVADO, PENDENTE, FINALIZADO, etc.
+                statusBola.css('backgroundColor', 'red'); 
+            }
+            
+            // 4. Formatar o texto (ex: "ATIVO" -> "Ativo", "EM_ANDAMENTO" -> "Em andamento")
+            const statusTexto = value.charAt(0).toUpperCase() + value.slice(1).toLowerCase().replace('_', ' ');
+
+            // 5. O parágrafo (p) com o texto formatado
+            let p = $('<p>').text(statusTexto).css({'margin':0,'fontWeight':'600'});
+            
+            // 6. Adiciona a bola e o texto ao container flex
+            conteudoStatus.append(statusBola, p);
+            
+            // 7. Adiciona o H3 e o container (bola + texto) ao card
+            div.append(h3, conteudoStatus);
+
+        } else {
+            // Lógica original para os outros cards
+            let p = $('<p>').text(value).css({'margin':0,'fontWeight':'600'});
+            div.append(h3, p);
+        }
+        // ----- FIM DA MODIFICAÇÃO -----
+        
         estatisticasDiv.append(div);
     });
     containerDetalhes.append(h2, estatisticasDiv);

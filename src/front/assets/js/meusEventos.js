@@ -77,6 +77,8 @@ function preencherEventos(eventos) {
     statusBola.classList.add('status-bola');
     if (evento.statusADM === 'ATIVO') {
       statusBola.style.backgroundColor = 'green';
+    } else if(evento.statusADM == 'EM_ANDAMENTO'){
+      statusBola.style.backgroundColor = 'yellow';
     } else {
       statusBola.style.backgroundColor = 'red';
     }

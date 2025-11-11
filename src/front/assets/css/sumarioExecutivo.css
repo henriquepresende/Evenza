@@ -105,17 +105,6 @@ main {
     color: #1F4061;
 }
 
-#status p::before {
-    content: ''; 
-    display: inline-block; 
-    width: 10px;
-    height: 10px;
-    background-color: green; 
-    border-radius: 50%; 
-    margin-right: 8px; 
-    vertical-align: middle; 
-}
-
 #grafico h2{
     font-family: "Montserrat";
     font-weight: 500;
