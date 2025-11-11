@@ -1,11 +1,14 @@
 package com.exemplo.app.controllers;
 
 import com.exemplo.app.dto.IngressoSelecionadoDTO;
+import com.exemplo.app.dto.MeusIngressosDTO;
+import com.exemplo.app.model.Usuario;
 import com.exemplo.app.services.IngressoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,6 +31,14 @@ public class IngressoController {
         }
     }
 
-    
+    @GetMapping("/meus-ingressos")
+    public ResponseEntity<?> buscarMeusIngressos (@AuthenticationPrincipal Usuario usuarioLogado){
+        try {
+            MeusIngressosDTO dto = ingressoService.buscarMeusIngressos(usuarioLogado);
+            return ResponseEntity.ok(dto);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
 
 }

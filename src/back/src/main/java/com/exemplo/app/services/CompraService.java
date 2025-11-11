@@ -24,17 +24,14 @@ public class CompraService {
 
     public void realizarCompra(Usuario usuarioLogado, RealizarCompraDTO dto){
         Compra novaCompra = new Compra();
-        // Não precisa mais de novaCompra.setItens(new ArrayList<>()) se arrumou na Entidade!
 
         for (ItemCompraDTO itemCompraDTO : dto.itemsCompra()){
             ItemCompraId itemCompraId = new ItemCompraId();
-            // LINHA REMOVIDA AQUI: itemCompraId.setIdCompra(...) - O @MapsId resolve isso!
             itemCompraId.setIdIngr(itemCompraDTO.idIngresso());
 
             Ingressos ingressoItemSelecionado = ingressoRepository.findById(itemCompraDTO.idIngresso())
                 .orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
-            
-            // Bloco try-catch mantido como você fez
+
             try {
                 ingressoItemSelecionado.realizarCompra(itemCompraDTO.quantidadeSolicitada());
                 ingressoRepository.save(ingressoItemSelecionado);

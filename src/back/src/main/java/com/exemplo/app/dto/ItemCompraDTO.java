@@ -5,6 +5,6 @@ import java.math.BigDecimal;
 public record ItemCompraDTO(
         Integer idIngresso,
         int quantidadeSolicitada,
-        BigDecimal valorUni
+        Double valorUni
 ) {
 }

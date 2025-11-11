@@ -1,13 +1,22 @@
 package com.exemplo.app.services;
 
+import com.exemplo.app.dto.IngressosCardDTO;
+import com.exemplo.app.dto.MeusIngressosDTO;
+import com.exemplo.app.model.Compra;
 import com.exemplo.app.model.Ingressos;
+import com.exemplo.app.model.ItemCompra;
+import com.exemplo.app.model.Usuario;
 import com.exemplo.app.model.enums.StatusIngresso;
+import com.exemplo.app.repositories.CompraRepository;
 import com.exemplo.app.repositories.IngressoRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Service;
 
+import java.lang.reflect.Array;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,6 +25,7 @@ import java.util.Optional;
 public class IngressoService {
 
     private final IngressoRepository ingressoRepository;
+    private final CompraRepository compraRepository;
 
     @Transactional
     public void verificarStatusIngresso(){
@@ -38,6 +48,33 @@ public class IngressoService {
             ingresso.setStatusIngresso(StatusIngresso.ESGOTADO);
             ingressoRepository.save(ingresso);
         }
+    }
+
+    @Transactional
+    public MeusIngressosDTO buscarMeusIngressos(Usuario usuarioLogado){
+        ArrayList<Compra> comprasUsuario = (ArrayList<Compra>) compraRepository.findAllByUsuario(usuarioLogado);
+        if (comprasUsuario.isEmpty()){
+            throw  new RuntimeException("Nenhuma compra encontrada para esse usuário");
+        }
+
+        ArrayList<IngressosCardDTO> ingressosUsuario = new ArrayList<>();
+        for (Compra compra : comprasUsuario){
+            List<ItemCompra> itens = compra.getItens();
+            for (ItemCompra itemCompra : itens){
+                IngressosCardDTO ingressosCardDTO = new IngressosCardDTO(
+                        itemCompra.getIngresso().getEvento().getNomeEvent(),
+                        itemCompra.getIngresso().getEvento().getBannerEvent(),
+                        itemCompra.getIngresso().getNomeIngr(),
+                        itemCompra.getValorItem(),
+                        itemCompra.getQuantItem(),
+                        itemCompra.getIngresso().getEvento().getInicioEvento(),
+                        itemCompra.getIngresso().getEvento().getEndereco()
+                );
+                ingressosUsuario.add(ingressosCardDTO);
+            }
+        }
+
+        return new MeusIngressosDTO(ingressosUsuario);
     }
 
 

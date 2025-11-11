@@ -42,5 +42,5 @@ public class ItemCompra {
 
     @NotNull
     @Positive
-    private BigDecimal valorItem;
+    private double valorItem;
 }
