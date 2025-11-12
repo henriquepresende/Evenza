@@ -88,4 +88,13 @@ public class Evento {
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
+
+    @OneToMany(mappedBy = "evento", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<VisualizacaoDiariaEvento> visualizacoesDiarias;
+
+    private int quantidadeDeViews;
+
+    public void adicionarVisualizacao(){
+        quantidadeDeViews+=1;
+    }
 }

@@ -11,15 +11,18 @@ import com.exemplo.app.dto.MeusEventosCardDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.Usuario;
+import com.exemplo.app.model.VisualizacaoDiariaEvento;
 import com.exemplo.app.model.enums.StatusEventoADM;
 import com.exemplo.app.model.enums.StatusIngresso;
 import com.exemplo.app.repositories.EventoRepository;
 import com.exemplo.app.repositories.UsuarioRepository;
+import com.exemplo.app.repositories.VisualizacaoDiariaRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -35,6 +38,7 @@ public class EventoService {
 
     private final EventoRepository eventoRepository;
     private final UsuarioRepository usuarioRepository;
+    private final VisualizacaoDiariaRepository visualizacaoDiariaRepository;
 
     // -------------------------------------------- REQUISIÇÃO POST ------------------------------------------------------------
     @Transactional
@@ -108,6 +112,7 @@ public class EventoService {
         return eventoRepository.save(eventoBD);
     }
 
+    //---------------------------------------- METODOS DE REQUISIÇÃO GET ----------------------------------------------
     public EventoResponseDTO buscarEventoPorId(Integer id){
         Evento eventoBD = eventoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + id));
@@ -132,12 +137,10 @@ public class EventoService {
                         ))
                         .collect(Collectors.toList())
         );
-
+        registrarVisualizacao(eventoBD);
         return detalhesEvento;
     }
 
-
-    //---------------------------------------- METODOS DE REQUISIÇÃO GET ----------------------------------------------
     public List<EventoCardDTO> listarTodosEventos(){
         List<Evento> eventos = eventoRepository.findAll();
 
@@ -282,5 +285,26 @@ public class EventoService {
         evento.setFimEvento(dto.fimEvento());
         evento.setStatusADM(StatusEventoADM.ATIVO);
         evento.setUsuario(usuarioLogado);
+    }
+
+    private void registrarVisualizacao(Evento evento) {
+        LocalDate hoje = LocalDate.now();
+
+        // 1. Tenta encontrar a contagem de HOJE para este evento
+        Optional<VisualizacaoDiariaEvento> contagemHoje = visualizacaoDiariaRepository.findByEventoAndData(evento, hoje);
+
+        if (contagemHoje.isPresent()) {
+            // 2. Se já existe, apenas incrementa
+            VisualizacaoDiariaEvento contagem = contagemHoje.get();
+            contagem.incrementarContagem();
+            visualizacaoDiariaRepository.save(contagem);
+        } else {
+            // 3. Se não existe (primeira view do dia), cria um novo registro
+            VisualizacaoDiariaEvento novaContagem = new VisualizacaoDiariaEvento(evento, hoje, 1);
+            visualizacaoDiariaRepository.save(novaContagem);
+        }
+
+        evento.adicionarVisualizacao();
+        eventoRepository.save(evento);
     }
 }
