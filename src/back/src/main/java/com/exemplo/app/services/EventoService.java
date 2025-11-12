@@ -8,6 +8,8 @@ import com.exemplo.app.dto.EventoSumarioDTO;
 import com.exemplo.app.dto.IngressoDTO;
 import com.exemplo.app.dto.IngressoSumarioDTO;
 import com.exemplo.app.dto.MeusEventosCardDTO;
+import com.exemplo.app.dto.VendaCronologicaDTO;
+import com.exemplo.app.dto.VisualizacaoDiariaEventoDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.Usuario;
@@ -15,6 +17,7 @@ import com.exemplo.app.model.VisualizacaoDiariaEvento;
 import com.exemplo.app.model.enums.StatusEventoADM;
 import com.exemplo.app.model.enums.StatusIngresso;
 import com.exemplo.app.repositories.EventoRepository;
+import com.exemplo.app.repositories.IngressoRepository;
 import com.exemplo.app.repositories.UsuarioRepository;
 import com.exemplo.app.repositories.VisualizacaoDiariaRepository;
 import jakarta.transaction.Transactional;
@@ -37,8 +40,8 @@ import java.util.stream.Collectors;
 public class EventoService {
 
     private final EventoRepository eventoRepository;
-    private final UsuarioRepository usuarioRepository;
     private final VisualizacaoDiariaRepository visualizacaoDiariaRepository;
+    private final IngressoRepository ingressoRepository;
 
     // -------------------------------------------- REQUISIÇÃO POST ------------------------------------------------------------
     @Transactional
@@ -185,43 +188,70 @@ public class EventoService {
                 ))
                 .collect(Collectors.toList());
      }
-
+//----------------------- Get para sumario executivo e seus gráficos -----------------------------------------------------
      public EventoSumarioDTO buscarMeuEventoPorId(Integer idEvento, Usuario usuarioLogado){
         Evento eventoBD = eventoRepository.findById(idEvento)
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
-                if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
-                    throw new RuntimeException("Acesso negado: Este evento não pertence a você.");
-                }
+        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
+            throw new RuntimeException("Acesso negado: Este evento não pertence a você.");
+        }
 
-                List<IngressoSumarioDTO> ingressosSumario = eventoBD.getListaIngressos().stream()
-                        .map(ing -> new IngressoSumarioDTO(
-                            ing.getIdIngr(),
-                            ing.getNomeIngr(),
-                            ing.getQuantDisponivel(),
-                            ing.getQuantVendida(),
-                            ing.getValorIngr(),
-                            ing.getInicioIngresso(),
-                            ing.getFimIngresso(),
-                            ing.getStatusIngresso()
-                        ))
-                        .collect(Collectors.toList());
+        List<IngressoSumarioDTO> ingressosSumario = eventoBD.getListaIngressos().stream()
+                .map(ing -> new IngressoSumarioDTO(
+                    ing.getIdIngr(),
+                    ing.getNomeIngr(),
+                    ing.getQuantDisponivel(),
+                    ing.getQuantVendida(),
+                    ing.getValorIngr(),
+                    ing.getInicioIngresso(),
+                    ing.getFimIngresso(),
+                    ing.getStatusIngresso()
+                ))
+                .collect(Collectors.toList());
 
-                return new EventoSumarioDTO(
-                        eventoBD.getIdEvent(),
-                        eventoBD.getNomeEvent(),
-                        eventoBD.getBannerEvent(),
-                        eventoBD.getDescricaoEvent(),
-                        eventoBD.getInicioEvento(),
-                        eventoBD.getFimEvento(),
-                        eventoBD.getNomeLocalEvent(),
-                        eventoBD.getEndereco(),
-                        eventoBD.getGeneroEvent(),
-                        eventoBD.getStatusADM(),
-                        ingressosSumario,
-                        eventoBD.getVisualizacoesDiarias()
-                );
+        return new EventoSumarioDTO(
+                eventoBD.getIdEvent(),
+                eventoBD.getNomeEvent(),
+                eventoBD.getBannerEvent(),
+                eventoBD.getDescricaoEvent(),
+                eventoBD.getInicioEvento(),
+                eventoBD.getFimEvento(),
+                eventoBD.getNomeLocalEvent(),
+                eventoBD.getEndereco(),
+                eventoBD.getGeneroEvent(),
+                eventoBD.getStatusADM(),
+                ingressosSumario
+        );
     }
 
+    @Transactional
+    public List<VisualizacaoDiariaEventoDTO> buscarVisualizacoesDiariasEvento(Integer id, Usuario usuarioLogado){
+        Evento eventoBD = eventoRepository.findById(id).orElseThrow(()-> new RuntimeException("Evento não encontrado com id" + id));
+        List<VisualizacaoDiariaEventoDTO> listaVisualizacoes =  new ArrayList<>();
+        for (VisualizacaoDiariaEvento visualizacaoDiariaEvento : eventoBD.getVisualizacoesDiarias()){
+            VisualizacaoDiariaEventoDTO dto = new VisualizacaoDiariaEventoDTO(
+                    visualizacaoDiariaEvento.getData(),
+                    visualizacaoDiariaEvento.getContagem());
+
+            listaVisualizacoes.add(dto);
+        }
+
+        return listaVisualizacoes;
+    }
+
+    @Transactional
+    public List<VendaCronologicaDTO> buscarVendasCronologicasPorEvento(Integer idEvento, Usuario usuarioLogado) {
+
+        Evento eventoBD = eventoRepository.findById(idEvento)
+                .orElseThrow(() -> new RuntimeException("Evento não encontrado com id: " + idEvento));
+
+        if (!eventoBD.getUsuario().getCodigoUsuario().equals(usuarioLogado.getCodigoUsuario())) {
+            throw new RuntimeException("Acesso negado: Este evento não pertence a você.");
+        }
+
+        return ingressoRepository.findVendasCronologicasPorEvento(idEvento);
+    }
+//------------------------------------------------------------------------------------------------------
     @Transactional
     public List<EventoMapaDTO> buscarEventosMapa(){
         List<Evento> eventos = eventoRepository.findAll();

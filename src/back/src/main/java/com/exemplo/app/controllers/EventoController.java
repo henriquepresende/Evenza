@@ -6,6 +6,8 @@ import com.exemplo.app.dto.EventoRegisterDTO;
 import com.exemplo.app.dto.EventoResponseDTO;
 import com.exemplo.app.dto.EventoSumarioDTO;
 import com.exemplo.app.dto.MeusEventosCardDTO;
+import com.exemplo.app.dto.VendaCronologicaDTO;
+import com.exemplo.app.dto.VisualizacaoDiariaEventoDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.services.EventoService;
@@ -23,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -83,6 +86,7 @@ public class EventoController {
         return ResponseEntity.ok(eventos);
     }
 
+    //----------------------- Get para sumario executivo e seus gráficos -----------------------------------------------------
     @GetMapping("/meus-eventos/{id}")
     public ResponseEntity<?> buscarMeuEventoPorId(
             @PathVariable Integer id,
@@ -92,6 +96,28 @@ public class EventoController {
             EventoSumarioDTO dto = eventoService.buscarMeuEventoPorId(id, usuarioLogado);
             return ResponseEntity.ok(dto);
         } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/meus-eventos/{id}/estatisticas/visualizacoes")
+    public ResponseEntity<?> buscarEstatisticasVisualizacoes(
+            @PathVariable Integer id,
+            @AuthenticationPrincipal Usuario usuarioLogado){
+        try {
+            List<VisualizacaoDiariaEventoDTO> listaVisualizacoes = eventoService.buscarVisualizacoesDiariasEvento(id,usuarioLogado);
+            return ResponseEntity.ok(listaVisualizacoes);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/meus-eventos/{id}/estatisticas/vendas")
+    public ResponseEntity<?> buscarEstatisticasVendas(@PathVariable Integer id, @AuthenticationPrincipal Usuario usuarioLogado){
+        try {
+            List<VendaCronologicaDTO> vendas = eventoService.buscarVendasCronologicasPorEvento(id,usuarioLogado);
+            return ResponseEntity.ok(vendas);
+        } catch (RuntimeException e){
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }

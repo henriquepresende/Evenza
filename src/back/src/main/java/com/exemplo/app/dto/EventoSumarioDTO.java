@@ -24,8 +24,7 @@ public record EventoSumarioDTO(
         GeneroEvento generoEvento,
         StatusEventoADM statusEventoADM,
 
-        List<IngressoSumarioDTO> ingressos,
-        List<VisualizacaoDiariaEvento> visualizacoes
+        List<IngressoSumarioDTO> ingressos
 
 ) {
     
