@@ -217,7 +217,8 @@ public class EventoService {
                         eventoBD.getEndereco(),
                         eventoBD.getGeneroEvent(),
                         eventoBD.getStatusADM(),
-                        ingressosSumario
+                        ingressosSumario,
+                        eventoBD.getVisualizacoesDiarias()
                 );
     }
 

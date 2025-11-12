@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.exemplo.app.model.Endereco;
+import com.exemplo.app.model.VisualizacaoDiariaEvento;
 import com.exemplo.app.model.enums.GeneroEvento;
 import com.exemplo.app.model.enums.StatusEventoADM;
 
@@ -23,8 +24,8 @@ public record EventoSumarioDTO(
         GeneroEvento generoEvento,
         StatusEventoADM statusEventoADM,
 
-        List<IngressoSumarioDTO>ingressos
-
+        List<IngressoSumarioDTO> ingressos,
+        List<VisualizacaoDiariaEvento> visualizacoes
 
 ) {
     
