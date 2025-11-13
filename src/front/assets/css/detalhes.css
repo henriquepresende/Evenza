@@ -170,19 +170,6 @@
   padding-right: 10px;
 }
 
-/* Link do cupom */
-#cupom-link {
-  display: block;
-  text-align: center;
-  font-weight: 600;
-  color: #007bff;
-  text-decoration: none;
-  margin-bottom: 20px;
-}
-#cupom-link i {
-  margin-right: 5px;
-}
-
 /* Ajuste no botão principal (verde, como na imagem) */
 .comprar-btn {
     width: 100%;
