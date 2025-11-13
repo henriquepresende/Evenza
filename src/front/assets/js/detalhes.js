@@ -24,8 +24,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     // --- Preenchimento dos dados do Evento (Sem mudança) ---
     preencherDadosEvento(eventoAtual);
 
-    // --- NOVA LÓGICA DE RENDERIZAR INGRESSOS ---
-    renderizarListaIngressos(eventoAtual.listaIngressos || []);
+    // --- CORREÇÃO 1 AQUI ---
+    // Trocado de 'eventoAtual.listaIngressos' para 'eventoAtual.ingressos'
+    renderizarListaIngressos(eventoAtual.ingressos || []);
 
   } catch (error) {
     console.error(error);
@@ -211,7 +212,8 @@ async function finalizarSelecao() {
         const disponivel = await verificarDisponibilidade(item.idIngresso, item.quantidade);
         if (!disponivel) {
             // Encontra o nome do ingresso que falhou
-            const ingressoInfo = eventoAtual.listaIngressos.find(ing => ing.idIngr == item.idIngresso);
+            // --- CORREÇÃO 2 AQUI ---
+            const ingressoInfo = eventoAtual.ingressos.find(ing => ing.idIngr == item.idIngresso);
             alert(`Quantidade indisponível para o ingresso: "${ingressoInfo.nomeIngr}"`);
             todosDisponiveis = false;
             break; // Para na primeira falha
@@ -222,7 +224,8 @@ async function finalizarSelecao() {
     if (todosDisponiveis) {
         for (const item of itensParaVerificar) {
             // Encontra o objeto completo do ingresso
-            const ingressoInfo = eventoAtual.listaIngressos.find(ing => ing.idIngr == item.idIngresso);
+            // --- CORREÇÃO 3 AQUI ---
+            const ingressoInfo = eventoAtual.ingressos.find(ing => ing.idIngr == item.idIngresso);
             
             // Adiciona ao carrinho do sessionStorage
             adicionarAoCarrinho(eventoAtual, ingressoInfo, item.quantidade);
