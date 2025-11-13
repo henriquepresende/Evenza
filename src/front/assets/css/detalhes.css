@@ -1,18 +1,16 @@
-
-
 /* Banner */
 .banner {
     width: fit-content;
-    height: 350px; /* Altura fixa que você quer */
+    height: 350px;
     border-radius: 8px;
     margin-bottom: 20px;
-    background-color: #f0f0f0; /* Cor de fundo para o "letterbox" */
+    background-color: #f0f0f0;
 }
 
 #bannerEvento {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* <-- 'Contain' (conter) em vez de 'cover' (cobrir) */
+    object-fit: contain;
 }
 
 .evento-info {
@@ -79,33 +77,113 @@
     margin-bottom: 15px;
 }
 
-.ticket {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 15px;
+/* --- NOVOS ESTILOS PARA LISTA DE INGRESSOS --- */
+
+/* Container da lista */
+#lista-ingressos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
 }
 
-.qtd {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+/* Cada item de ingresso */
+.ticket-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
 }
 
-.qtd button {
-    background: #e0e0e0;
-    border: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    font-size: 16px;
-    cursor: pointer;
+/* Informações (Nome, Preço, Data) */
+.ticket-info {
+  display: flex;
+  flex-direction: column;
 }
 
-.qtd button:hover {
-    background: #ccc;
+.ticket-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
 }
 
+.ticket-price {
+  font-size: 15px;
+  font-weight: 500;
+  color: #212529;
+}
+
+.ticket-end-date {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+/* Ação (Botões ou Texto de Status) */
+.ticket-action {
+  flex-shrink: 0;
+  margin-left: 15px;
+}
+
+/* Seletor de quantidade (copiado da sua imagem) */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #007bff;
+}
+
+.quantity-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 0px 12px;
+  cursor: pointer;
+  height: 36px;
+}
+
+.quantity-btn:hover {
+  background-color: #0056b3;
+}
+
+.quantity-value {
+  padding: 0 15px;
+  font-weight: 600;
+  font-size: 16px;
+  min-width: 50px;
+  text-align: center;
+  border-left: 1px solid #007bff;
+  border-right: 1px solid #007bff;
+  height: 36px;
+  line-height: 34px;
+}
+
+/* Texto para Esgotado/Encerrado (copiado da sua imagem) */
+.ticket-status-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #6c757d;
+  padding-right: 10px;
+}
+
+/* Link do cupom */
+#cupom-link {
+  display: block;
+  text-align: center;
+  font-weight: 600;
+  color: #007bff;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+#cupom-link i {
+  margin-right: 5px;
+}
+
+/* Ajuste no botão principal (verde, como na imagem) */
 .comprar-btn {
     width: 100%;
     padding: 12px;
@@ -120,6 +198,12 @@
 
 .comprar-btn:hover {
     background: #218838;
+}
+
+/* Estilo do botão desabilitado */
+.comprar-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
 }
 
 /* Políticas, sobre */
