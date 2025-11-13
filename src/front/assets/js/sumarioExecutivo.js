@@ -1,5 +1,8 @@
 // sumarioExecutivo.js
 const API_URL = 'http://localhost:8080';
+let chartInstance = null;
+let dadosViews = []; 
+let dadosVendas = [];
 
 // --------------------- Funções do Modal ---------------------
 function formatarModalExcluirEvento() {
@@ -81,8 +84,6 @@ function formatarContainerDetalhes(evento, estatisticas) {
     let h2 = $('<h2>').text('Detalhes do Evento');
     let estatisticasDiv = $('<div>').attr('id', 'estatisticas-evento').addClass('d-flex flex-wrap gap-3');
 
-    // O DTO (EventoSumarioDTO) chama o campo 'statusEventoADM'.
-    // ***** ESSA LINHA PRECISA ESTAR AQUI *****
     const statusEvento = evento?.statusEventoADM || 'Desconhecido';
 
     // Os dados para os cards
@@ -98,14 +99,12 @@ function formatarContainerDetalhes(evento, estatisticas) {
         let div = $('<div>').attr('id', idKey).addClass('estatistica-card p-3 bg-light rounded');
         let h3 = $('<h3>').text(key).css({'fontSize':'14px','margin':'0 0 6px 0'});
 
-        // ----- INÍCIO DA MODIFICAÇÃO -----
-        // Se o card for o de 'Status', aplicamos a lógica da "bola"
         if (key === 'Status') {
             
             // 1. O container para a bola e o texto
             let conteudoStatus = $('<div>').css({
                 'display': 'flex', 
-                'alignItems': 'center' // Alinha a bola e o texto verticalmente
+                'alignItems': 'center'
             });
 
             // 2. A "bola" (span)
@@ -114,35 +113,24 @@ function formatarContainerDetalhes(evento, estatisticas) {
                 'width': '12px',
                 'height': '12px',
                 'borderRadius': '50%',
-                'marginRight': '8px', // Espaço entre a bola e o texto
+                'marginRight': '8px', 
                 'flexShrink': '0'
             });
 
-            // 3. Definir a cor (lógica de meusEventos.js)
-            // O 'value' aqui é o statusEvento (ex: "ATIVO")
             if (value === 'ATIVO') {
                 statusBola.css('backgroundColor', 'green');
             } else if (value === 'EM_ANDAMENTO') {
                 statusBola.css('backgroundColor', 'yellow');
             } else {
-                // REPROVADO, PENDENTE, FINALIZADO, etc.
                 statusBola.css('backgroundColor', 'red'); 
             }
             
-            // 4. Formatar o texto (ex: "ATIVO" -> "Ativo", "EM_ANDAMENTO" -> "Em andamento")
             const statusTexto = value.charAt(0).toUpperCase() + value.slice(1).toLowerCase().replace('_', ' ');
-
-            // 5. O parágrafo (p) com o texto formatado
             let p = $('<p>').text(statusTexto).css({'margin':0,'fontWeight':'600'});
-            
-            // 6. Adiciona a bola e o texto ao container flex
             conteudoStatus.append(statusBola, p);
-            
-            // 7. Adiciona o H3 e o container (bola + texto) ao card
             div.append(h3, conteudoStatus);
 
         } else {
-            // Lógica original para os outros cards
             let p = $('<p>').text(value).css({'margin':0,'fontWeight':'600'});
             div.append(h3, p);
         }
@@ -154,12 +142,74 @@ function formatarContainerDetalhes(evento, estatisticas) {
     return containerDetalhes;
 }
 
+/**
+ * Busca as estatísticas de visualizações (separadamente) e atualiza o card.
+ * @param {string} eventoId - O ID do evento
+ * @param {string} token - O token de autenticação
+ */
+async function carregarTotalVisualizacoes(eventoId, token) {
+    try {
+        const response = await fetch(`${API_URL}/eventos/meus-eventos/${eventoId}/estatisticas/visualizacoes`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            console.error('Não foi possível carregar o total de visualizações.');
+            return; 
+        }
+        const visualizacoesLista = await response.json(); 
+
+        dadosViews = visualizacoesLista;
+
+        const totalViews = visualizacoesLista.reduce((sum, dia) => {
+            return sum + (dia.contagem || 0);
+        }, 0);
+
+        $('#visualizaesasuapagina p').text(totalViews);
+
+    } catch (error) {
+        console.error('Erro ao buscar estatísticas de visualizações:', error);
+    }
+}
+
 // --------------------- Gráfico ---------------------
 function formatarGrafico() {
     let graficoDiv = $('<div>').attr('id', 'grafico').addClass('mt-4');
-    let h2 = $('<h2>').text('Vendas de Ingressos');
+    
+    let cabecalhoGrafico = $('<div>').addClass('d-flex justify-content-between align-items-center mb-2');
+    let h2 = $('<h2>').text('Estatísticas');
+    
+    let btnGroup = $('<div>').addClass('btn-group btn-group-sm').attr({
+        'role': 'group',
+        'aria-label': 'Alternar gráficos'
+    });
+    
+    let btnTipo = $('<button>').attr({
+        'type': 'button',
+        'id': 'btn-grafico-tipo'
+    }).addClass('btn btn-outline-primary active').text('Vendas por Tipo'); 
+
+    let btnVendasDia = $('<button>').attr({
+        'type': 'button',
+        'id': 'btn-grafico-vendas-dia'
+    }).addClass('btn btn-outline-primary').text('Vendas por Dia');
+
+    let btnViewsDia = $('<button>').attr({
+        'type': 'button',
+        'id': 'btn-grafico-views-dia'
+    }).addClass('btn btn-outline-primary').text('Views por Dia');
+
+    btnGroup.append(btnTipo, btnVendasDia, btnViewsDia);
+    cabecalhoGrafico.append(h2, btnGroup);
+    // -----------------------
+
     let canvas = $('<canvas>').attr('id', 'graficoVendas');
-    graficoDiv.append(h2, canvas);
+    graficoDiv.append(cabecalhoGrafico, canvas); 
+
     return graficoDiv;
 }
 
@@ -193,51 +243,154 @@ function formatarMoedaBR(valor) {
 }
 
 // --------------------- Desenhar Gráfico ---------------------
-let chartInstance = null;
-function desenharGraficoComIngressos(ingressos) {
-    // Se ingressos existirem, mostra vendas por tipo (quantVendida) ou por receita
+
+
+/**
+ * Helper para atualizar o botão ativo
+ * @param {string} idBotaoAtivo 
+ */
+function setAtivoGraficoBtn(idBotaoAtivo) {
+    // Remove 'active' de todos
+    $('#btn-grafico-tipo').removeClass('active');
+    $('#btn-grafico-vendas-dia').removeClass('active');
+    $('#btn-grafico-views-dia').removeClass('active');
+    // Adiciona 'active' ao botão clicado
+    $(`#${idBotaoAtivo}`).addClass('active');
+}
+
+/**
+ * Gráfico 1: Vendas por Tipo (Barras)
+ * (Esta é a sua função 'desenharGraficoComIngressos' renomeada)
+ * @param {Array} ingressos - A lista de ingressos do EventoSumarioDTO
+ */
+function desenharGraficoVendasPorTipo(ingressos) {
+    setAtivoGraficoBtn('btn-grafico-tipo');
+    
     let labels = [];
     let data = [];
 
     if (ingressos && ingressos.length > 0) {
         ingressos.forEach(ing => {
             labels.push(ing.nomeIngr || `Ingresso ${ing.idIngr ?? ''}`);
-            // usar quantVendida se disponível, senão 0
             data.push(Number(ing.quantVendida ?? 0));
         });
     } else {
-        // fallback (dados antigos)
-        labels = ['1/8', '2/8', '3/8', '4/8', '5/8', '6/8', '7/8'];
-        data = [50, 45, 60, 30, 75, 55, 90];
+        labels = ['Nenhum ingresso encontrado'];
+        data = [0];
     }
 
     const ctx = $('#graficoVendas')[0].getContext('2d');
-
-    if (chartInstance) {
-        chartInstance.destroy();
-    }
+    if (chartInstance) chartInstance.destroy(); // Limpa o gráfico anterior
 
     chartInstance = new Chart(ctx, {
-        type: 'bar',
+        type: 'bar', // Tipo barra
         data: {
             labels: labels,
             datasets: [{
-                label: 'Ingressos Vendidos (quantidade)',
+                label: 'Ingressos Vendidos (por tipo)',
                 data: data,
                 backgroundColor: 'rgba(31, 64, 97, 0.2)',
                 borderColor: '#1F4061',
-                borderWidth: 1,
-                fill: true
+                borderWidth: 1
             }]
         },
         options: {
             responsive: true,
-            scales: {
-                y: { beginAtZero: true },
-                x: {}
-            }
+            scales: { y: { beginAtZero: true } }
         }
     });
+}
+
+/**
+ * Gráfico 2: Vendas por Dia (Linha)
+ */
+function desenharGraficoVendasCronologico() {
+    setAtivoGraficoBtn('btn-grafico-vendas-dia');
+    
+    const labels = dadosVendas.map(item => item.data); // Mapeia as datas
+    const data = dadosVendas.map(item => item.totalVendido); // Mapeia as contagens
+
+    const ctx = $('#graficoVendas')[0].getContext('2d');
+    if (chartInstance) chartInstance.destroy();
+
+    chartInstance = new Chart(ctx, {
+        type: 'line', // Tipo linha
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Total de Ingressos Vendidos (por dia)',
+                data: data,
+                backgroundColor: 'rgba(217, 83, 79, 0.2)', // Vermelho
+                borderColor: '#d9534f',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+}
+
+/**
+ * Gráfico 3: Views por Dia (Linha)
+ */
+function desenharGraficoVisualizacoes() {
+    setAtivoGraficoBtn('btn-grafico-views-dia');
+    
+    const labels = dadosViews.map(item => item.data); 
+    const data = dadosViews.map(item => item.contagem);
+
+    const ctx = $('#graficoVendas')[0].getContext('2d');
+    if (chartInstance) chartInstance.destroy();
+
+    chartInstance = new Chart(ctx, {
+        type: 'line', 
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Visualizações (por dia)',
+                data: data,
+                backgroundColor: 'rgba(2, 117, 216, 0.2)', 
+                borderColor: '#0275d8',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+}
+
+/**
+ * Busca os dados cronológicos de vendas (total por dia).
+ * @param {string} eventoId 
+ * @param {string} token 
+ */
+async function carregarDadosGraficoVendas(eventoId, token) {
+    try {
+        const response = await fetch(`${API_URL}/eventos/meus-eventos/${eventoId}/estatisticas/vendas`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+        if (!response.ok) {
+            console.error('Não foi possível carregar os dados do gráfico de vendas.');
+            return;
+        }
+        // Salva a lista completa para o gráfico
+        dadosVendas = await response.json(); 
+
+    } catch (error) {
+        console.error('Erro ao buscar dados do gráfico de vendas:', error);
+    }
 }
 
 // --------------------- Carregar e Renderizar Página ---------------------
@@ -256,12 +409,13 @@ async function carregarPaginaSumarioExecutivo() {
         return;
     }
 
-    // mostra loading simples enquanto busca (pode melhorar estilo depois)
+    // mostra loading simples enquanto busca
     const main = $('#main-content').empty();
     const loading = $('<p>').text('Carregando sumário executivo...').attr('id','loading-sumario');
     main.append(loading);
 
     try {
+        // 1. FAZ A REQUISIÇÃO PRINCIPAL (DADOS BÁSICOS + LISTA DE INGRESSOS)
         const response = await fetch(`${API_URL}/eventos/meus-eventos/${eventoId}`, {
             method: 'GET',
             headers: {
@@ -277,7 +431,7 @@ async function carregarPaginaSumarioExecutivo() {
 
         const evento = await response.json(); // EventoSumarioDTO
 
-        // calcula estatísticas a partir dos ingressos (se existirem)
+        // 2. CALCULA TOTAIS (lógica que já existia)
         let totalVendido = 0;
         if (evento.ingressos && Array.isArray(evento.ingressos)) {
             evento.ingressos.forEach(ing => {
@@ -286,31 +440,38 @@ async function carregarPaginaSumarioExecutivo() {
                 totalVendido += quant * valor;
             });
         }
-
-        // total a receber: por enquanto vamos assumir igual ao totalVendido.
-        // se tiver taxa/plataforma, ajuste aqui (ex: totalVendido * 0.8)
-        const totalAReceber = totalVendido;
+        
+        const totalAReceber = totalVendido; // (Sua lógica existente)
 
         const estatisticas = {
-            visualizacoes: '—', // back não retorna visualizações nesse DTO; deixar em branco ou buscar outro endpoint se tiver
+            visualizacoes: '—', // Deixa em branco ('—') na carga inicial
             totalVendido: totalVendido,
             totalVendidoFormatted: formatarMoedaBR(totalVendido),
             totalAReceber: totalAReceber,
             totalAReceberFormatted: formatarMoedaBR(totalAReceber)
         };
 
-        // remove loading e renderiza com dados do backend
+        // 3. RENDERIZA A PÁGINA (com "—" nas views)
         main.empty();
         main.append(formatarContainerTitulo(evento));
         main.append(formatarContainerDetalhes(evento, estatisticas));
-        main.append(formatarGrafico());
+        main.append(formatarGrafico()); // Renderiza os botões e o <canvas>
 
-        // desenhar gráfico usando ingressos
-        desenharGraficoComIngressos(evento.ingressos);
+        // 4. DESENHA O GRÁFICO PADRÃO (Vendas por Tipo)
+        desenharGraficoVendasPorTipo(evento.ingressos);
 
-        // anexa modal e associa ação de exclusão
+        // 5. ANEXA O MODAL E A LÓGICA DE EXCLUSÃO (lógica que já existia)
         $('body').append(formatarModalExcluirEvento());
         configurarExclusaoEvento(evento.idEvent);
+
+        // 6. CONECTA OS BOTÕES DO GRÁFICO
+        $('#btn-grafico-tipo').on('click', () => desenharGraficoVendasPorTipo(evento.ingressos));
+        $('#btn-grafico-vendas-dia').on('click', desenharGraficoVendasCronologico);
+        $('#btn-grafico-views-dia').on('click', desenharGraficoVisualizacoes);
+
+        // 7. DISPARA AS BUSCAS DE DADOS EM SEGUNDO PLANO
+        carregarTotalVisualizacoes(eventoId, token); 
+        carregarDadosGraficoVendas(eventoId, token);
 
     } catch (error) {
         console.error('Erro ao carregar sumário executivo:', error);
