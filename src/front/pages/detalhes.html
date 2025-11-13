@@ -81,11 +81,11 @@
           <h1 id="nomeEvento"></h1>
 
           <div class="evento-info">
-            <p><i class="fa-regular fa-calendar-days"></i> 
-              <span id="dataEvento"></span> - 
+            <p><i class="fa-regular fa-calendar-days"></i>
+              <span id="dataEvento"></span> -
               <span id="horaEvento"></span>
             </p>
-            <p><i class="fa-solid fa-location-dot"></i> 
+            <p><i class="fa-solid fa-location-dot"></i>
               <span id="localizacaoEvento"></span>
             </p>
           </div>
@@ -99,15 +99,13 @@
 
             <div class="ingressos">
               <h3>Ingressos</h3>
-              <div class="ticket">
-                <span id="tipoIngresso">Ingresso Padrão</span><br>
-                <small id="valorIngresso">R$ 0,00</small>
+
+              <div id="lista-ingressos-container">
               </div>
-              <div class="mb-3 d-flex align-items-center ticket-qtd">
-                  <label for="qtdIngresso" class="form-label me-3 mb-0">Quantidade:</label>
-                  <input type="number" id="qtdIngresso" class="form-control" value="1" min="1" style="width: 80px;">
-              </div>
-              <button id="btnComprar" class="comprar-btn">Comprar Ingresso</button>
+
+              <a href="#" id="cupom-link"><i class="fa-solid fa-ticket"></i> Inserir cupom de desconto</a>
+
+              <button id="btnComprar" class="comprar-btn" disabled>Selecione um Ingresso</button>
             </div>
           </div>
 
@@ -126,8 +124,7 @@
             <span>Métodos de pagamento:</span>
             <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
             <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Mastercard_logo.png" alt="Mastercard">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/f/fd/American_Express_logo_%282018%29.svg"
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/American_Express_logo_%282018%29.svg"
               alt="Amex">
           </div>
         </div>
@@ -206,8 +203,8 @@
       </div>
     </div>
   </div>
-  
-  
+
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
@@ -216,4 +213,5 @@
   <script src="../assets/js/detalhes.js"></script>
 
 </body>
+
 </html>
