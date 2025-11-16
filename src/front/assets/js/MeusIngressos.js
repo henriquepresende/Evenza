@@ -1,7 +1,8 @@
 //-------------------------------------- BUSCAR INGRESSOS DO BACKEND --------------------------------------
 async function carregarIngressos() {
   try {
-    const token = localStorage.getItem("token"); // caso use JWT
+    // [CORREÇÃO 1]: O token estava no localStorage e deveria estar no sessionStorage
+    const token = sessionStorage.getItem("auth-token"); 
 
     const resposta = await fetch("http://localhost:8080/ingressos/meus-ingressos", {
       method: "GET",
@@ -12,7 +13,7 @@ async function carregarIngressos() {
     });
 
     if (!resposta.ok) {
-      throw new Error("Erro ao buscar ingressos");
+      throw new Error("Erro ao buscar ingressos (Status: " + resposta.status + ")");
     }
 
     const dados = await resposta.json();
@@ -21,7 +22,7 @@ async function carregarIngressos() {
   } catch (erro) {
     console.error("Erro ao integrar com backend:", erro);
     document.getElementById("container").innerHTML = `
-      <p style="color:red; font-size:20px">Nenhum ingresso encontrado.</p>
+      <p style="color:red; font-size:20px">Nenhum ingresso encontrado ou erro na autenticação.</p>
     `;
   }
 }
@@ -31,13 +32,25 @@ async function carregarIngressos() {
 function renderizarIngressos(ingressos) {
   const container = document.getElementById("container");
   container.innerHTML = "";
+  
+  if (!ingressos || ingressos.length === 0) {
+      container.innerHTML = `<p style="font-size:20px">Nenhum ingresso encontrado.</p>`;
+      return;
+  }
 
   ingressos.forEach(evento => {
     const card = document.createElement("div");
     card.classList.add("evento-card");
 
     const img = document.createElement("img");
-    img.src = evento.bannerEvent;
+    
+    // [CORREÇÃO 2]: Usar a string Base64 diretamente (pois já tem o prefixo)
+    if (evento.BannerEvent) {
+      img.src = evento.BannerEvent; 
+    } else {
+      // Fallback para caso a imagem esteja nula no banco
+      img.src = "../assets/img/banner-padrao.png"; // Um placeholder
+    }
     img.alt = "Imagem do Evento";
     img.classList.add("evento-img");
 
@@ -46,7 +59,7 @@ function renderizarIngressos(ingressos) {
 
     const nome = document.createElement("span");
     nome.classList.add("evento-nome");
-    nome.textContent = evento.nomeEvent;
+    nome.textContent = evento.NomeEvent;
 
     const data = document.createElement("span");
     data.classList.add("evento-data");
@@ -66,9 +79,10 @@ function renderizarIngressos(ingressos) {
     btn.classList.add("download-btn");
     btn.textContent = "Baixar PDF";
     btn.addEventListener("click", () => gerarPDF({
-      titulo: evento.nomeEvent,
+      titulo: evento.NomeEvent,
       data: dataFormatada,
-      imagem: evento.bannerEvent
+      // Passa a string Base64 (que já tem o prefixo) para o PDF
+      imagem: img.src 
     }));
 
     card.appendChild(img);
@@ -79,8 +93,12 @@ function renderizarIngressos(ingressos) {
 }
 
 
-//-------------------------------------- GERAR PDF (seu código original) --------------------------------------
-async function gerarPDF(evento) {
+//-------------------------------------- GERAR PDF --------------------------------------
+// [CORREÇÃO 3]: A função agora é síncrona e usa a imagem Base64 diretamente
+function gerarPDF(evento) {
+  // A função 'carregarImagemBase64' foi removida pois era a fonte do erro.
+  // Usamos 'evento.imagem' (que já é 'data:image/jpeg;base64,...') diretamente.
+  
   const { jsPDF } = window.jspdf;
 
   const pdf = new jsPDF({
@@ -91,12 +109,10 @@ async function gerarPDF(evento) {
 
   const largura = pdf.internal.pageSize.getWidth();
   const altura = pdf.internal.pageSize.getHeight();
-
   const azulMarinho = "#0a1a3b";
 
   pdf.setFillColor("#ffffff");
   pdf.rect(0, 0, largura, altura, "F");
-
   pdf.setFillColor(azulMarinho);
   pdf.rect(0, 0, largura, 90, "F");
 
@@ -109,8 +125,12 @@ async function gerarPDF(evento) {
   pdf.setLineWidth(4);
   pdf.roundedRect(30, 110, largura - 60, altura - 180, 20, 20);
 
-  const imgBase64 = await carregarImagemBase64(evento.imagem);
-  pdf.addImage(imgBase64, "JPEG", 50, 140, 350, 220);
+  try {
+    pdf.addImage(evento.imagem, "JPEG", 50, 140, 350, 220);
+  } catch (e) {
+    console.error("Erro ao adicionar imagem ao PDF:", e);
+    // Se a imagem falhar (ex: string corrompida), o PDF ainda é gerado
+  }
 
   pdf.setTextColor("#000000");
   pdf.setFont("helvetica", "bold");
@@ -139,22 +159,8 @@ async function gerarPDF(evento) {
 }
 
 
-//-------------------------------------- BASE64 --------------------------------------
-function carregarImagemBase64(url) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0);
-      resolve(canvas.toDataURL("image/jpeg"));
-    };
-    img.src = url;
-  });
-}
+//-------------------------------------- [REMOVIDO] --------------------------------------
+// A função 'carregarImagemBase64(url)' foi removida.
 
 
 //-------------------------------------- EXECUTAR AO CARREGAR --------------------------------------
