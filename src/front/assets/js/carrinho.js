@@ -6,13 +6,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btnFinalizar = document.querySelector(".btn-finalize-purchase");
     if (btnFinalizar) {
-        btnFinalizar.addEventListener("click", finalizarCompra);
+        btnFinalizar.addEventListener("click", finalizarCompra); // <- Corrigido
     }
     
-    // Botão de continuar comprando volta para a home ou lista de eventos
     const btnContinuar = document.querySelector(".btn-continue-shopping");
     if (btnContinuar) {
-        btnContinuar.addEventListener("click", () => window.location.href = 'index.html');
+        btnContinuar.addEventListener("click", () => window.location.href = '../index.html');
     }
 });
 
@@ -27,6 +26,12 @@ function renderizarCarrinho() {
     if (carrinho.length === 0) {
         container.innerHTML = '<div class="alert alert-info">Seu carrinho está vazio.</div>';
         if (subtotalEl) subtotalEl.textContent = 'R$ 0,00';
+        
+        // Desabilita o botão se o carrinho estiver vazio
+        const btnFinalizar = document.querySelector(".btn-finalize-purchase");
+        if (btnFinalizar) {
+            btnFinalizar.disabled = true;
+        }
         return;
     }
 
@@ -82,7 +87,7 @@ function alterarQuantidade(e, delta) {
     let carrinho = JSON.parse(sessionStorage.getItem('carrinho')) || [];
     
     carrinho[index].quantidade += delta;
-    if (carrinho[index].quantidade < 1) carrinho[index].quantidade = 1; // Mínimo de 1
+    if (carrinho[index].quantidade < 1) carrinho[index].quantidade = 1;
     
     sessionStorage.setItem('carrinho', JSON.stringify(carrinho));
     renderizarCarrinho();
@@ -101,70 +106,32 @@ function removerItem(e) {
 }
 
 async function finalizarCompra() {
+    // 1. Verifica se o carrinho não está vazio
     const carrinho = JSON.parse(sessionStorage.getItem('carrinho')) || [];
     if (carrinho.length === 0) {
-        alert("Carrinho vazio.");
+        alert("Seu carrinho está vazio.");
         return;
     }
 
+    // 2. Verifica se o usuário está logado
     const token = sessionStorage.getItem('auth-token');
     if (!token) {
-        alert("Faça login para finalizar a compra.");
-        window.location.href = 'login.html';
+        alert("Você precisa fazer login para continuar a compra.");
+        // Salva o carrinho e redireciona para o login
+        window.location.href = 'login.html'; 
         return;
     }
 
-    // Monta o payload exatamente como RealizarCompraDTO espera
-    let totalCompra = 0;
-    const itemsCompra = carrinho.map(item => {
-        totalCompra += item.valorUnitario * item.quantidade;
-        return {
-            idIngresso: item.idIngresso,
-            quantidadeSolicitada: item.quantidade,
-            valorUni: item.valorUnitario
-        };
-    });
-
-    const payload = {
-        itemsCompra: itemsCompra,
-        totalCompra: totalCompra
-    };
-
-    const btnFinalizar = document.querySelector(".btn-finalize-purchase");
-    btnFinalizar.disabled = true;
-    btnFinalizar.textContent = "Processando...";
-
-    try {
-        const response = await fetch(`${API_URL}/carrinho/comprar`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify(payload)
-        });
-
-        if (response.ok) {
-            alert("Compra realizada com sucesso! Aproveite seu evento.");
-            sessionStorage.removeItem('carrinho');
-            window.location.href = 'index.html'; // Ou meus-ingressos.html
-        } else {
-            const erroTxt = await response.text();
-            alert(`Erro ao finalizar: ${erroTxt}`);
-        }
-    } catch (error) {
-        console.error(error);
-        alert("Erro de conexão com o servidor.");
-    } finally {
-        btnFinalizar.disabled = false;
-        btnFinalizar.textContent = "Finalizar Compra";
-    }
+    // 3. Se estiver tudo certo, redireciona para a tela de confirmação
+    window.location.href = 'confirmarDadosCompra.html';
 }
+// ----------------- [ FIM DA MODIFICAÇÃO ] -----------------
+
 
 // Reaproveitando a mesma função de verificação de login
 async function verificarEstadoLogin() {
     const token = sessionStorage.getItem('auth-token');
-    const userNavContainer = document.getElementById('user');
+    const userNavContainer = document.querySelector('.login-area');
     if (!userNavContainer) return;
 
     if (token) {
@@ -174,14 +141,21 @@ async function verificarEstadoLogin() {
             });
             if (response.ok) {
                 const usuario = await response.json();
-                const botaoUser = document.getElementById('botao-user');
-                if (botaoUser) botaoUser.textContent = usuario.nomeCompleto.split(' ').slice(0, 2).join(' ');
-                userNavContainer.style.display = 'block';
+                // Atualiza a 'login-area' para mostrar o nome do usuário
+                userNavContainer.innerHTML = `
+                    <h1>${usuario.nomeCompleto.split(' ')[0]}</h1>
+                    <i class="fa-solid fa-circle-user"></i>
+                    `;
                 return;
             }
         } catch (e) {}
     }
+    // Se não houver token ou falhar, mantém o link de Login
     sessionStorage.removeItem('auth-token');
-    userNavContainer.innerHTML = '<a href="login.html" class="btn" style="width:100%;height:100%;border-radius:16px;line-height:1.5;">Login</a>';
-    userNavContainer.style.display = 'block';
+    userNavContainer.innerHTML = `
+        <h1><a href="login.html" style="text-decoration:none; color:inherit;">Login</a></h1>
+        <a href="login.html" style="text-decoration:none; color:inherit;">
+            <i class="fa-solid fa-circle-user"></i>
+        </a>
+    `;
 }
