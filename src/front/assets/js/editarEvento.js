@@ -161,15 +161,7 @@ function manipularArquivos(files) {
             const reader = new FileReader();
             reader.onload = function (e) {
                 const base64StringComPrefixo = e.target.result; 
-                
-                // ==========================================================
-                //  INÍCIO DA CORREÇÃO 1: Salvar o Data URI completo
-                // ==========================================================
-                bannerEventBase64 = base64StringComPrefixo; // Salva a string completa (ex: "data:image/png;base64,...")
-                // ==========================================================
-                //  FIM DA CORREÇÃO 1
-                // ==========================================================
-
+                bannerEventBase64 = base64StringComPrefixo; 
                 mostrarBanner(base64StringComPrefixo); 
             };
             reader.readAsDataURL(file);
@@ -194,26 +186,49 @@ function configurarUpdateImagem(rowUpload, inputUpload) {
     });
 }
 
-// === 4. Funções de Criação dos Ingressos ===
+// === 4. Funções de Criação e Edição dos Ingressos ===
+
+/**
+ * MODIFICADO: Adiciona o card do ingresso na tela (APENAS ícone de editar Bootstrap)
+ */
 function adicionarCardIngressoNaTela(ingresso) {
     const sectionIngressos = $('.ingressos-evento');
     const cardIngresso = $('<div>').addClass('card mb-3 col-7');
     cardIngresso.data('ingresso-id', ingresso.idIngr || ingresso.tempId); 
     
-    const cardBody = $('<div>').addClass('card-body row justify-content-between align-items-start');
-    const cardContent = $('<div>').addClass('d-flex flex-row col-11 justify-content-between');
+    const cardBody = $('<div>').addClass('card-body row justify-content-between align-items-center'); // Alinhado ao centro para melhor visual
     
-    const titulo = $('<h5>').addClass('card-title').text(ingresso.nomeIngr);
-    const quantidade = $('<h5>').addClass('card-text').text(`Quantidade: ${ingresso.quantDisponivel}`);
+    const cardContent = $('<div>').addClass('d-flex flex-row col-10 justify-content-between');
+    
+    const titulo = $('<h5>').addClass('card-title mb-0').text(ingresso.nomeIngr); // mb-0 para alinhar
+    const quantidade = $('<h5>').addClass('card-text mb-0').text(`Quantidade: ${ingresso.quantDisponivel}`);
     
     const valorFormatado = VMasker.toMoney(ingresso.valorIngr * 100, {
          unit: 'R$', decimal: ',', delimeter: '.'
     });
-    const valor = $('<h5>').addClass('card-text').text(`Valor: ${valorFormatado}`);
+    const valor = $('<h5>').addClass('card-text mb-0').text(`Valor: ${valorFormatado}`);
 
     cardContent.append(titulo, quantidade, valor);
 
-    const deleteButton = $('<button>').addClass('btn-close justify-self-end').attr('type', 'button').attr('aria-label', 'Close');
+    // --- Início da MODIFICAÇÃO (APENAS o Botão de Editar) ---
+    const buttonContainer = $('<div>').addClass('col-2 d-flex justify-content-end align-items-center');
+
+    // Ícone de Editar: AGORA É BI-PENCIL-SQUARE do Bootstrap
+    const editButton = $('<button>')
+        .addClass('btn btn-link btn-sm p-0 me-3') // 'me-3' para mais espaço entre os botões
+        .html('<i class="bi bi-pencil-square fs-5"></i>') // Ícone do Bootstrap Icons, tamanho fs-5
+        .css('text-decoration', 'none')
+        .attr('type', 'button')
+        .attr('aria-label', 'Editar');
+
+    editButton.on('click', function() {
+        const idParaEditar = $(this).closest('.card').data('ingresso-id');
+        abrirModalParaEditar(idParaEditar);
+    });
+    // --- Fim da MODIFICAÇÃO (APENAS o Botão de Editar) ---
+
+    // Botão de Deletar: PERMANECE COMO O BTN-CLOSE ORIGINAL DO BOOTSTRAP
+    const deleteButton = $('<button>').addClass('btn-close').attr('type', 'button').attr('aria-label', 'Close');
     
     deleteButton.on('click', function () {
         const idParaDeletar = $(this).closest('.card').data('ingresso-id');
@@ -226,7 +241,8 @@ function adicionarCardIngressoNaTela(ingresso) {
         console.log("Ingressos restantes:", ingressosArray);
     });
 
-    cardBody.append(cardContent, deleteButton);
+    buttonContainer.append(editButton, deleteButton);
+    cardBody.append(cardContent, buttonContainer); 
     cardIngresso.append(cardBody);
 
     const botaoAdicionar = sectionIngressos.find('button.btn-primary').parent().parent();
@@ -234,7 +250,98 @@ function adicionarCardIngressoNaTela(ingresso) {
 }
 
 
-function criarNovoIngresso() {
+/**
+ * NOVO: Prepara o modal para criar um novo ingresso.
+ * Limpa o formulário e ajusta o botão "Salvar".
+ */
+function configurarModalParaCriar() {
+    // 1. Limpar o formulário
+    $('#formIngresso')[0].reset();
+    $('#valorTotalIngresso').val('R$ 0,00');
+
+    // 2. Mudar Título e Botão
+    $('#modalIngressoLabel').text('Criar Ingresso');
+    const $saveBtn = $('#btnSalvarIngressoModal');
+    $saveBtn.text('Criar Ingresso');
+
+    // 3. Limpar qualquer ID de edição anterior
+    $('#modalIngresso').removeData('editing-id');
+}
+
+/**
+ * NOVO: Abre o modal para editar um ingresso existente.
+ * Preenche o formulário com os dados do ingresso.
+ */
+function abrirModalParaEditar(id) {
+    // 1. Encontrar o ingresso no array
+    const ingresso = ingressosArray.find(ing => ing.idIngr == id || ing.tempId == id);
+    if (!ingresso) {
+        console.error("Ingresso não encontrado para edição:", id);
+        return;
+    }
+
+    // 2. Mudar Título e Botão
+    $('#modalIngressoLabel').text('Editar Ingresso');
+    const $saveBtn = $('#btnSalvarIngressoModal');
+    $saveBtn.text('Salvar Alterações');
+    
+    // 3. Armazenar o ID que estamos editando
+    $('#modalIngresso').data('editing-id', id);
+
+    // 4. Preencher o formulário
+    $('#NomeIngresso').val(ingresso.nomeIngr);
+    $('#quantidadeIngresso').val(ingresso.quantDisponivel);
+    
+    const valorFormatado = VMasker.toMoney(ingresso.valorIngr * 100, {
+         unit: 'R$', decimal: ',', delimeter: '.'
+    });
+    // Dispara o 'change' para atualizar o campo "Total do Ingresso"
+    $('#valorIngresso').val(valorFormatado).trigger('change'); 
+
+    if (ingresso.inicioIngresso) {
+        const [data, hora] = ingresso.inicioIngresso.split('T');
+        $('#formIngresso input[placeholder="Data Inicio"]').val(data);
+        $('#formIngresso input[placeholder="Horário Inicio"]').val(hora ? hora.substring(0, 5) : '');
+    }
+    if (ingresso.fimIngresso) {
+        const [data, hora] = ingresso.fimIngresso.split('T');
+        $('#formIngresso input[placeholder="Data Fim"]').val(data);
+        $('#formIngresso input[placeholder="Horário Fim"]').val(hora ? hora.substring(0, 5) : '');
+    }
+
+    // 5. Abrir o modal (Bootstrap)
+    const modal = new bootstrap.Modal(document.getElementById('modalIngresso'));
+    modal.show();
+}
+
+/**
+ * NOVO: Atualiza o card na tela após a edição.
+ */
+function atualizarCardIngressoNaTela(id, ingressoData) {
+    // Encontra o card pelo data attribute
+    const $card = $(`.card[data-ingresso-id="${id}"]`);
+    if ($card.length) {
+        $card.find('.card-title').text(ingressoData.nomeIngr);
+        
+        const $textElements = $card.find('.card-text');
+        $($textElements[0]).text(`Quantidade: ${ingressoData.quantDisponivel}`);
+        
+        const valorFormatado = VMasker.toMoney(ingressoData.valorIngr * 100, {
+             unit: 'R$', decimal: ',', delimeter: '.'
+        });
+        $($textElements[1]).text(`Valor: ${valorFormatado}`);
+        
+        console.log("Card na tela atualizado.");
+    }
+}
+
+/**
+ * CORRIGIDO: Handler principal para salvar (cria ou edita)
+ */
+function handleSalvarIngresso() {
+    const id = $('#modalIngresso').data('editing-id');
+    
+    // 1. Coletar dados do formulário
     const tituloIngresso = $('#NomeIngresso').val().trim();
     const quantidadeIngresso = $('#quantidadeIngresso').val().trim();
     const valorIngresso = $('#valorIngresso').val().trim();
@@ -243,34 +350,77 @@ function criarNovoIngresso() {
     const dataFimVenda = $('#formIngresso input[placeholder="Data Fim"]').val();
     const horarioFimVenda = $('#formIngresso input[placeholder="Horário Fim"]').val();
 
-    const inicioIngresso = (dataInicioVenda && horarioInicioVenda) ? `${dataInicioVenda}T${horarioInicioVenda}` : null;
-    const fimIngresso = (dataFimVenda && horarioFimVenda) ? `${dataFimVenda}T${horarioFimVenda}` : null;
-
-    if (!tituloIngresso || !quantidadeIngresso || !valorIngresso || !dataInicioVenda || !horarioInicioVenda || !dataFimVenda || !horarioFimVenda) {
+    // Validações
+    if (!tituloIngresso || !quantidadeIngresso || !valorIngresso || 
+        !dataInicioVenda || !horarioInicioVenda || !dataFimVenda || !horarioFimVenda) {
         alert('Por favor, preencha todos os campos do ingresso.');
         return;
     }
-
-    const valorNumerico = parseFloat(valorIngresso.replace('R$', '').replace('.', '').replace(',', '.'));
     
-    const ingressoDTO = {
-        tempId: Date.now(), 
-        idIngr: null,       
-        nomeIngr: tituloIngresso,
-        quantDisponivel: parseInt(quantidadeIngresso),
-        valorIngr: valorNumerico,
-        inicioIngresso: inicioIngresso,
-        fimIngresso: fimIngresso
-    };
+    const valorNumerico = parseFloat(valorIngresso.replace('R$', '').replace(/\./g, '').replace(',', '.'));
 
-    ingressosArray.push(ingressoDTO);
-    adicionarCardIngressoNaTela(ingressoDTO);
+    if (isNaN(valorNumerico)) {
+        alert('Por favor, insira um valor válido para o ingresso.');
+        return;
+    }
 
-    $('#modalIngresso').modal('hide');
-    $('#formIngresso')[0].reset();
-    $('#valorTotalIngresso').val('R$ 0,00');
+    const inicioIngresso = `${dataInicioVenda}T${horarioInicioVenda}:00`;
+    const fimIngresso = `${dataFimVenda}T${horarioFimVenda}:00`;
+
+    if (id) {
+        // === MODO EDIÇÃO ===
+        const index = ingressosArray.findIndex(ing => 
+            ing.idIngr == id || ing.tempId == id
+        );
+        
+        if (index > -1) {
+            // Atualiza o objeto no array
+            ingressosArray[index] = {
+                ...ingressosArray[index],
+                nomeIngr: tituloIngresso,
+                quantDisponivel: parseInt(quantidadeIngresso),
+                valorIngr: valorNumerico,
+                inicioIngresso: inicioIngresso,
+                fimIngresso: fimIngresso
+            };
+            
+            // Atualiza o card na tela
+            atualizarCardIngressoNaTela(id, ingressosArray[index]);
+            console.log("Ingresso editado:", ingressosArray[index]);
+        }
+    } else {
+        // === MODO CRIAÇÃO ===
+        const ingressoDTO = {
+            tempId: Date.now(), 
+            idIngr: null,       
+            nomeIngr: tituloIngresso,
+            quantDisponivel: parseInt(quantidadeIngresso),
+            valorIngr: valorNumerico,
+            inicioIngresso: inicioIngresso,
+            fimIngresso: fimIngresso
+        };
+
+        ingressosArray.push(ingressoDTO);
+        adicionarCardIngressoNaTela(ingressoDTO);
+        console.log("Novo ingresso criado:", ingressoDTO);
+    }
+    
+    // Fechar modal e limpar
+    const modal = bootstrap.Modal.getInstance(document.getElementById('modalIngresso'));
+    modal.hide();
+    limparModalIngresso();
 }
 
+/**
+ * NOVO: Função para limpar o modal
+ */
+function limparModalIngresso() {
+    $('#formIngresso')[0].reset();
+    $('#valorTotalIngresso').val('R$ 0,00');
+    $('#modalIngresso').removeData('editing-id');
+    $('#modalIngressoLabel').text('Criar Ingresso');
+    $('#btnSalvarIngressoModal').text('Criar Ingresso');
+}
 
 // === 5. Funções de Construção da Página (HTML Dinâmico) ===
 function formatarSecaoLocalEvento() {
@@ -438,6 +588,9 @@ function formatarSecaoDataEvento() {
     return section;
 }
 
+/**
+ * MODIFICADO: Adiciona ID ao botão de salvar e remove o click handler
+ */
 function formatarModalIngresso() {
     const modal = $('<div>').addClass('modal fade').attr({
         'id': 'modalIngresso', 'tabindex': '-1',
@@ -508,7 +661,15 @@ function formatarModalIngresso() {
         valorTotalIngresso.val(`R$ ${valorTotal.toFixed(2).replace('.', ',').replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')}`);
     });
     const closeBtnFooter = $('<button>').addClass('btn btn-secondary').attr('data-bs-dismiss', 'modal').text('Cancelar');
-    const saveBtnFooter = $('<button>').addClass('btn btn-primary').attr('type', 'button').text('Criar ingresso').on('click', criarNovoIngresso);
+    
+    // --- Mudança aqui ---
+    const saveBtnFooter = $('<button>')
+        .addClass('btn btn-primary')
+        .attr('id', 'btnSalvarIngressoModal') // ID Novo
+        .attr('type', 'button')
+        .text('Criar ingresso'); 
+    // --- Fim da Mudança ---
+
     modalHeader.append(modalTitle, closeBtnHeader);
     modalFooter.append(closeBtnFooter, saveBtnFooter);
     modalContent.append(modalHeader, modalBody, modalFooter);
@@ -517,6 +678,9 @@ function formatarModalIngresso() {
     return modal;
 }
 
+/**
+ * MODIFICADO: Adiciona click handler para preparar o modal para criação
+ */
 function formatarSecaoIngressos() {
     let section = $('<div>').addClass('ingressos-evento');
     let titulo = $('<h2>').text('5. Ingressos');
@@ -529,6 +693,11 @@ function formatarSecaoIngressos() {
             'data-bs-target': '#modalIngresso'
         })
         .html('<i class="fa-solid fa-plus"></i> Adicionar Ingresso');
+    
+    // --- Mudança aqui ---
+    button.on('click', configurarModalParaCriar);
+    // --- Fim da Mudança ---
+        
     col.append(button);
     row.append(col);
     section.append(titulo, row);
@@ -579,21 +748,11 @@ function preencherFormulario(evento) {
         $('#dropdown-genero').data('valor-real', evento.generoEvento);
     }
     
-    // ==========================================================
-    //  INÍCIO DA CORREÇÃO 2: Lidar com o Data URI completo
-    // ==========================================================
     if (evento.bannerEvent && evento.bannerEvent.length > 100) { 
-        // O evento.bannerEvent já é a URL completa (ex: data:image/png;base64,...)
         let imageUrl = evento.bannerEvent;
-        
-        // Salva o string completo para o caso do usuário não alterar a imagem
         bannerEventBase64 = imageUrl; 
-        
         mostrarBanner(imageUrl); 
     }
-    // ==========================================================
-    //  FIM DA CORREÇÃO 2
-    // ==========================================================
 
     if (evento.descricaoEvent) {
         quill.root.innerHTML = evento.descricaoEvent;
@@ -789,6 +948,10 @@ async function iniciarPaginaEditar() {
     }
 }
 
+// === CONFIGURAÇÃO FINAL DO EVENT LISTENER ===
 $(document).ready(function () {
     iniciarPaginaEditar();
+    
+    // Configurar o event listener do botão salvar UMA ÚNICA VEZ
+    $('#btnSalvarIngressoModal').off('click').on('click', handleSalvarIngresso);
 });
