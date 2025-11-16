@@ -1,78 +1,135 @@
+//-------------------------------------- LISTA DE EVENTOS (EXEMPLO) --------------------------------------
+const eventos = [
+  {
+    titulo: "Projeto X Night Market",
+    data: "Terça-Feira • 12/11/2026",
+    imagem: "../assets/img/Santa-Sexta.png"
+  }
+];
 
-const evento = {
-  titulo: "Projeto X Night Market",
-  data: "Terça-Feira 12/11/2026",
-  imagem: "../assets/img/Santa-Sexta.png"
-};
 
-
+//-------------------------------------- RENDERIZAR CARDS NA TELA --------------------------------------
 const container = document.getElementById("container");
+container.innerHTML = ""; // limpa antes
 
-const card = document.createElement("div");
-card.classList.add("evento-card");
+eventos.forEach(evento => {
+  const card = document.createElement("div");
+  card.classList.add("evento-card");
 
-const img = document.createElement("img");
-img.src = evento.imagem;
-img.alt = "Capa do Evento";
-img.classList.add("evento-img");
+  const img = document.createElement("img");
+  img.src = evento.imagem;
+  img.alt = "Imagem do Evento";
+  img.classList.add("evento-img");
 
-const infoDiv = document.createElement("div");
-infoDiv.classList.add("evento-info");
+  const infoDiv = document.createElement("div");
+  infoDiv.classList.add("evento-info");
 
-const nome = document.createElement("span");
-nome.classList.add("evento-nome");
-nome.textContent = evento.titulo;
+  const nome = document.createElement("span");
+  nome.classList.add("evento-nome");
+  nome.textContent = evento.titulo;
 
-const data = document.createElement("span");
-data.classList.add("evento-data");
-data.textContent = evento.data;
+  const data = document.createElement("span");
+  data.classList.add("evento-data");
+  data.textContent = evento.data;
 
-infoDiv.appendChild(nome);
-infoDiv.appendChild(data);
+  infoDiv.appendChild(nome);
+  infoDiv.appendChild(data);
 
+  const btn = document.createElement("button");
+  btn.classList.add("download-btn");
+  btn.textContent = "Baixar PDF";
 
-const btn = document.createElement("button");
-btn.classList.add("download-btn");
+  btn.addEventListener("click", () => gerarPDF(evento));
 
-const icon = document.createElement("img");
-icon.src = "../assets/img/iconePDF.png";
-icon.alt = "Baixar PDF";
-icon.style.width = "24px";  
-icon.style.height = "24px";
-
-btn.appendChild(icon);
-
-btn.addEventListener("click", async () => {
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
-
-  
-  doc.setFontSize(18);
-  doc.text(evento.titulo, 10, 20);
-
-  
-  doc.setFontSize(12);
-  doc.text(evento.data, 10, 30);
-
-  
-  const imgData = await carregarImagemBase64(evento.imagem);
-  doc.addImage(imgData, "JPEG", 10, 40, 80, 80);
-
-  doc.save("evento.pdf");
+  card.appendChild(img);
+  card.appendChild(infoDiv);
+  card.appendChild(btn);
+  container.appendChild(card);
 });
 
 
-card.appendChild(img);
-card.appendChild(infoDiv);
-card.appendChild(btn);
-container.appendChild(card);
+//-------------------------------------- GERAR PDF ELEGANTE --------------------------------------
+async function gerarPDF(evento) {
+  const { jsPDF } = window.jspdf;
+
+  const pdf = new jsPDF({
+    orientation: "landscape",
+    unit: "pt",
+    format: "a4"
+  });
+
+  const largura = pdf.internal.pageSize.getWidth();
+  const altura = pdf.internal.pageSize.getHeight();
+
+  const azulMarinho = "#0a1a3b";
 
 
+  //------------------------ Fundo ------------------------
+  pdf.setFillColor("#ffffff");
+  pdf.rect(0, 0, largura, altura, "F");
+
+
+  //------------------------ Cabeçalho ------------------------
+  pdf.setFillColor(azulMarinho);
+  pdf.rect(0, 0, largura, 90, "F");
+
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(30);
+  pdf.setTextColor("#ffffff");
+  pdf.text("INGRESSO OFICIAL – EVENZA", 40, 55);
+
+
+  //------------------------ Moldura estilo ingresso ------------------------
+  pdf.setDrawColor(azulMarinho);
+  pdf.setLineWidth(4);
+  pdf.roundedRect(30, 110, largura - 60, altura - 180, 20, 20);
+
+
+  //------------------------ Imagem do Evento (esquerda) ------------------------
+  const imgBase64 = await carregarImagemBase64(evento.imagem);
+  pdf.addImage(imgBase64, "JPEG", 50, 140, 350, 220);
+
+
+  //------------------------ Informações (direita) ------------------------
+  pdf.setTextColor("#000000");
+
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(26);
+  pdf.text("Informações do Evento", 430, 160);
+
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(18);
+
+  pdf.text(`Evento: ${evento.titulo}`, 430, 210);
+  pdf.text(`Data: ${evento.data}`, 430, 240);
+  pdf.text("Ingresso Individual", 430, 270);
+
+
+  //------------------------ Rodapé ------------------------
+  pdf.setFillColor(azulMarinho);
+  pdf.rect(0, altura - 70, largura, 70, "F");
+
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(16);
+  pdf.setTextColor("#ffffff");
+  pdf.text("Tenha um excelente evento!", 40, altura - 40);
+
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(12);
+  pdf.text("© 2025 Evenza - Todos os direitos reservados.", 40, altura - 20);
+
+
+  //------------------------ Salvar ------------------------
+  pdf.save(`Ingresso_${evento.titulo}.pdf`);
+}
+
+
+
+//-------------------------------------- CARREGAR IMAGEM EM BASE64 --------------------------------------
 function carregarImagemBase64(url) {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.src = url;
     img.onload = () => {
       const canvas = document.createElement("canvas");
       canvas.width = img.width;
@@ -81,6 +138,6 @@ function carregarImagemBase64(url) {
       ctx.drawImage(img, 0, 0);
       resolve(canvas.toDataURL("image/jpeg"));
     };
-    img.onerror = reject;
+    img.src = url;
   });
 }
