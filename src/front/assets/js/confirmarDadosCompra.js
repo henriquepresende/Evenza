@@ -8,13 +8,79 @@ function copiarPix() {
     const texto = $('#pixKey').val();
     const botao = $('.copy-btn');
 
-    navigator.clipboard.writeText(texto).then(() => {
-        botao.html('<i class="fa-solid fa-check"></i>').css('color', '#28a745');
-        setTimeout(() => {
-            botao.html('<i class="fa-regular fa-copy"></i>').css('color', '');
-        }, 2000);
-    });
+    const tempInput = $('<input>').val(texto).appendTo('body').select();
+    document.execCommand('copy');
+    tempInput.remove();
+
+    botao.html('<i class="fa-solid fa-check"></i>').css('color', '#28a745');
+    setTimeout(() => {
+        botao.html('<i class="fa-regular fa-copy"></i>').css('color', '');
+    }, 2000);
 }
+
+//-------------------------------------- Finalizar Compra: Integração com Spring Boot (PUT) --------------------------------------
+async function finalizarCompraPIX() {
+    const carrinho = JSON.parse(sessionStorage.getItem("carrinho")) || [];
+    const userToken = sessionStorage.getItem('userToken'); 
+
+    if (carrinho.length === 0) {
+        alert("Erro: Carrinho vazio.");
+        return;
+    }
+    if (!userToken) {
+        alert("Erro de autenticação: Token de usuário ausente.");
+        return;
+    }
+
+    let totalGeral = 0;
+    const itemsParaBackend = carrinho.map(item => {
+        const valorUni = Number(item.valorUnitario || 0);
+        const quantidade = Number(item.quantidade || 0);
+        totalGeral += valorUni * quantidade;
+
+        return {
+            idIngresso: Number(item.idTipoIngresso), 
+            quantidadeSolicitada: quantidade,
+            valorUni: valorUni 
+        };
+    });
+
+    const realizarCompraDTO = {
+        itemsCompra: itemsParaBackend,
+        totalCompra: totalGeral.toFixed(2) 
+    };
+
+    const endpointUrl = `http://localhost:8080/carrinho/comprar`;
+
+    try {
+        const response = await fetch(endpointUrl, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + userToken 
+            },
+            body: JSON.stringify(realizarCompraDTO)
+        });
+
+        const responseText = await response.text(); 
+
+        if (response.ok) {
+            alert(responseText); 
+            sessionStorage.removeItem("carrinho");
+            $('#modalConfirmarCompra').modal('hide'); 
+            window.location.href = `pagina-de-sucesso.html`; 
+
+        } else {
+            alert(`Falha na Compra: ${responseText}`);
+            $('#modalConfirmarCompra').modal('hide'); 
+        }
+    } catch (error) {
+        console.error("Erro de comunicação/rede:", error);
+        alert("Erro de comunicação com o servidor. Verifique a conexão.");
+        $('#modalConfirmarCompra').modal('hide');
+    }
+}
+
 
 //-------------------------------------- Modal PIX --------------------------------------
 function formatarModalConfirmarCompra() {
@@ -58,8 +124,12 @@ function formatarModalConfirmarCompra() {
     const modalFooter = $('<div>').addClass('modal-footer').append(
         $('<button>')
             .addClass('btn btn-secondary mx-auto compra')
-            .attr('data-bs-dismiss', 'modal')
+            .attr({
+                type: 'button',
+                'data-bs-dismiss': 'modal'
+            })
             .text('Confirmar Compra')
+            .on('click', finalizarCompraPIX) 
     );
 
     modalContent.append(modalHeader, modalBody, modalFooter);
@@ -126,16 +196,8 @@ function formatarBotaoPagamento() {
 async function carregarConteudoMain() {
     const main = $('#main-content');
     if (!main.length) return;
-
-    // A LÓGICA DE BUSCA DO USUÁRIO FOI MANTIDA (usando localStorage como no seu original)
-    const usuarioId = sessionlStorage.getItem("usuarioId");
-
-    // ---------- [INÍCIO DA MODIFICAÇÃO] ----------
-    
-    // MUDANÇA 1: Trocado 'localStorage' por 'sessionStorage' (conforme seu pedido)
-    // A requisição do idEvento foi removida, pois não é mais necessária
-    const carrinho = JSON.parse(sessionStorage.getItem("carrinho")) || []; 
-    // const idEvento = new URLSearchParams(window.location.search).get("id"); // <-- REMOVIDO
+    const usuarioId = sessionStorage.getItem("usuarioId");
+    const carrinho = JSON.parse(sessionStorage.getItem("carrinho")) || [];
 
     if (!usuarioId) {
         alert("Usuário não autenticado!");
@@ -143,16 +205,8 @@ async function carregarConteudoMain() {
     }
 
     try {
-        // A requisição do usuário foi mantida, conforme o arquivo original
         const resUser = await fetch(`http://localhost:8080/usuarios/${usuarioId}`);
         const usuario = await resUser.json();
-
-        // MUDANÇA 2: Requisição do Evento REMOVIDA
-        // const resEvento = await fetch(`http://localhost:8080/eventos/${idEvento}`);
-        // const evento = await resEvento.json();
-
-        // MUDANÇA 3: Lógica de cálculo do total alterada para usar o sessionStorage
-        // (Seguindo o padrão do 'carrinho.js' onde o item tem 'valorUnitario')
         let total = 0;
         carrinho.forEach(item => {
             const valor = Number(item.valorUnitario || 0);
