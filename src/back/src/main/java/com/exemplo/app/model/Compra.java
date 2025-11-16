@@ -24,15 +24,14 @@ public class Compra {
     private Integer idCompra;
 
     @NotNull
-    @ManyToOne
-    @JoinColumn(name = "usuario_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", referencedColumnName = "codigoUsuario", nullable = false)
     private Usuario usuario;
 
     @NotNull
     private BigDecimal valorTotCompra;
 
     @NotNull
-    @FutureOrPresent
     @Column(columnDefinition = "DATETIME")
     private LocalDateTime dataCompra;
 

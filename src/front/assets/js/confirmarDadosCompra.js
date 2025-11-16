@@ -1,5 +1,6 @@
 //-------------------------------------- Máscaras --------------------------------------
 function configurarTodasAsMascaras() {
+    // VMasker não é nativo, mas mantive sua chamada
     VMasker($('.cpf-input')).maskPattern('999.999.999-99');
 }
 
@@ -8,26 +9,29 @@ function copiarPix() {
     const texto = $('#pixKey').val();
     const botao = $('.copy-btn');
 
-    const tempInput = $('<input>').val(texto).appendTo('body').select();
-    document.execCommand('copy');
-    tempInput.remove();
-
-    botao.html('<i class="fa-solid fa-check"></i>').css('color', '#28a745');
-    setTimeout(() => {
-        botao.html('<i class="fa-regular fa-copy"></i>').css('color', '');
-    }, 2000);
+    // Usando a API mais moderna de Clipboard
+    navigator.clipboard.writeText(texto).then(() => {
+        botao.html('<i class="fa-solid fa-check"></i>').css('color', '#28a745');
+        setTimeout(() => {
+            botao.html('<i class="fa-regular fa-copy"></i>').css('color', '');
+        }, 2000);
+    }).catch(err => {
+        console.error('Falha ao copiar:', err);
+    });
 }
 
 //-------------------------------------- Finalizar Compra: Integração com Spring Boot (PUT) --------------------------------------
 async function finalizarCompraPIX() {
     const carrinho = JSON.parse(sessionStorage.getItem("carrinho")) || [];
-    const userToken = sessionStorage.getItem('userToken'); 
+    
+    // [MODIFICAÇÃO 1: Padronização do nome do token]
+    const token = sessionStorage.getItem('auth-token'); // Estava 'userToken'
 
     if (carrinho.length === 0) {
         alert("Erro: Carrinho vazio.");
         return;
     }
-    if (!userToken) {
+    if (!token) {
         alert("Erro de autenticação: Token de usuário ausente.");
         return;
     }
@@ -38,8 +42,9 @@ async function finalizarCompraPIX() {
         const quantidade = Number(item.quantidade || 0);
         totalGeral += valorUni * quantidade;
 
+        // Ajuste no nome do campo (idIngresso) para bater com o carrinho.js
         return {
-            idIngresso: Number(item.idTipoIngresso), 
+            idIngresso: Number(item.idIngresso), 
             quantidadeSolicitada: quantidade,
             valorUni: valorUni 
         };
@@ -47,7 +52,7 @@ async function finalizarCompraPIX() {
 
     const realizarCompraDTO = {
         itemsCompra: itemsParaBackend,
-        totalCompra: totalGeral.toFixed(2) 
+        totalCompra: totalGeral 
     };
 
     const endpointUrl = `http://localhost:8080/carrinho/comprar`;
@@ -57,7 +62,7 @@ async function finalizarCompraPIX() {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + userToken 
+                'Authorization': 'Bearer ' + token // Usando a variável 'token'
             },
             body: JSON.stringify(realizarCompraDTO)
         });
@@ -68,7 +73,8 @@ async function finalizarCompraPIX() {
             alert(responseText); 
             sessionStorage.removeItem("carrinho");
             $('#modalConfirmarCompra').modal('hide'); 
-            window.location.href = `pagina-de-sucesso.html`; 
+            // Sugestão: redirecionar para 'meus-ingressos.html'
+            window.location.href = `meusIngressos.html`; 
 
         } else {
             alert(`Falha na Compra: ${responseText}`);
@@ -125,8 +131,8 @@ function formatarModalConfirmarCompra() {
         $('<button>')
             .addClass('btn btn-secondary mx-auto compra')
             .attr({
-                type: 'button',
-                'data-bs-dismiss': 'modal'
+                type: 'button'
+                // Removido 'data-bs-dismiss' para o modal não fechar se o fetch falhar
             })
             .text('Confirmar Compra')
             .on('click', finalizarCompraPIX) 
@@ -147,7 +153,8 @@ function formatarInput(id, labelText, value = "") {
         type: 'text',
         class: 'form-control',
         id: id,
-        value: value
+        value: value,
+        disabled: true // Desabilita os campos, pois são apenas de confirmação
     });
 
     if (id === 'CPF') input.addClass('cpf-input');
@@ -162,6 +169,8 @@ function formatarSecaoValores(total) {
             $('<h3>').text('Total dos Ingressos:'),
             $('<p>').text(`R$ ${total.toFixed(2)}`)
         )
+        // OBS: A taxa de serviço de R$ 5,00 do screenshot não está sendo calculada aqui.
+        // Se necessário, o cálculo do 'total' em carregarConteudoMain deve ser ajustado.
     );
 }
 
@@ -170,7 +179,8 @@ function formatarSecaoInformacoes(usuario) {
     let container = $('<div>').attr('id', 'container-evento');
 
     container.append(
-        formatarInput('nome', 'Nome', usuario.nome),
+        // [MODIFICAÇÃO 2: Ajuste para o DTO (nomeCompleto)]
+        formatarInput('nome', 'Nome', usuario.nomeCompleto), // Estava usuario.nome
         formatarInput('email', 'E-Mail', usuario.email),
         formatarInput('CPF', 'CPF', usuario.cpf)
     );
@@ -196,25 +206,50 @@ function formatarBotaoPagamento() {
 async function carregarConteudoMain() {
     const main = $('#main-content');
     if (!main.length) return;
-    const usuarioId = sessionStorage.getItem("usuarioId");
+
+    // [MODIFICAÇÃO 3: Lógica de busca de usuário corrigida]
+    
+    // 1. Busca o TOKEN (como o login.js salva)
+    const token = sessionStorage.getItem("auth-token");
+    
+    // 2. Busca o CARRINHO (lógica mantida)
     const carrinho = JSON.parse(sessionStorage.getItem("carrinho")) || [];
 
-    if (!usuarioId) {
-        alert("Usuário não autenticado!");
+    if (!token) {
+        alert("Sessão expirada. Faça login para continuar.");
+        window.location.href = 'login.html'; // Redireciona para login
+        return;
+    }
+    
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio.");
+        window.location.href = 'carrinho.html'; // Redireciona para o carrinho
         return;
     }
 
     try {
-        const resUser = await fetch(`http://localhost:8080/usuarios/${usuarioId}`);
-        const usuario = await resUser.json();
+        // 3. Usa o TOKEN e o endpoint /usuarios/me (como no UsuarioController.java)
+        const resUser = await fetch(`http://localhost:8080/usuarios/me`, {
+            method: 'GET',
+            headers: {
+                'Authorization': 'Bearer ' + token
+            }
+        });
+
+        if (!resUser.ok) {
+            throw new Error("Não foi possível carregar os dados do usuário. Faça login novamente.");
+        }
+        
+        const usuario = await resUser.json(); // Este é o UsuarioResponseDTO
+
+        // 4. Calcula o total (lógica mantida, pois estava correta)
         let total = 0;
         carrinho.forEach(item => {
             const valor = Number(item.valorUnitario || 0);
             const quant = Number(item.quantidade || 0);
             total += valor * quant;
         });
-
-        // ---------- [FIM DA MODIFICAÇÃO] ----------
+        // ---------------- [FIM DAS MODIFICAÇÕES] ----------------
 
         // Montagem da página (idêntica ao original)
         main.empty();
@@ -223,7 +258,7 @@ async function carregarConteudoMain() {
         container.append(
             $('<h1>').addClass('text-center').text('Confirmar Dados'),
             formatarSecaoValores(total), // Esta função agora recebe o 'total' calculado
-            formatarSecaoInformacoes(usuario),
+            formatarSecaoInformacoes(usuario), // Recebe o DTO do usuário
             formatarBotaoPagamento()
         );
 
@@ -234,7 +269,10 @@ async function carregarConteudoMain() {
 
     } catch (error) {
         console.error(error);
-        alert("Erro ao carregar informações.");
+        alert(error.message || "Erro ao carregar informações.");
+        if (error.message.includes("usuário")) {
+            window.location.href = 'login.html';
+        }
     }
 }
 
