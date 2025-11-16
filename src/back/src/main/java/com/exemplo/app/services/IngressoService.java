@@ -6,6 +6,7 @@ import com.exemplo.app.model.Compra;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.ItemCompra;
 import com.exemplo.app.model.Usuario;
+import com.exemplo.app.model.enums.StatusEventoADM;
 import com.exemplo.app.model.enums.StatusIngresso;
 import com.exemplo.app.repositories.CompraRepository;
 import com.exemplo.app.repositories.IngressoRepository;
@@ -61,16 +62,19 @@ public class IngressoService {
         for (Compra compra : comprasUsuario){
             List<ItemCompra> itens = compra.getItens();
             for (ItemCompra itemCompra : itens){
-                IngressosCardDTO ingressosCardDTO = new IngressosCardDTO(
-                        itemCompra.getIngresso().getEvento().getNomeEvent(),
-                        itemCompra.getIngresso().getEvento().getBannerEvent(),
-                        itemCompra.getIngresso().getNomeIngr(),
-                        itemCompra.getValorItem(),
-                        itemCompra.getQuantItem(),
-                        itemCompra.getIngresso().getEvento().getInicioEvento(),
-                        itemCompra.getIngresso().getEvento().getEndereco()
-                );
-                ingressosUsuario.add(ingressosCardDTO);
+                if (itemCompra.getIngresso().getEvento().getStatusADM() == StatusEventoADM.ATIVO
+                        || itemCompra.getIngresso().getEvento().getStatusADM() == StatusEventoADM.EM_ANDAMENTO){
+                    IngressosCardDTO ingressosCardDTO = new IngressosCardDTO(
+                            itemCompra.getIngresso().getEvento().getNomeEvent(),
+                            itemCompra.getIngresso().getEvento().getBannerEvent(),
+                            itemCompra.getIngresso().getNomeIngr(),
+                            itemCompra.getValorItem(),
+                            itemCompra.getQuantItem(),
+                            itemCompra.getIngresso().getEvento().getInicioEvento(),
+                            itemCompra.getIngresso().getEvento().getEndereco()
+                    );
+                    ingressosUsuario.add(ingressosCardDTO);
+                }
             }
         }
 
