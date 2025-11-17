@@ -128,6 +128,16 @@ public class EventoController {
         return ResponseEntity.ok(eventoMapaDTOList);
     }
 
+    @GetMapping("/ao-vivo")
+    public ResponseEntity<?> buscarEventosAoVivo(){
+        try{
+            List<EventoCardDTO> eventosAoVivo = eventoService.buscarListaIngressosAoVivo();
+            return ResponseEntity.ok(eventosAoVivo);
+        } catch (RuntimeException e){
+          return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
     @DeleteMapping("/meus-eventos/{id}")
     public ResponseEntity<?> deletarEvento(
             @PathVariable Integer id,

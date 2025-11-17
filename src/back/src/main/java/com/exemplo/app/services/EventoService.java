@@ -148,32 +148,7 @@ public class EventoService {
     public List<EventoCardDTO> listarTodosEventos(){
         List<Evento> eventos = eventoRepository.findAll();
 
-        return eventos.stream()
-                .map(evento -> {
-
-                    // Lógica do Preço: Pega o menor valor de ingresso. Se for 0 ou não tiver, é 'gratis'.
-                    BigDecimal minPrice = evento.getListaIngressos().stream()
-                            .map(Ingressos::getValorIngr)
-                            .min(Comparator.naturalOrder())
-                            .orElse(BigDecimal.ZERO);
-
-                    String preco = (minPrice.compareTo(BigDecimal.ZERO) > 0) ? "pago" : "gratis";
-
-                    String categoria = evento.getGeneroEvent().name().toLowerCase();
-
-                    return new EventoCardDTO(
-                            evento.getIdEvent(),
-                            evento.getNomeEvent(),
-                            evento.getInicioEvento(),
-                            evento.getNomeLocalEvent(),
-                            evento.getBannerEvent(),
-                            evento.getEndereco().getCidade(),
-                            evento.getEndereco().getUf(),
-                            categoria,
-                            preco
-                    );
-                })
-                .collect(Collectors.toList());
+        return settarEventoCardDTO(eventos);
     }
 
      public List<MeusEventosCardDTO> listarMeusEventos(Usuario usuarioLogado){
@@ -268,6 +243,15 @@ public class EventoService {
 
     }
 
+    @Transactional
+    public List<EventoCardDTO> buscarListaIngressosAoVivo(){
+        List<Evento> eventosAoVivo = eventoRepository.findAllByStatusADM(StatusEventoADM.EM_ANDAMENTO);
+
+        if (eventosAoVivo.isEmpty())
+            throw new RuntimeException("Nenhum evento ao vivo encontrado");
+
+        return settarEventoCardDTO(eventosAoVivo);
+    }
     //------------------------------------------- REQUISIÇÃO DELETE --------------------------------------------
     @Transactional
     public void deletarEvento(Integer idEvento, Usuario usuarioLogado) {
@@ -318,6 +302,34 @@ public class EventoService {
         evento.setFimEvento(dto.fimEvento());
         evento.setStatusADM(StatusEventoADM.ATIVO);
         evento.setUsuario(usuarioLogado);
+    }
+
+    private List<EventoCardDTO> settarEventoCardDTO(List<Evento> eventos){
+        return eventos.stream()
+                .map(evento -> {
+
+                    BigDecimal minPrice = evento.getListaIngressos().stream()
+                            .map(Ingressos::getValorIngr)
+                            .min(Comparator.naturalOrder())
+                            .orElse(BigDecimal.ZERO);
+
+                    String preco = (minPrice.compareTo(BigDecimal.ZERO) > 0) ? "pago" : "gratis";
+
+                    String categoria = evento.getGeneroEvent().name().toLowerCase();
+
+                    return new EventoCardDTO(
+                            evento.getIdEvent(),
+                            evento.getNomeEvent(),
+                            evento.getInicioEvento(),
+                            evento.getNomeLocalEvent(),
+                            evento.getBannerEvent(),
+                            evento.getEndereco().getCidade(),
+                            evento.getEndereco().getUf(),
+                            categoria,
+                            preco
+                    );
+                })
+                .collect(Collectors.toList());
     }
 
     private void registrarVisualizacao(Evento evento) {
