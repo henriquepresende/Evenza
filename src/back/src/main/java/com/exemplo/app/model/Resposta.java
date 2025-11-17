@@ -31,7 +31,7 @@ public class Resposta {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idResp;
+    private Integer idResp;
 
     @NotNull
     @ManyToOne

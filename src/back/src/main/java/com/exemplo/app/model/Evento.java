@@ -94,6 +94,10 @@ public class Evento {
 
     private int quantidadeDeViews;
 
+    @OneToOne
+    @JoinColumn(name = "id_chat", unique = true)
+    private ChatEvento chatEvento;
+
     public void adicionarVisualizacao(){
         quantidadeDeViews+=1;
     }

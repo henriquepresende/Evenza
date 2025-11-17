@@ -42,6 +42,7 @@ public class EventoService {
     private final EventoRepository eventoRepository;
     private final VisualizacaoDiariaRepository visualizacaoDiariaRepository;
     private final IngressoRepository ingressoRepository;
+    private final ChatService chatService;
 
     // -------------------------------------------- REQUISIÇÃO POST ------------------------------------------------------------
     @Transactional
@@ -285,6 +286,7 @@ public class EventoService {
         LocalDateTime agora = LocalDateTime.now();
 
         List<Evento> paraIniciar = eventoRepository.findAllByStatusADMAndInicioEventoBefore(StatusEventoADM.ATIVO,agora);
+        chatService.abrirChat(paraIniciar);
         for (Evento evento : paraIniciar){
             evento.setStatusADM(StatusEventoADM.EM_ANDAMENTO);
             eventoRepository.save(evento);

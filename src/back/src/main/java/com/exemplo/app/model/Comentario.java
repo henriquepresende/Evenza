@@ -36,7 +36,7 @@ public class Comentario {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idComment;
+    private Integer idComment;
 
     @NotNull
     @ManyToOne
