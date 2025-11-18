@@ -94,7 +94,7 @@ public class Evento {
 
     private int quantidadeDeViews;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "id_chat", unique = true)
     private ChatEvento chatEvento;
 

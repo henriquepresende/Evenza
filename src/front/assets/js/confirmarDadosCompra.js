@@ -250,8 +250,6 @@ async function carregarConteudoMain() {
 
     } catch (error) {
         console.error(error);
-        alert("Erro ao carregar informações.");
-        window.location.href = "login.html";
     }
 }
 

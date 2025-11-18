@@ -51,7 +51,7 @@ public class UsuarioController {
     public ResponseEntity<?> alterarDadosUsuario (@AuthenticationPrincipal Usuario usuarioLogado, @RequestBody UsuarioUpdateDTO dto){
         try {
             Usuario usuarioAtualizado = usuarioService.alterarDadosUsuario(usuarioLogado,dto);
-            return new ResponseEntity<>(usuarioAtualizado, HttpStatus.OK);
+            return ResponseEntity.ok("Usuario atualizado com sucesso");
         } catch (IllegalArgumentException e){
             return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
         }

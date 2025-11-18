@@ -38,9 +38,9 @@ public class ChatEvento {
 
     @NotNull
     @OneToOne
-    @JoinColumn(name = "chat_id", unique = true)
+    @JoinColumn(name = "evento_id", unique = true)
     private Evento evento;
 
-    @OneToMany(mappedBy = "chat_evento", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @OneToMany(mappedBy = "chat", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<Comentario> comentariosChat = new ArrayList<>();
 }
