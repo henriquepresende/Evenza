@@ -141,7 +141,7 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | Copiar e colar chave | Tranferir um codigo para area de transferencia  | (default/cancel/  ) |
 | Confirmar Compra     |  Conclusão Atividade Realizar Pagamento  |                   |
 
-*Atividade Fazer Download*
+*Atividade Visualizar Qrcode*
 
 ![BPMN Compra/Venda Ingressos](images/PrototipoDownloadIngresso.png)
 
@@ -149,15 +149,11 @@ _* *Tabela* - campo formado por uma matriz de valores_
 | ---             | ---              | ---            | ---               |
 | [QR code     ] | [Imagem ]  |                |                   |
 | Horario           | ´[Area de texto]              | ---            | ---               |
-| Nome Do Evento | Area de texto  |                |                   |
-| Data do Evento   |        Data           |                |                   |
-| Localização do Evento   |        Caixa de Texto           |                |                   |
 
 | Comandos            | Destino                                                    | Tipo             |
 | ------------------------------ | ---------------------------------------------------------- | ---------------- |
-| Enviar por e-mail         | Aciona processo de envio do ingresso por e-mail cadastrado | default          |
-| Baixar ingresso (PDF)      | Faz download do ingresso em formato PDF                    | default          |
-| Voltar para Minhas Compras | Redireciona para a página “Minhas Compras”                 | cancel/navegação |
+| Voltar para tela inicial     | Redireciona para página inicial do site | default          |
+| Ir para Minhas Compras | Redireciona para a página “Minhas Compras”                 | cancel/navegação |
 
 
 *Visualizar Meus Ingressos*

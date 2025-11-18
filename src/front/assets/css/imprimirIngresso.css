@@ -30,40 +30,6 @@
     max-width: 200px;
 }
 
-.dados-evento,
-.acoes-ingresso {
-    width: 100%;
-    text-align: left;
-    margin-bottom: 15px;
-}
-
-
-.dados-evento p,
-.acoes-ingresso p {
-    font-family: "Montserrat";
-    font-weight: 400;
-    font-size: 1em;
-    color: black; 
-    margin: 6px 0;
-    display: flex;
-    align-items: center;
-}
-
-
-.dados-evento p strong {
-    font-weight: 600;
-    font-size: 1.1em;
-    color: black;
-    margin-right: 5px;
-}
-
-
-.acoes-ingresso p i,
-.dados-evento p i {
-    margin-right: 8px;
-}
-
-
 .link-voltar {
     font-family: "Montserrat";
     font-weight: 600;
@@ -74,5 +40,13 @@
 
 .link-voltar:hover {
     color: #09508f;
-    text-decoration: underline;
+}
+
+.ou p{
+    font-family: "Montserrat";
+    font-weight: 600;
+    font-size: 1em;
+    color: #1F4061;
+    text-decoration: none;
+    margin: 0;
 }
