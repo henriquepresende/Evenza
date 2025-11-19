@@ -252,6 +252,20 @@ public class EventoService {
 
         return settarEventoCardDTO(eventosAoVivo);
     }
+
+    @Transactional
+    public List<EventoCardDTO> buscarEventosHoje(){
+        LocalDate hoje = LocalDate.now();
+        LocalDateTime inicioDia = hoje.atStartOfDay();
+        LocalDateTime fimDia = hoje.atTime(java.time.LocalTime.MAX);
+
+        List<Evento> eventosHoje = eventoRepository.findAllByInicioEventoBetween(inicioDia, fimDia);
+
+        if (eventosHoje.isEmpty()) {
+            throw new RuntimeException("Nenhum evento se inicia hoje");
+        }
+        return settarEventoCardDTO(eventosHoje);
+    }
     //------------------------------------------- REQUISIÇÃO DELETE --------------------------------------------
     @Transactional
     public void deletarEvento(Integer idEvento, Usuario usuarioLogado) {
@@ -326,7 +340,8 @@ public class EventoService {
                             evento.getEndereco().getCidade(),
                             evento.getEndereco().getUf(),
                             categoria,
-                            preco
+                            preco,
+                            evento.getStatusADM()
                     );
                 })
                 .collect(Collectors.toList());

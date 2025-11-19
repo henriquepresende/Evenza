@@ -134,7 +134,17 @@ public class EventoController {
             List<EventoCardDTO> eventosAoVivo = eventoService.buscarListaIngressosAoVivo();
             return ResponseEntity.ok(eventosAoVivo);
         } catch (RuntimeException e){
-          return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/hoje")
+    public ResponseEntity<?> buscarEventoHoje(){
+        try {
+            List<EventoCardDTO> eventosHoje = eventoService.buscarEventosHoje();
+            return ResponseEntity.ok(eventosHoje);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
