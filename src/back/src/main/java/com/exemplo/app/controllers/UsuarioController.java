@@ -1,11 +1,10 @@
 package com.exemplo.app.controllers;
 
 // --- Imports existentes ---
-import com.exemplo.app.dto.AlterarSenhaDTO;
-import com.exemplo.app.dto.FotoPerfilRequestDTO;
-import com.exemplo.app.dto.UsuarioUpdateDTO;
+import com.exemplo.app.dto.usuarioDTOs.AlterarSenhaDTO;
+import com.exemplo.app.dto.usuarioDTOs.FotoPerfilRequestDTO;
+import com.exemplo.app.dto.usuarioDTOs.UsuarioUpdateDTO;
 import com.exemplo.app.model.Usuario;
-import com.exemplo.app.repositories.UsuarioRepository;
 import com.exemplo.app.services.UsuarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -13,7 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 // --- Novos Imports ---
-import com.exemplo.app.dto.UsuarioResponseDTO;
+import com.exemplo.app.dto.usuarioDTOs.UsuarioResponseDTO;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 @RestController

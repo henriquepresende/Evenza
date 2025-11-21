@@ -1,13 +1,13 @@
 package com.exemplo.app.controllers;
 
-import com.exemplo.app.dto.EventoCardDTO;
-import com.exemplo.app.dto.EventoMapaDTO;
-import com.exemplo.app.dto.EventoRegisterDTO;
-import com.exemplo.app.dto.EventoResponseDTO;
-import com.exemplo.app.dto.EventoSumarioDTO;
-import com.exemplo.app.dto.MeusEventosCardDTO;
-import com.exemplo.app.dto.VendaCronologicaDTO;
-import com.exemplo.app.dto.VisualizacaoDiariaEventoDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoCardDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoMapaDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoRegisterDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoResponseDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoSumarioDTO;
+import com.exemplo.app.dto.eventoDTOs.MeusEventosCardDTO;
+import com.exemplo.app.dto.eventoDTOs.VendaCronologicaDTO;
+import com.exemplo.app.dto.eventoDTOs.VisualizacaoDiariaEventoDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.services.EventoService;
@@ -25,7 +25,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 

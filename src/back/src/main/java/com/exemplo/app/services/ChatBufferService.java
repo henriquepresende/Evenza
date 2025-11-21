@@ -1,6 +1,6 @@
 package com.exemplo.app.services;
 
-import com.exemplo.app.dto.MensagemChatDTO;
+import com.exemplo.app.dto.chatDTOs.MensagemChatDTO;
 import com.exemplo.app.model.ChatEvento;
 import com.exemplo.app.model.Comentario;
 import com.exemplo.app.model.Resposta;

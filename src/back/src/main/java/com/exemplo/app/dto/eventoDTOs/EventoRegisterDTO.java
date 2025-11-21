@@ -1,9 +1,9 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.eventoDTOs;
 
+import com.exemplo.app.dto.compraEingressoDTOS.IngressoDTO;
 import com.exemplo.app.model.Endereco;
 import com.exemplo.app.model.enums.GeneroEvento;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 

@@ -1,7 +1,7 @@
 package com.exemplo.app.services;
 
-import com.exemplo.app.dto.ItemCompraDTO;
-import com.exemplo.app.dto.RealizarCompraDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.ItemCompraDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.RealizarCompraDTO;
 import com.exemplo.app.model.Compra;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.ItemCompra;

@@ -1,4 +1,4 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.eventoDTOs;
 
 import java.math.BigDecimal;
 

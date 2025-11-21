@@ -1,6 +1,4 @@
-package com.exemplo.app.dto;
-
-import java.math.BigDecimal;
+package com.exemplo.app.dto.compraEingressoDTOS;
 
 public record ItemCompraDTO(
         Integer idIngresso,

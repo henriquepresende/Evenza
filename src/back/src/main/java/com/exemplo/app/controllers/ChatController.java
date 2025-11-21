@@ -1,6 +1,6 @@
 package com.exemplo.app.controllers;
 
-import com.exemplo.app.dto.MensagemChatDTO;
+import com.exemplo.app.dto.chatDTOs.MensagemChatDTO;
 import com.exemplo.app.services.ChatBufferService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.handler.annotation.DestinationVariable;

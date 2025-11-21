@@ -1,6 +1,6 @@
 package com.exemplo.app.repositories;
 
-import com.exemplo.app.dto.VendaCronologicaDTO;
+import com.exemplo.app.dto.eventoDTOs.VendaCronologicaDTO;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.enums.StatusIngresso;
 import org.springframework.data.jpa.repository.JpaRepository;

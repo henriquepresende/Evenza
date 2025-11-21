@@ -1,4 +1,4 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.chatDTOs;
 
 public record MensagemChatDTO(
         Integer idEvento,

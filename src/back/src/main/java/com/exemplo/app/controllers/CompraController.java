@@ -1,6 +1,6 @@
 package com.exemplo.app.controllers;
 
-import com.exemplo.app.dto.RealizarCompraDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.RealizarCompraDTO;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.services.CompraService;
 import jakarta.validation.Valid;

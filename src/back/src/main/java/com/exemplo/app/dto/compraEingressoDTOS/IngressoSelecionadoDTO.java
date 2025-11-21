@@ -1,4 +1,4 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.compraEingressoDTOS;
 
 public record IngressoSelecionadoDTO(
         Integer idIngresso,
