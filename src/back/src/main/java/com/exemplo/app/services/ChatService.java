@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -18,12 +19,10 @@ public class ChatService {
 
     public void abrirChat(List<Evento> eventosAoVivo){
         for (Evento evento : eventosAoVivo){
-            ChatEvento novoChat = new ChatEvento();
-            novoChat.setEvento(evento);
-            evento.setChatEvento(novoChat);
-
-            chatRepository.save(novoChat);
-            eventoRepository.save(evento);
+            ChatEvento chat = chatRepository.findByEvento_IdEvent(evento.getIdEvent()).orElse(new ChatEvento());
+            chat.setEvento(evento);
+            evento.setChatEvento(chat);
+            chatRepository.save(chat);
         }
     }
 
