@@ -16,7 +16,7 @@ public interface IngressoRepository extends JpaRepository<Ingressos, Integer> {
     List<Ingressos> findAllByStatusIngressoAndQuantDisponivel(StatusIngresso statusIngresso, int quant);
 
     @Query("""
-    SELECT NEW com.exemplo.app.dto.VendaCronologicaDTO(
+    SELECT NEW com.exemplo.app.dto.eventoDTOs.VendaCronologicaDTO(
         CAST(c.dataCompra AS java.time.LocalDate),
         SUM(ic.quantItem)
     )
