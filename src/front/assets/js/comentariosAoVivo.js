@@ -16,31 +16,42 @@ let comentarioParaExcluirId = null;
 let comentarioParaEditarId = null;
 
 // =================================================================
-// 1. INICIALIZAÇÃO E INTEGRAÇÃO
+// 1. INICIALIZAÇÃO
 // =================================================================
 $(document).ready(async function () {
     
-    // 1. Busca quem é o usuário logado
-    await carregarUsuarioLogado();
+    // 1. Verifica Login (Atualiza Header e define usuarioLogado)
+    await verificarEstadoLogin();
 
-    // 2. Busca os dados do evento (Foto, Título)
+    // 2. Busca dados do evento
     carregarDadosCabecalhoEvento();
 
-    // 3. Monta a estrutura da página
+    // 3. Se necessário, monta estrutura básica
     if ($('#main-content').length) {
-        // Limpa e recria a estrutura básica
-        carregarPaginaComentariosAoVivo(); 
+        // Se já tem o HTML estático, ok. Senão, recria.
+        if ($('#chat').length === 0) {
+             carregarPaginaComentariosAoVivo();
+        }
         $('body').append(formatarModalExcluirComentario());
     }
 
-    // 4. Se logado, carrega o chat e conecta
+    // 4. Lógica de Exibição do Chat
     if (usuarioLogado) {
-        await carregarHistoricoChat();
-        conectarWebSocket();
+        // LOGADO: Pode escrever
+        $('#area-input-comentario').show();
+        $('#aviso-login').hide();
     } else {
-        // Se não estiver logado, avisa ou redireciona
-        // alert("Faça login para participar do chat!");
+        // DESLOGADO: Somente leitura
+        $('#area-input-comentario').hide(); // Esconde o input
+        $('#aviso-login').show(); // Mostra "Faça login para comentar"
     }
+
+    // 5. Carrega o chat (funciona para todos)
+    // Carrega histórico
+    await carregarHistoricoChat(); 
+    // Conecta no WebSocket (para ler em tempo real)
+    conectarWebSocket();
+
 
     // Eventos de clique
     $('#container-comentarios').on('click', '#cancelar-resposta', function () {
@@ -50,32 +61,87 @@ $(document).ready(async function () {
     $('#modalExcluirComentario').on('click', '.excluir', function () {
         excluirComentario(comentarioParaExcluirId);
     });
+
+    // Logout
+    const logoutButton = document.getElementById('logout-button');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            sessionStorage.clear();
+            window.location.href = '../index.html'; // Volta pra home
+        });
+    }
 });
 
-// --- FUNÇÕES DE REDE (BACKEND) ---
+// =================================================================
+// 2. FUNÇÕES DE USUÁRIO E HEADER (NOVA)
+// =================================================================
 
-async function carregarUsuarioLogado() {
+async function verificarEstadoLogin() {
     const token = sessionStorage.getItem('auth-token');
-    if (!token) return;
+    const userNavContainer = document.getElementById('user'); 
 
-    try {
-        const response = await fetch(`${API_URL}/usuarios/me`, {
-            headers: { 'Authorization': `Bearer ${token}` }
-        });
-        if (response.ok) {
-            usuarioLogado = await response.json();
+    if (!userNavContainer) return; 
+
+    if (token) {
+        // --- TENTA BUSCAR USUÁRIO ---
+        try {
+            const response = await fetch(`${API_URL}/usuarios/me`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            if (response.ok) {
+                usuarioLogado = await response.json(); 
+                
+                // Atualiza o nome no Header
+                const botaoUser = document.getElementById('botao-user');
+                if (botaoUser) {
+                    const nomeCompleto = usuarioLogado.nomeCompleto;
+                    const partesNome = nomeCompleto.split(' ');
+                    const nomeExibicao = partesNome.slice(0, 2).join(' ');
+                    botaoUser.textContent = nomeExibicao;
+                }
+                userNavContainer.style.display = 'block'; 
+            } else {
+                throw new Error('Token inválido');
+            }
+
+        } catch (error) {
+            console.error("Erro ao buscar usuário, tratando como deslogado:", error);
+            sessionStorage.clear();
+            usuarioLogado = null;
+            mostrarBotaoLogin(userNavContainer);
         }
-    } catch (error) {
-        console.error("Erro ao carregar usuário:", error);
+    } else {
+        // --- ESTADO DESLOGADO ---
+        usuarioLogado = null;
+        mostrarBotaoLogin(userNavContainer);
     }
 }
+
+function mostrarBotaoLogin(container) {
+    container.innerHTML = ''; 
+    const loginLink = document.createElement('a');
+    loginLink.href = '../pages/login.html';
+    loginLink.textContent = 'Login';
+    loginLink.className = 'btn'; 
+    loginLink.style.width = '100%';
+    loginLink.style.height = '100%';
+    loginLink.style.borderRadius = '16px'; 
+    loginLink.style.lineHeight = '1.5'; 
+    container.appendChild(loginLink);
+    container.style.display = 'block'; 
+}
+
+// =================================================================
+// 3. FUNÇÕES DO CHAT (Backend)
+// =================================================================
 
 async function carregarDadosCabecalhoEvento() {
     try {
         const response = await fetch(`${API_URL}/eventos/${eventoIdAtual}`);
         if (response.ok) {
             const evento = await response.json();
-            // Atualiza visualmente os dados que o carregarDetalhesEvento criou
             $('#informacoes-evento h3').text(evento.nomeEvent);
             $('#informacoes-evento h5').text(evento.nomeLocalEvent);
             if(evento.bannerEvent) {
@@ -89,20 +155,24 @@ async function carregarDadosCabecalhoEvento() {
 }
 
 async function carregarHistoricoChat() {
+    // Se não tem token, o fetch pode falhar se o endpoint exigir auth.
+    // Mas como liberamos no SecurityConfig, deve funcionar.
+    // Passamos o token se existir, para garantir.
+    const headers = {};
     const token = sessionStorage.getItem('auth-token');
+    if(token) headers['Authorization'] = `Bearer ${token}`;
+
     try {
-        // Endpoint do EventoController
         const response = await fetch(`${API_URL}/eventos/${eventoIdAtual}/chat/historico`, {
-            headers: { 'Authorization': `Bearer ${token}` }
+            headers: headers
         });
         
         if (response.ok) {
             const historico = await response.json();
             const divChat = $('#chat');
-            divChat.empty(); // Garante que está vazio antes de encher
+            divChat.empty();
 
             historico.forEach(chatDto => {
-                // Comentário Principal
                 const msgData = {
                     id: chatDto.idComentario,
                     userId: chatDto.idUsuario,
@@ -113,7 +183,6 @@ async function carregarHistoricoChat() {
                 const divComentario = formatarComentario(msgData);
                 divChat.append(divComentario);
 
-                // Respostas
                 if(chatDto.respostas && chatDto.respostas.length > 0) {
                     let containerRespostas = $('<details>').addClass('container-respostas');
                     let summaryElement = $('<summary>').text(`Ver ${chatDto.respostas.length} respostas`);
@@ -155,8 +224,12 @@ function conectarWebSocket() {
 }
 
 function enviarMensagemViaSocket(texto, idComentarioPai = null) {
-    if (!stompClient || !usuarioLogado) {
-        alert("Erro: Não conectado ou não logado.");
+    if (!stompClient) {
+        alert("Erro de conexão.");
+        return;
+    }
+    if (!usuarioLogado) {
+        alert("Você precisa estar logado.");
         return;
     }
 
@@ -172,7 +245,6 @@ function enviarMensagemViaSocket(texto, idComentarioPai = null) {
     stompClient.send(`/app/chat/${eventoIdAtual}/enviar`, {}, JSON.stringify(mensagemDTO));
 }
 
-// Função que recebe a mensagem do Socket e coloca na tela
 function exibirMensagemRecebida(msg) {
     if (msg.idComentarioPai) {
         // É RESPOSTA
@@ -196,7 +268,7 @@ function exibirMensagemRecebida(msg) {
     } else {
         // É COMENTÁRIO NOVO
         const msgData = {
-            id: Date.now(), // ID temporário até recarregar
+            id: Date.now(), 
             userId: msg.idUsuario,
             nome: msg.nomeUsuario,
             tempo: 'agora',
@@ -209,7 +281,7 @@ function exibirMensagemRecebida(msg) {
 }
 
 // =================================================================
-// 2. FUNÇÕES VISUAIS (DO SEU ARQUIVO ORIGINAL)
+// 4. FUNÇÕES VISUAIS E UTILITÁRIOS
 // =================================================================
 
 function selecionarComentarioParaEdicao(e) {
@@ -275,6 +347,9 @@ function formatarResposta(nome, tempo, mensagem) {
 }
 
 function selecionarComentarioResposta(e) {
+    // Se não estiver logado, não deixa responder
+    if (!usuarioLogado) return;
+
     e.preventDefault();
     $('#label-resposta').remove();
     const comentarioDiv = $(this).closest('.comentario');
@@ -304,7 +379,6 @@ function enviarNovoComentario(e) {
         e.preventDefault();
 
         if (comentarioParaEditarId !== null) {
-            // A edição é local por enquanto
             const comentarioDiv = $(`[data-id='${comentarioParaEditarId}']`);
             comentarioDiv.find('> p').text(comentarioNovo);
             comentarioParaEditarId = null;
@@ -316,47 +390,18 @@ function enviarNovoComentario(e) {
         const labelResposta = $('#label-resposta');
 
         if (labelResposta.length) {
-            // ENVIA RESPOSTA
             const paiID = labelResposta.attr('data-pai-id');
             enviarMensagemViaSocket(comentarioNovo, paiID);
             labelResposta.remove();
         } else {
-            // ENVIA COMENTÁRIO
             enviarMensagemViaSocket(comentarioNovo, null);
         }
         inputEnviarComentario.val("");
     }
 }
 
-function formatarInformacoesEvento() {
-    let divInformacoes = $('<div>').attr('id', 'informacoes-evento');
-    let h3Titulo = $('<h3>').text('Carregando...'); // Placeholder
-    let h5Local = $('<h5>').text('...');
-
-    let divStatus = $('<div>').attr('id', 'status');
-    let divStatusIcone = $('<div>').attr('id', 'status-icone').css({
-        'background-color': 'green',
-        'border-radius': '50%',
-        'width': '12px',
-        'height': '12px'
-    });
-    let pStatusTempo = $('<p>').text('Ao Vivo');
-    divStatus.append(divStatusIcone, pStatusTempo);
-    divInformacoes.append(h3Titulo, h5Local, divStatus);
-    return divInformacoes;
-}
-
-function carregarDetalhesEvento() {
-    let divContainerSuperior = $('<div>').addClass('container-superior');
-    // Placeholder image
-    let imgEvento = $('<img>').attr('src', '../assets/img/dominguinho.jpg').attr('alt', '');
-    let divInformacoes = formatarInformacoesEvento();
-    divContainerSuperior.append(imgEvento, divInformacoes);
-    return divContainerSuperior;
-}
-
 function formatarComentario(comentarioData) {
-    // Usa usuarioLogado real
+    // Usa usuarioLogado real para decidir se mostra opções de edição
     let isUsuarioLogado = usuarioLogado && comentarioData.userId === usuarioLogado.codigoUsuario;
     let classeComentario = isUsuarioLogado ? 'comentario-usuario' : 'comentario-geral';
     let nomeAutor = isUsuarioLogado ? 'Você' : comentarioData.nome;
@@ -399,9 +444,15 @@ function formatarComentario(comentarioData) {
 
     let pMensagem = $('<p>').text(comentarioData.mensagem);
     let aResponder = $('<a>').attr('href', '#').text('Responder');
-    aResponder.on('click', function (e) {
-        selecionarComentarioResposta.call(this, e);
-    });
+    
+    // Só permite clicar em "Responder" se estiver logado
+    if (usuarioLogado) {
+        aResponder.on('click', function (e) {
+            selecionarComentarioResposta.call(this, e);
+        });
+    } else {
+        aResponder.hide(); // Esconde o botão responder se não estiver logado
+    }
 
     divComentario.append(divHeader, pMensagem, aResponder,);
     return divComentario;
@@ -424,7 +475,6 @@ function formatarInputComentario() {
 
     let spanIcone = $('<span>').addClass('input-group-text').css('cursor', 'pointer').html('<i class="fa-solid fa-paper-plane"></i>');
     spanIcone.on('click', function (e) {
-        // Simula Enter
         let event = jQuery.Event("click");
         enviarNovoComentario(event);
     })
@@ -434,10 +484,10 @@ function formatarInputComentario() {
     return divRow;
 }
 
+// (Mantive para compatibilidade, mas o HTML já vem pronto ou vazio)
 function carregarContainerComentarios() {
     let divContainerComentarios = $('<div>').attr('id', 'container-comentarios');
     let divChat = $('<div>').attr('id', 'chat');
-    // Aqui removemos o mockData. O chat começa vazio e é preenchido pelo fetch
     let divInputComentario = formatarInputComentario();
     divContainerComentarios.append(divChat, divInputComentario);
     return divContainerComentarios;
@@ -445,10 +495,47 @@ function carregarContainerComentarios() {
 
 function carregarPaginaComentariosAoVivo() {
     let main = $('#main-content').empty();
-    let containerSuperior = carregarDetalhesEvento();
+    // A lógica de carregar detalhes agora é feita apenas preenchendo o HTML estático existente
+    // Mas mantemos aqui caso o HTML venha vazio
+    let containerSuperior = `
+        <div class="container-superior">
+            <img src="" alt="">
+            <div id="informacoes-evento">
+                <h3></h3>
+                <h5></h5>
+                <div id="status">
+                    <div id="status-icone" style="background-color: green; border-radius: 50%; width: 12px; height: 12px;"></div>
+                    <p>Ao Vivo</p>
+                </div>
+            </div>
+        </div>`;
+    
     main.append(containerSuperior);
-    let containerComentarios = carregarContainerComentarios();
+    
+    let containerComentarios = `
+        <div id="container-comentarios">
+            <div id="chat"></div>
+            <div class="row g-3 justify-content-start" id="area-input-comentario">
+                <div class="input-group comentario">
+                    <input type="text" id="input-comentario" class="form-control" placeholder="Deixe seu comentário...">
+                    <span class="input-group-text" style="cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></span>
+                </div>
+            </div>
+            <div id="aviso-login" class="text-center mt-3" style="display: none;">
+                <p>Faça <a href="../pages/login.html">login</a> para comentar.</p>
+            </div>
+        </div>`;
+        
     main.append(containerComentarios);
+    
+    // Reatribui os eventos ao novo HTML criado
+    $('#input-comentario').on('keydown', function (e) {
+        enviarNovoComentario(e);
+    });
+    $('.input-group-text').on('click', function (e) {
+        let event = jQuery.Event("click");
+        enviarNovoComentario(event);
+    });
 }
 
 function formatarData(dataISO) {
