@@ -1,10 +1,72 @@
 // --- 1. Configurações e API ---
-const API_URL = 'http://localhost:8080'; 
+const API_URL = 'http://localhost:8080';
 
-// --- 2. Geração de HTML (createEventCardHTML) ---
+// --- 2. Função de Verificação de Login (Nova Função) ---
+async function verificarEstadoLogin() {
+    const token = sessionStorage.getItem('auth-token');
+    const botaoUser = document.getElementById('botao-user');
+    const userDropdown = document.getElementById('user');
+    
+    // Mostra um botão de login simples se o token não existir
+    if (!token) {
+        mostrarBotaoLogin(userDropdown);
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/usuarios/me`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (!response.ok) {
+            // Se o token for inválido/expirado, desloga
+            sessionStorage.clear();
+            mostrarBotaoLogin(userDropdown);
+            return;
+        }
+
+        const usuario = await response.json();
+        
+        // Assumindo que o DTO do usuário tem 'nomeCompleto'
+        if (usuario.nomeCompleto) {
+            const nomeCompleto = usuario.nomeCompleto;
+            const partesNome = nomeCompleto.split(' ');
+            // Exibe apenas o primeiro e o último nome (ou dois primeiros, se preferir)
+            const nomeExibicao = partesNome.length > 1 
+                                 ? partesNome.slice(0, 2).join(' ') // Ex: Davi Martins
+                                 : nomeCompleto;
+            
+            botaoUser.textContent = nomeExibicao;
+        }
+        
+        // Garante que o dropdown está visível
+        userDropdown.style.display = 'block';
+
+    } catch (error) {
+        console.error("Erro ao buscar usuário logado:", error);
+        // Em caso de erro de rede ou API, trata como deslogado
+        sessionStorage.clear();
+        mostrarBotaoLogin(userDropdown);
+    }
+}
+
+/**
+ * Substitui o dropdown de usuário por um botão de Login.
+ */
+function mostrarBotaoLogin(container) {
+    container.innerHTML = `
+        <a href="login.html" class="btn btn-primary">Login</a>
+    `;
+    // Esconde o dropdown para não aparecer quando não está logado
+    const dropdownButton = container.querySelector('.dropdown-toggle');
+    if (dropdownButton) dropdownButton.style.display = 'none';
+}
+
+
+// --- 3. Geração de HTML (createEventCardHTML) ---
 
 function createEventCardHTML(evento, isLive) {
-    const eventLink = `/pages/detalhe-evento.html?id=${evento.idEvent}`;
+    const eventLink = `detalhes.html?id=${evento.idEvent}`;
     const imageUrl = evento.bannerEvent || 'https://picsum.photos/400/400'; 
     
     const liveIndicator = isLive ? '<p class="live-indicator">Ao Vivo</p>' : '';
@@ -27,7 +89,7 @@ function createEventCardHTML(evento, isLive) {
     `;
 }
 
-// --- 3. Chamada à API e Renderização (loadAndPopulateEvents) ---
+// --- 4. Chamada à API e Renderização (loadAndPopulateEvents) ---
 
 async function loadAndPopulateEvents(path, wrapperId, swiperId, isLiveSection = false) {
     const wrapper = document.getElementById(wrapperId);
@@ -63,7 +125,7 @@ async function loadAndPopulateEvents(path, wrapperId, swiperId, isLiveSection = 
     }
 }
 
-// --- 4. Inicialização do Swiper (initializeSwiper) ---
+// --- 5. Inicialização do Swiper (initializeSwiper) ---
 
 function initializeSwiper(selector) {
     if (!window.swipers) {
@@ -87,8 +149,12 @@ function initializeSwiper(selector) {
     window.swipers[selector] = newSwiper;
 }
 
-// --- 5. Inicialização Principal (DOMContentLoaded) ---
+// --- 6. Inicialização Principal (DOMContentLoaded) ---
 document.addEventListener('DOMContentLoaded', () => {
+    // Carrega e exibe o nome do usuário antes de carregar os eventos
+    verificarEstadoLogin(); 
+    
+    // Carrega os carrosséis de eventos
     loadAndPopulateEvents('/eventos/ao-vivo', 'eventos-ao-vivo-wrapper', '#live-carousel-1', true);
     loadAndPopulateEvents('/eventos/hoje', 'eventos-acontecendo-hoje-wrapper', '#live-carousel-2', false);
 });
