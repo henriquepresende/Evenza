@@ -4,11 +4,11 @@ const SOCKET_URL = 'http://localhost:8080/ws-chat';
 // Variáveis globais
 let stompClient = null;
 let usuarioLogado = null;
-let eventoIdAtual = 1; 
+let eventoIdAtual = 1;
 
 // Pega o ID da URL (ex: ?id=5)
 const urlParams = new URLSearchParams(window.location.search);
-if(urlParams.get('id')) {
+if (urlParams.get('id')) {
     eventoIdAtual = urlParams.get('id');
 }
 
@@ -19,7 +19,7 @@ let comentarioParaEditarId = null;
 // 1. INICIALIZAÇÃO
 // =================================================================
 $(document).ready(async function () {
-    
+
     // 1. Verifica Login (Atualiza Header e define usuarioLogado)
     await verificarEstadoLogin();
 
@@ -30,7 +30,7 @@ $(document).ready(async function () {
     if ($('#main-content').length) {
         // Se já tem o HTML estático, ok. Senão, recria.
         if ($('#chat').length === 0) {
-             carregarPaginaComentariosAoVivo();
+            carregarPaginaComentariosAoVivo();
         }
         $('body').append(formatarModalExcluirComentario());
     }
@@ -48,7 +48,7 @@ $(document).ready(async function () {
 
     // 5. Carrega o chat (funciona para todos)
     // Carrega histórico
-    await carregarHistoricoChat(); 
+    await carregarHistoricoChat();
     // Conecta no WebSocket (para ler em tempo real)
     conectarWebSocket();
 
@@ -57,7 +57,7 @@ $(document).ready(async function () {
     $('#container-comentarios').on('click', '#cancelar-resposta', function () {
         $('#label-resposta').remove();
     });
-    
+
     $('#modalExcluirComentario').on('click', '.excluir', function () {
         excluirComentario(comentarioParaExcluirId);
     });
@@ -71,6 +71,18 @@ $(document).ready(async function () {
             window.location.href = '../index.html'; // Volta pra home
         });
     }
+
+    $(document).on('keydown', '#input-comentario', function (e) {
+        if (e.key === "Enter") {
+            enviarNovoComentario(e);
+        }
+    });
+
+    $(document).on('click', '.input-group-text', function (e) {
+        e.preventDefault();
+        let event = jQuery.Event("click");
+        enviarNovoComentario(event);
+    });
 });
 
 // =================================================================
@@ -79,9 +91,9 @@ $(document).ready(async function () {
 
 async function verificarEstadoLogin() {
     const token = sessionStorage.getItem('auth-token');
-    const userNavContainer = document.getElementById('user'); 
+    const userNavContainer = document.getElementById('user');
 
-    if (!userNavContainer) return; 
+    if (!userNavContainer) return;
 
     if (token) {
         // --- TENTA BUSCAR USUÁRIO ---
@@ -91,8 +103,8 @@ async function verificarEstadoLogin() {
             });
 
             if (response.ok) {
-                usuarioLogado = await response.json(); 
-                
+                usuarioLogado = await response.json();
+
                 // Atualiza o nome no Header
                 const botaoUser = document.getElementById('botao-user');
                 if (botaoUser) {
@@ -101,7 +113,7 @@ async function verificarEstadoLogin() {
                     const nomeExibicao = partesNome.slice(0, 2).join(' ');
                     botaoUser.textContent = nomeExibicao;
                 }
-                userNavContainer.style.display = 'block'; 
+                userNavContainer.style.display = 'block';
             } else {
                 throw new Error('Token inválido');
             }
@@ -120,17 +132,17 @@ async function verificarEstadoLogin() {
 }
 
 function mostrarBotaoLogin(container) {
-    container.innerHTML = ''; 
+    container.innerHTML = '';
     const loginLink = document.createElement('a');
     loginLink.href = '../pages/login.html';
     loginLink.textContent = 'Login';
-    loginLink.className = 'btn'; 
+    loginLink.className = 'btn';
     loginLink.style.width = '100%';
     loginLink.style.height = '100%';
-    loginLink.style.borderRadius = '16px'; 
-    loginLink.style.lineHeight = '1.5'; 
+    loginLink.style.borderRadius = '16px';
+    loginLink.style.lineHeight = '1.5';
     container.appendChild(loginLink);
-    container.style.display = 'block'; 
+    container.style.display = 'block';
 }
 
 // =================================================================
@@ -144,7 +156,7 @@ async function carregarDadosCabecalhoEvento() {
             const evento = await response.json();
             $('#informacoes-evento h3').text(evento.nomeEvent);
             $('#informacoes-evento h5').text(evento.nomeLocalEvent);
-            if(evento.bannerEvent) {
+            if (evento.bannerEvent) {
                 let src = evento.bannerEvent.startsWith('data:') ? evento.bannerEvent : `data:image/jpeg;base64,${evento.bannerEvent}`;
                 $('.container-superior > img').attr('src', src);
             }
@@ -160,13 +172,13 @@ async function carregarHistoricoChat() {
     // Passamos o token se existir, para garantir.
     const headers = {};
     const token = sessionStorage.getItem('auth-token');
-    if(token) headers['Authorization'] = `Bearer ${token}`;
+    if (token) headers['Authorization'] = `Bearer ${token}`;
 
     try {
         const response = await fetch(`${API_URL}/eventos/${eventoIdAtual}/chat/historico`, {
             headers: headers
         });
-        
+
         if (response.ok) {
             const historico = await response.json();
             const divChat = $('#chat');
@@ -183,15 +195,15 @@ async function carregarHistoricoChat() {
                 const divComentario = formatarComentario(msgData);
                 divChat.append(divComentario);
 
-                if(chatDto.respostas && chatDto.respostas.length > 0) {
+                if (chatDto.respostas && chatDto.respostas.length > 0) {
                     let containerRespostas = $('<details>').addClass('container-respostas');
                     let summaryElement = $('<summary>').text(`Ver ${chatDto.respostas.length} respostas`);
                     containerRespostas.append(summaryElement);
 
                     chatDto.respostas.forEach(respDto => {
                         const divResp = formatarResposta(
-                            respDto.nomeUsuario, 
-                            formatarData(respDto.horario), 
+                            respDto.nomeUsuario,
+                            formatarData(respDto.horario),
                             respDto.mensagem
                         );
                         containerRespostas.append(divResp);
@@ -209,7 +221,7 @@ async function carregarHistoricoChat() {
 function conectarWebSocket() {
     const socket = new SockJS(SOCKET_URL);
     stompClient = Stomp.over(socket);
-    stompClient.debug = null; 
+    stompClient.debug = null;
 
     stompClient.connect({}, function (frame) {
         console.log('WebSocket Conectado!');
@@ -246,27 +258,49 @@ function enviarMensagemViaSocket(texto, idComentarioPai = null) {
 }
 
 function exibirMensagemRecebida(msg) {
+    console.log("Mensagem recebida:", msg);
+    
     if (msg.idComentarioPai) {
         // É RESPOSTA
+        console.log("É uma resposta para o comentário pai:", msg.idComentarioPai);
+        
         const comentarioPai = $(`[data-id='${msg.idComentarioPai}']`);
+        console.log("Comentário pai encontrado:", comentarioPai.length);
+        
         if (comentarioPai.length) {
             let containerRespostas = comentarioPai.find('.container-respostas');
+            
+            // Se não existe container de respostas, cria um
             if (containerRespostas.length === 0) {
-                containerRespostas = $('<details>').addClass('container-respostas');
+                console.log("Criando novo container de respostas");
+                containerRespostas = $('<details>').addClass('container-respostas').attr('open', true);
                 let summaryElement = $('<summary>').text('Ver respostas');
                 containerRespostas.append(summaryElement);
-                containerRespostas.attr('open', true);
                 comentarioPai.append(containerRespostas);
             }
+
+            // Cria a nova resposta
+            const novaResposta = formatarResposta(
+                msg.nomeUsuario, 
+                'agora', 
+                msg.mensagem
+            );
             
-            const novaResposta = formatarResposta(msg.nomeUsuario, 'agora', msg.mensagem);
-            containerRespostas.find('summary').after(novaResposta);
+            // Adiciona a resposta ao container
+            containerRespostas.append(novaResposta);
             
-            const total = containerRespostas.find('.resposta-aninhada').length;
-            containerRespostas.find('summary').text(`Ver ${total} respostas`);
+            // Atualiza o contador no summary
+            const totalRespostas = containerRespostas.find('.resposta-aninhada').length;
+            containerRespostas.find('summary').text(`Ver ${totalRespostas} respostas`);
+            
+            console.log("Resposta adicionada com sucesso. Total:", totalRespostas);
+        } else {
+            console.error("Comentário pai NÃO encontrado para data-id:", msg.idComentarioPai);
+            console.log("Todos os data-ids presentes:", $('.comentario').map((i, el) => $(el).attr('data-id')).get());
         }
     } else {
         // É COMENTÁRIO NOVO
+        console.log("É um novo comentário raiz");
         const msgData = {
             id: Date.now(), 
             userId: msg.idUsuario,
@@ -290,7 +324,7 @@ function selecionarComentarioParaEdicao(e) {
     const inputComentario = $('#input-comentario');
     const comentarioDiv = $(this).closest('.comentario');
     const idComentario = comentarioDiv.attr('data-id');
-    const textoAtual = comentarioDiv.find('> p').text(); 
+    const textoAtual = comentarioDiv.find('> p').text();
 
     comentarioParaEditarId = idComentario;
     inputComentario.val(textoAtual);
@@ -372,8 +406,15 @@ function selecionarComentarioResposta(e) {
 }
 
 function enviarNovoComentario(e) {
+    console.log("=== ENVIAR NOVO COMENTÁRIO CHAMADO ===");
+    console.log("Tipo de evento:", e.type);
+    console.log("Tecla pressionada:", e.key);
+
     const inputEnviarComentario = $('#input-comentario');
     const comentarioNovo = inputEnviarComentario.val().trim();
+
+    console.log("Texto do comentário:", comentarioNovo);
+    console.log("Comentário para editar:", comentarioParaEditarId);
 
     if ((e.key === "Enter" || e.type === "click") && comentarioNovo.length > 0) {
         e.preventDefault();
@@ -384,7 +425,7 @@ function enviarNovoComentario(e) {
             comentarioParaEditarId = null;
             inputEnviarComentario.attr('placeholder', 'Deixe seu comentário...');
             inputEnviarComentario.val("");
-            return; 
+            return;
         }
 
         const labelResposta = $('#label-resposta');
@@ -444,7 +485,7 @@ function formatarComentario(comentarioData) {
 
     let pMensagem = $('<p>').text(comentarioData.mensagem);
     let aResponder = $('<a>').attr('href', '#').text('Responder');
-    
+
     // Só permite clicar em "Responder" se estiver logado
     if (usuarioLogado) {
         aResponder.on('click', function (e) {
@@ -509,9 +550,9 @@ function carregarPaginaComentariosAoVivo() {
                 </div>
             </div>
         </div>`;
-    
+
     main.append(containerSuperior);
-    
+
     let containerComentarios = `
         <div id="container-comentarios">
             <div id="chat"></div>
@@ -525,9 +566,9 @@ function carregarPaginaComentariosAoVivo() {
                 <p>Faça <a href="../pages/login.html">login</a> para comentar.</p>
             </div>
         </div>`;
-        
+
     main.append(containerComentarios);
-    
+
     // Reatribui os eventos ao novo HTML criado
     $('#input-comentario').on('keydown', function (e) {
         enviarNovoComentario(e);
@@ -539,23 +580,23 @@ function carregarPaginaComentariosAoVivo() {
 }
 
 function formatarData(dataISO) {
-    if(!dataISO) return 'agora';
+    if (!dataISO) return 'agora';
     const data = new Date(dataISO);
     const agora = new Date();
     const diffMs = agora - data;
     const diffMins = Math.floor(diffMs / 60000);
 
-    if(diffMins < 1) return 'agora';
-    if(diffMins < 60) return `há ${diffMins} min`;
+    if (diffMins < 1) return 'agora';
+    if (diffMins < 60) return `há ${diffMins} min`;
     const diffHoras = Math.floor(diffMins / 60);
-    if(diffHoras < 24) return `há ${diffHoras} h`;
-    
+    if (diffHoras < 24) return `há ${diffHoras} h`;
+
     return data.toLocaleDateString('pt-BR');
 }
 
 function rolarChatParaFinal() {
     const chat = $('#chat');
-    if(chat.length) {
+    if (chat.length) {
         chat.animate({ scrollTop: chat.prop("scrollHeight") }, 500);
     }
 }

@@ -19,6 +19,7 @@ public class ChatController {
     @MessageMapping("/chat/{idEvento}/enviar")
     @SendTo("/topico/eventos/{idEvento}")
     public MensagemChatDTO processarMensagem(@DestinationVariable Integer idEvento,@Payload MensagemChatDTO mensagemChatDTO){
+        System.out.println(">>> CHEGOU NO CONTROLLER: " + mensagemChatDTO.mensagem());
         chatBufferService.adicionarAoBuffer(mensagemChatDTO);
         return mensagemChatDTO;
     }

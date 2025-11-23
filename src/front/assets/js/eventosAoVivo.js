@@ -66,7 +66,7 @@ function mostrarBotaoLogin(container) {
 // --- 3. Geração de HTML (createEventCardHTML) ---
 
 function createEventCardHTML(evento, isLive) {
-    const eventLink = `detalhes.html?id=${evento.idEvent}`;
+    const eventLink = `comentariosAoVivo.html?id=${evento.idEvent}`;
     const imageUrl = evento.bannerEvent || 'https://picsum.photos/400/400'; 
     
     const liveIndicator = isLive ? '<p class="live-indicator">Ao Vivo</p>' : '';
