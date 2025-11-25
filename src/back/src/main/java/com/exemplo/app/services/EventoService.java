@@ -27,6 +27,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -145,7 +146,12 @@ public class EventoService {
     }
 
     public List<EventoCardDTO> listarTodosEventos(){
-        List<Evento> eventos = eventoRepository.findAll();
+        List<StatusEventoADM> statusVisiveis = Arrays.asList(
+                StatusEventoADM.ATIVO,
+                StatusEventoADM.EM_ANDAMENTO
+        );
+
+        List<Evento> eventos = eventoRepository.findAllByStatusADMIn(statusVisiveis);
 
         return settarEventoCardDTO(eventos);
     }
@@ -229,7 +235,12 @@ public class EventoService {
 //------------------------------------------------------------------------------------------------------
     @Transactional
     public List<EventoMapaDTO> buscarEventosMapa(){
-        List<Evento> eventos = eventoRepository.findAll();
+        List<StatusEventoADM> statusVisiveis = Arrays.asList(
+                StatusEventoADM.ATIVO,
+                StatusEventoADM.EM_ANDAMENTO
+        );
+
+        List<Evento> eventos = eventoRepository.findAllByStatusADMIn(statusVisiveis);
 
         return eventos.stream()
                 .map(evento -> new EventoMapaDTO(
