@@ -1,11 +1,13 @@
 package com.exemplo.app.dto.chatDTOs;
 
+import com.exemplo.app.model.enums.TipoAcaoComentario;
+
 public record MensagemChatDTO(
+        Integer idComentario,
         Integer idEvento,
         Integer idUsuario,
-        String nomeUsuario,
         String mensagem,
-        String horario,
-        Integer idComentarioPai // Novo campo: se for null, é comentário raiz. Se tiver ID, é resposta.
+        Integer idComentarioPai,
+        TipoAcaoComentario acao
 ) {
 }
