@@ -1,6 +1,7 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.eventoDTOs;
 
-import java.time.LocalDate;
+import com.exemplo.app.dto.compraEingressoDTOS.IngressoDTO;
+
 import java.time.LocalDateTime;
 import java.util.List;
 

@@ -1,6 +1,5 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.eventoDTOs;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.exemplo.app.model.enums.StatusEventoADM;

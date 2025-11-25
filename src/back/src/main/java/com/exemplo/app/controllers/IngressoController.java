@@ -1,7 +1,7 @@
 package com.exemplo.app.controllers;
 
-import com.exemplo.app.dto.IngressoSelecionadoDTO;
-import com.exemplo.app.dto.MeusIngressosDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.IngressoSelecionadoDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.MeusIngressosDTO;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.services.IngressoService;
 import jakarta.validation.Valid;

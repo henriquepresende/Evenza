@@ -1,6 +1,4 @@
-package com.exemplo.app.dto;
-
-import java.time.LocalDate;
+package com.exemplo.app.dto.usuarioDTOs;
 
 public record UsuarioUpdateDTO(
         String nomeCompleto,

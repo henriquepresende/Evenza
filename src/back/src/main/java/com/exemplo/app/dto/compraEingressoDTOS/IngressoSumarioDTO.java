@@ -1,4 +1,4 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.compraEingressoDTOS;
 
 import com.exemplo.app.model.enums.StatusIngresso;
 

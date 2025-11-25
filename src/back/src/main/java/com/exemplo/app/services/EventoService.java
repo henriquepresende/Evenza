@@ -1,15 +1,15 @@
 package com.exemplo.app.services;
 
-import com.exemplo.app.dto.EventoCardDTO;
-import com.exemplo.app.dto.EventoMapaDTO;
-import com.exemplo.app.dto.EventoRegisterDTO;
-import com.exemplo.app.dto.EventoResponseDTO;
-import com.exemplo.app.dto.EventoSumarioDTO;
-import com.exemplo.app.dto.IngressoDTO;
-import com.exemplo.app.dto.IngressoSumarioDTO;
-import com.exemplo.app.dto.MeusEventosCardDTO;
-import com.exemplo.app.dto.VendaCronologicaDTO;
-import com.exemplo.app.dto.VisualizacaoDiariaEventoDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoCardDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoMapaDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoRegisterDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoResponseDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoSumarioDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.IngressoDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.IngressoSumarioDTO;
+import com.exemplo.app.dto.eventoDTOs.MeusEventosCardDTO;
+import com.exemplo.app.dto.eventoDTOs.VendaCronologicaDTO;
+import com.exemplo.app.dto.eventoDTOs.VisualizacaoDiariaEventoDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.Usuario;
@@ -18,7 +18,6 @@ import com.exemplo.app.model.enums.StatusEventoADM;
 import com.exemplo.app.model.enums.StatusIngresso;
 import com.exemplo.app.repositories.EventoRepository;
 import com.exemplo.app.repositories.IngressoRepository;
-import com.exemplo.app.repositories.UsuarioRepository;
 import com.exemplo.app.repositories.VisualizacaoDiariaRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
@@ -252,6 +251,20 @@ public class EventoService {
 
         return settarEventoCardDTO(eventosAoVivo);
     }
+
+    @Transactional
+    public List<EventoCardDTO> buscarEventosHoje(){
+        LocalDate hoje = LocalDate.now();
+        LocalDateTime inicioDia = hoje.atStartOfDay();
+        LocalDateTime fimDia = hoje.atTime(java.time.LocalTime.MAX);
+
+        List<Evento> eventosHoje = eventoRepository.findAllByInicioEventoBetween(inicioDia, fimDia);
+
+        if (eventosHoje.isEmpty()) {
+            throw new RuntimeException("Nenhum evento se inicia hoje");
+        }
+        return settarEventoCardDTO(eventosHoje);
+    }
     //------------------------------------------- REQUISIÇÃO DELETE --------------------------------------------
     @Transactional
     public void deletarEvento(Integer idEvento, Usuario usuarioLogado) {
@@ -326,7 +339,8 @@ public class EventoService {
                             evento.getEndereco().getCidade(),
                             evento.getEndereco().getUf(),
                             categoria,
-                            preco
+                            preco,
+                            evento.getStatusADM()
                     );
                 })
                 .collect(Collectors.toList());

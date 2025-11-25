@@ -1,7 +1,6 @@
-package com.exemplo.app.dto;
+package com.exemplo.app.dto.compraEingressoDTOS;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
 
 public record RealizarCompraDTO(

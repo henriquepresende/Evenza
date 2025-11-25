@@ -32,11 +32,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/register").permitAll()
+                        .requestMatchers("/ws-chat/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/eventos/all").permitAll()
                         .requestMatchers(HttpMethod.GET, "/eventos/{id}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/eventos/mapa").permitAll()
                         .requestMatchers(HttpMethod.GET, "/utils/generos").permitAll()
                         .requestMatchers(HttpMethod.POST, "/ingressos/disponibilidade").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/{id}/chat/historico").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 )

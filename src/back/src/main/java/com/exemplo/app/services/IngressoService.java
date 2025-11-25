@@ -1,7 +1,7 @@
 package com.exemplo.app.services;
 
-import com.exemplo.app.dto.IngressosCardDTO;
-import com.exemplo.app.dto.MeusIngressosDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.IngressosCardDTO;
+import com.exemplo.app.dto.compraEingressoDTOS.MeusIngressosDTO;
 import com.exemplo.app.model.Compra;
 import com.exemplo.app.model.Ingressos;
 import com.exemplo.app.model.ItemCompra;
@@ -12,14 +12,11 @@ import com.exemplo.app.repositories.CompraRepository;
 import com.exemplo.app.repositories.IngressoRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.Array;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor

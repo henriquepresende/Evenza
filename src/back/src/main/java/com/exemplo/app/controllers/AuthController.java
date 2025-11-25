@@ -1,8 +1,8 @@
 package com.exemplo.app.controllers;
 
-import com.exemplo.app.dto.LoginRequestDTO;
-import com.exemplo.app.dto.RegisterRequestDTO;
-import com.exemplo.app.dto.ResponseDTO;
+import com.exemplo.app.dto.usuarioDTOs.LoginRequestDTO;
+import com.exemplo.app.dto.usuarioDTOs.RegisterRequestDTO;
+import com.exemplo.app.dto.usuarioDTOs.ResponseDTO;
 import com.exemplo.app.infra.security.TokenService;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.services.UsuarioService;

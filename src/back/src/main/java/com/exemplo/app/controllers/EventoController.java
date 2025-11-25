@@ -1,15 +1,17 @@
 package com.exemplo.app.controllers;
 
-import com.exemplo.app.dto.EventoCardDTO;
-import com.exemplo.app.dto.EventoMapaDTO;
-import com.exemplo.app.dto.EventoRegisterDTO;
-import com.exemplo.app.dto.EventoResponseDTO;
-import com.exemplo.app.dto.EventoSumarioDTO;
-import com.exemplo.app.dto.MeusEventosCardDTO;
-import com.exemplo.app.dto.VendaCronologicaDTO;
-import com.exemplo.app.dto.VisualizacaoDiariaEventoDTO;
+import com.exemplo.app.dto.chatDTOs.ChatCompletoDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoCardDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoMapaDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoRegisterDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoResponseDTO;
+import com.exemplo.app.dto.eventoDTOs.EventoSumarioDTO;
+import com.exemplo.app.dto.eventoDTOs.MeusEventosCardDTO;
+import com.exemplo.app.dto.eventoDTOs.VendaCronologicaDTO;
+import com.exemplo.app.dto.eventoDTOs.VisualizacaoDiariaEventoDTO;
 import com.exemplo.app.model.Evento;
 import com.exemplo.app.model.Usuario;
+import com.exemplo.app.services.ChatService;
 import com.exemplo.app.services.EventoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +27,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -35,6 +36,7 @@ import java.util.Map;
 public class EventoController {
 
     private final EventoService eventoService;
+    private final ChatService chatService;
 
     @PostMapping("/criar")
     public ResponseEntity<?> cadastrarEvento(@Valid @RequestBody EventoRegisterDTO dto, @AuthenticationPrincipal Usuario usuarioLogado){
@@ -134,7 +136,27 @@ public class EventoController {
             List<EventoCardDTO> eventosAoVivo = eventoService.buscarListaIngressosAoVivo();
             return ResponseEntity.ok(eventosAoVivo);
         } catch (RuntimeException e){
-          return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/hoje")
+    public ResponseEntity<?> buscarEventoHoje(){
+        try {
+            List<EventoCardDTO> eventosHoje = eventoService.buscarEventosHoje();
+            return ResponseEntity.ok(eventosHoje);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/{id}/chat/historico")
+    public ResponseEntity<?> buscarHistoricoChat(@PathVariable Integer id){
+        try {
+            List<ChatCompletoDTO> chatCompletoDTOS = chatService.buscarHistoricoChat(id);
+            return ResponseEntity.ok(chatCompletoDTOS);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 

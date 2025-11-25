@@ -1,11 +1,11 @@
 package com.exemplo.app.services;
 
 
-import com.exemplo.app.dto.AlterarSenhaDTO;
-import com.exemplo.app.dto.FotoPerfilRequestDTO;
-import com.exemplo.app.dto.LoginRequestDTO;
-import com.exemplo.app.dto.RegisterRequestDTO;
-import com.exemplo.app.dto.UsuarioUpdateDTO;
+import com.exemplo.app.dto.usuarioDTOs.AlterarSenhaDTO;
+import com.exemplo.app.dto.usuarioDTOs.FotoPerfilRequestDTO;
+import com.exemplo.app.dto.usuarioDTOs.LoginRequestDTO;
+import com.exemplo.app.dto.usuarioDTOs.RegisterRequestDTO;
+import com.exemplo.app.dto.usuarioDTOs.UsuarioUpdateDTO;
 import com.exemplo.app.model.Usuario;
 import com.exemplo.app.repositories.UsuarioRepository;
 import jakarta.transaction.Transactional;

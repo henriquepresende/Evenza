@@ -17,4 +17,5 @@ public interface EventoRepository extends JpaRepository<Evento, Integer> {
     List<Evento> findAllByStatusADMAndInicioEventoBefore(StatusEventoADM statusADM, LocalDateTime time);
     List<Evento> findAllByStatusADMAndFimEventoBefore(StatusEventoADM statusADM, LocalDateTime time);
     List<Evento> findAllByStatusADM(StatusEventoADM statusEventoADM);
+    List<Evento> findAllByInicioEventoBetween(LocalDateTime dataInicio, LocalDateTime dataFim);
 }
