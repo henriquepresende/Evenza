@@ -55,7 +55,7 @@ async function verificarEstadoLogin() {
  */
 function mostrarBotaoLogin(container) {
     container.innerHTML = `
-        <a href="login.html" class="btn btn-primary">Login</a>
+        <a href="login.html" class="btn">Login</a>
     `;
     // Esconde o dropdown para não aparecer quando não está logado
     const dropdownButton = container.querySelector('.dropdown-toggle');
