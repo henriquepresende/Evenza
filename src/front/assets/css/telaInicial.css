@@ -164,3 +164,19 @@
     margin-left: 20px;
     margin-right: auto;
 }
+
+.swiper-slide a {
+    text-decoration: none; 
+    color: inherit;        
+    display: block;        
+    outline: none;         
+}
+
+.swiper-slide a:hover,
+.swiper-slide a:visited,
+.swiper-slide a:active,
+.swiper-slide a:focus {
+    text-decoration: none;
+    color: inherit;
+    box-shadow: none;
+}
