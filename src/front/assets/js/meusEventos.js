@@ -3,6 +3,18 @@ const API_URL = 'http://localhost:8080';
 // Executa quando a página carrega
 document.addEventListener('DOMContentLoaded', () => {
   carregarMeusEventos();
+
+  const btnLogout = document.getElementById("btn-logout");
+
+  if (btnLogout) {
+    btnLogout.addEventListener("click", () => {
+      // Remove o token de autenticação
+      sessionStorage.removeItem('auth-token');
+
+      // Redireciona para a tela inicial
+      window.location.href = "../index.html";
+    });
+  }
 });
 
 /**
@@ -77,7 +89,7 @@ function preencherEventos(eventos) {
     statusBola.classList.add('status-bola');
     if (evento.statusADM === 'ATIVO') {
       statusBola.style.backgroundColor = 'green';
-    } else if(evento.statusADM == 'EM_ANDAMENTO'){
+    } else if (evento.statusADM == 'EM_ANDAMENTO') {
       statusBola.style.backgroundColor = 'yellow';
     } else {
       statusBola.style.backgroundColor = 'red';

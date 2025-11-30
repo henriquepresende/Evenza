@@ -62,9 +62,9 @@ main {
 
 .botao {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     margin-right: 60px;
-    margin-top: 40px;
+    margin-top: 6px;
 }
 
 #salvar {

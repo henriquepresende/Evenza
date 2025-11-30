@@ -1,12 +1,12 @@
 // === 1. Configurações e Variáveis Globais ===
 const API_URL_BASE = "http://localhost:8080";
-let eventoId = null; 
+let eventoId = null;
 let map;
 let marker;
-let quill; 
-let ingressosArray = []; 
-let bannerEventBase64 = null; 
-let estadoSelecionado = null; 
+let quill;
+let ingressosArray = [];
+let bannerEventBase64 = null;
+let estadoSelecionado = null;
 let lat; // Latitude (será atualizada pelo Google Geocoder)
 let lng; // Longitude (será atualizada pelo Google Geocoder)
 
@@ -80,7 +80,7 @@ async function buscarCoordenadasPorEndereco() {
             lat = location.lat();
             lng = location.lng();
             console.log(`Coordenadas (Google) encontradas: Lat: ${lat}, Lng: ${lng}`);
-            
+
             const newPosition = { lat: lat, lng: lng };
             if (map && marker) {
                 map.setCenter(newPosition);
@@ -105,7 +105,7 @@ function formatarNomeGenero(generoEnum) {
 function removerMiniatura() {
     const uploadArea = $(this).closest('.upload-area');
     uploadArea.find('img').remove();
-    bannerEventBase64 = null; 
+    bannerEventBase64 = null;
 
     let inputUpload = $('<input>').attr({
         type: 'file', id: 'fileInput',
@@ -160,9 +160,9 @@ function manipularArquivos(files) {
         if (file.type.startsWith('image/')) {
             const reader = new FileReader();
             reader.onload = function (e) {
-                const base64StringComPrefixo = e.target.result; 
-                bannerEventBase64 = base64StringComPrefixo; 
-                mostrarBanner(base64StringComPrefixo); 
+                const base64StringComPrefixo = e.target.result;
+                bannerEventBase64 = base64StringComPrefixo;
+                mostrarBanner(base64StringComPrefixo);
             };
             reader.readAsDataURL(file);
         } else {
@@ -194,17 +194,17 @@ function configurarUpdateImagem(rowUpload, inputUpload) {
 function adicionarCardIngressoNaTela(ingresso) {
     const sectionIngressos = $('.ingressos-evento');
     const cardIngresso = $('<div>').addClass('card mb-3 col-7');
-    cardIngresso.data('ingresso-id', ingresso.idIngr || ingresso.tempId); 
-    
+    cardIngresso.data('ingresso-id', ingresso.idIngr || ingresso.tempId);
+
     const cardBody = $('<div>').addClass('card-body row justify-content-between align-items-center'); // Alinhado ao centro para melhor visual
-    
+
     const cardContent = $('<div>').addClass('d-flex flex-row col-10 justify-content-between');
-    
+
     const titulo = $('<h5>').addClass('card-title mb-0').text(ingresso.nomeIngr); // mb-0 para alinhar
     const quantidade = $('<h5>').addClass('card-text mb-0').text(`Quantidade: ${ingresso.quantDisponivel}`);
-    
+
     const valorFormatado = VMasker.toMoney(ingresso.valorIngr * 100, {
-         unit: 'R$', decimal: ',', delimeter: '.'
+        unit: 'R$', decimal: ',', delimeter: '.'
     });
     const valor = $('<h5>').addClass('card-text mb-0').text(`Valor: ${valorFormatado}`);
 
@@ -221,7 +221,7 @@ function adicionarCardIngressoNaTela(ingresso) {
         .attr('type', 'button')
         .attr('aria-label', 'Editar');
 
-    editButton.on('click', function() {
+    editButton.on('click', function () {
         const idParaEditar = $(this).closest('.card').data('ingresso-id');
         abrirModalParaEditar(idParaEditar);
     });
@@ -229,20 +229,20 @@ function adicionarCardIngressoNaTela(ingresso) {
 
     // Botão de Deletar: PERMANECE COMO O BTN-CLOSE ORIGINAL DO BOOTSTRAP
     const deleteButton = $('<button>').addClass('btn-close').attr('type', 'button').attr('aria-label', 'Close');
-    
+
     deleteButton.on('click', function () {
         const idParaDeletar = $(this).closest('.card').data('ingresso-id');
-        
-        ingressosArray = ingressosArray.filter(ing => 
+
+        ingressosArray = ingressosArray.filter(ing =>
             (ing.idIngr !== idParaDeletar) && (ing.tempId !== idParaDeletar)
         );
-        
+
         $(this).closest('.card').remove();
         console.log("Ingressos restantes:", ingressosArray);
     });
 
     buttonContainer.append(editButton, deleteButton);
-    cardBody.append(cardContent, buttonContainer); 
+    cardBody.append(cardContent, buttonContainer);
     cardIngresso.append(cardBody);
 
     const botaoAdicionar = sectionIngressos.find('button.btn-primary').parent().parent();
@@ -284,19 +284,19 @@ function abrirModalParaEditar(id) {
     $('#modalIngressoLabel').text('Editar Ingresso');
     const $saveBtn = $('#btnSalvarIngressoModal');
     $saveBtn.text('Salvar Alterações');
-    
+
     // 3. Armazenar o ID que estamos editando
     $('#modalIngresso').data('editing-id', id);
 
     // 4. Preencher o formulário
     $('#NomeIngresso').val(ingresso.nomeIngr);
     $('#quantidadeIngresso').val(ingresso.quantDisponivel);
-    
+
     const valorFormatado = VMasker.toMoney(ingresso.valorIngr * 100, {
-         unit: 'R$', decimal: ',', delimeter: '.'
+        unit: 'R$', decimal: ',', delimeter: '.'
     });
     // Dispara o 'change' para atualizar o campo "Total do Ingresso"
-    $('#valorIngresso').val(valorFormatado).trigger('change'); 
+    $('#valorIngresso').val(valorFormatado).trigger('change');
 
     if (ingresso.inicioIngresso) {
         const [data, hora] = ingresso.inicioIngresso.split('T');
@@ -322,15 +322,15 @@ function atualizarCardIngressoNaTela(id, ingressoData) {
     const $card = $(`.card[data-ingresso-id="${id}"]`);
     if ($card.length) {
         $card.find('.card-title').text(ingressoData.nomeIngr);
-        
+
         const $textElements = $card.find('.card-text');
         $($textElements[0]).text(`Quantidade: ${ingressoData.quantDisponivel}`);
-        
+
         const valorFormatado = VMasker.toMoney(ingressoData.valorIngr * 100, {
-             unit: 'R$', decimal: ',', delimeter: '.'
+            unit: 'R$', decimal: ',', delimeter: '.'
         });
         $($textElements[1]).text(`Valor: ${valorFormatado}`);
-        
+
         console.log("Card na tela atualizado.");
     }
 }
@@ -340,7 +340,7 @@ function atualizarCardIngressoNaTela(id, ingressoData) {
  */
 function handleSalvarIngresso() {
     const id = $('#modalIngresso').data('editing-id');
-    
+
     // 1. Coletar dados do formulário
     const tituloIngresso = $('#NomeIngresso').val().trim();
     const quantidadeIngresso = $('#quantidadeIngresso').val().trim();
@@ -351,12 +351,12 @@ function handleSalvarIngresso() {
     const horarioFimVenda = $('#formIngresso input[placeholder="Horário Fim"]').val();
 
     // Validações
-    if (!tituloIngresso || !quantidadeIngresso || !valorIngresso || 
+    if (!tituloIngresso || !quantidadeIngresso || !valorIngresso ||
         !dataInicioVenda || !horarioInicioVenda || !dataFimVenda || !horarioFimVenda) {
         alert('Por favor, preencha todos os campos do ingresso.');
         return;
     }
-    
+
     const valorNumerico = parseFloat(valorIngresso.replace('R$', '').replace(/\./g, '').replace(',', '.'));
 
     if (isNaN(valorNumerico)) {
@@ -369,10 +369,10 @@ function handleSalvarIngresso() {
 
     if (id) {
         // === MODO EDIÇÃO ===
-        const index = ingressosArray.findIndex(ing => 
+        const index = ingressosArray.findIndex(ing =>
             ing.idIngr == id || ing.tempId == id
         );
-        
+
         if (index > -1) {
             // Atualiza o objeto no array
             ingressosArray[index] = {
@@ -383,7 +383,7 @@ function handleSalvarIngresso() {
                 inicioIngresso: inicioIngresso,
                 fimIngresso: fimIngresso
             };
-            
+
             // Atualiza o card na tela
             atualizarCardIngressoNaTela(id, ingressosArray[index]);
             console.log("Ingresso editado:", ingressosArray[index]);
@@ -391,8 +391,8 @@ function handleSalvarIngresso() {
     } else {
         // === MODO CRIAÇÃO ===
         const ingressoDTO = {
-            tempId: Date.now(), 
-            idIngr: null,       
+            tempId: Date.now(),
+            idIngr: null,
             nomeIngr: tituloIngresso,
             quantDisponivel: parseInt(quantidadeIngresso),
             valorIngr: valorNumerico,
@@ -404,7 +404,7 @@ function handleSalvarIngresso() {
         adicionarCardIngressoNaTela(ingressoDTO);
         console.log("Novo ingresso criado:", ingressoDTO);
     }
-    
+
     // Fechar modal e limpar
     const modal = bootstrap.Modal.getInstance(document.getElementById('modalIngresso'));
     modal.hide();
@@ -502,9 +502,9 @@ function formatarSecaoInfoInicial() {
     configurarUpdateImagem(rowUpload, inputUpload);
     let rowGenero = $('<div>').addClass('row g-6 justify-content-start mb-3');
     let colGenero = $('<div>').addClass('col-4 btn-group dropend');
-    let dropdownBtnGenero = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Gênero').attr('id','dropdown-genero');
+    let dropdownBtnGenero = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Gênero').attr('id', 'dropdown-genero');
     let dropdownMenuGenero = $('<ul>').addClass('dropdown-menu');
-    
+
     $.get(`${API_URL_BASE}/utils/generos`)
         .done(function (generos) {
             dropdownMenuGenero.empty();
@@ -661,13 +661,13 @@ function formatarModalIngresso() {
         valorTotalIngresso.val(`R$ ${valorTotal.toFixed(2).replace('.', ',').replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.')}`);
     });
     const closeBtnFooter = $('<button>').addClass('btn btn-secondary').attr('data-bs-dismiss', 'modal').text('Cancelar');
-    
+
     // --- Mudança aqui ---
     const saveBtnFooter = $('<button>')
         .addClass('btn btn-primary')
         .attr('id', 'btnSalvarIngressoModal') // ID Novo
         .attr('type', 'button')
-        .text('Criar ingresso'); 
+        .text('Criar ingresso');
     // --- Fim da Mudança ---
 
     modalHeader.append(modalTitle, closeBtnHeader);
@@ -693,11 +693,11 @@ function formatarSecaoIngressos() {
             'data-bs-target': '#modalIngresso'
         })
         .html('<i class="fa-solid fa-plus"></i> Adicionar Ingresso');
-    
+
     // --- Mudança aqui ---
     button.on('click', configurarModalParaCriar);
     // --- Fim da Mudança ---
-        
+
     col.append(button);
     row.append(col);
     section.append(titulo, row);
@@ -707,12 +707,12 @@ function formatarSecaoIngressos() {
 function formatarBotaoSalvar() {
     let divBotao = $('<section>').addClass('d-grid gap-2 col-2 mx-auto');
     let botaoSalvar = $('<button>').attr({
-        type: 'button', 
+        type: 'button',
         class: 'btn btn-primary btn-lg',
         id: 'botao-salvar'
-    }).text('Salvar Alterações'); 
+    }).text('Salvar Alterações');
 
-    botaoSalvar.click(atualizarEvento); 
+    botaoSalvar.click(atualizarEvento);
     return divBotao.append(botaoSalvar)
 }
 
@@ -727,12 +727,12 @@ function preencherFormulario(evento) {
         $('#local-complemento').val(endereco.complemento);
         $('#local-bairro').val(endereco.bairro);
         $('#local-cidade').val(endereco.cidade);
-        
+
         if (endereco.uf) {
             $('#local-uf-button').text(endereco.uf);
             estadoSelecionado = endereco.uf;
         }
-        
+
         if (endereco.latitude && endereco.longitude) {
             // Salva a lat/lng originais no 'data' do mapa
             $('#maps').data('latitude', parseFloat(endereco.latitude));
@@ -747,11 +747,11 @@ function preencherFormulario(evento) {
         $('#dropdown-genero').text(generoFormatado);
         $('#dropdown-genero').data('valor-real', evento.generoEvento);
     }
-    
-    if (evento.bannerEvent && evento.bannerEvent.length > 100) { 
+
+    if (evento.bannerEvent && evento.bannerEvent.length > 100) {
         let imageUrl = evento.bannerEvent;
-        bannerEventBase64 = imageUrl; 
-        mostrarBanner(imageUrl); 
+        bannerEventBase64 = imageUrl;
+        mostrarBanner(imageUrl);
     }
 
     if (evento.descricaoEvent) {
@@ -761,24 +761,24 @@ function preencherFormulario(evento) {
     if (evento.inicioEvento) {
         const [dataInicio, horaInicio] = evento.inicioEvento.split('T');
         $('#data-inicio').val(dataInicio);
-        $('#horario-inicio').val(horaInicio.substring(0, 5)); 
+        $('#horario-inicio').val(horaInicio.substring(0, 5));
     }
     if (evento.fimEvento) {
         const [dataFim, horaFim] = evento.fimEvento.split('T');
         $('#data-fim').val(dataFim);
-        $('#horario-fim').val(horaFim.substring(0, 5)); 
+        $('#horario-fim').val(horaFim.substring(0, 5));
     }
 
     if (evento.ingressos && evento.ingressos.length > 0) {
         ingressosArray = [];
         evento.ingressos.forEach(ing => {
             const ingressoDTO = {
-                idIngr: ing.idIngr, 
+                idIngr: ing.idIngr,
                 nomeIngr: ing.nomeIngr,
                 quantDisponivel: ing.quantDisponivel,
                 valorIngr: ing.valorIngr,
-                inicioIngresso: ing.inicioIngresso, 
-                fimIngresso: ing.fimIngresso    
+                inicioIngresso: ing.inicioIngresso,
+                fimIngresso: ing.fimIngresso
             };
             ingressosArray.push(ingressoDTO);
             adicionarCardIngressoNaTela(ingressoDTO);
@@ -812,7 +812,7 @@ function atualizarEvento() {
     }
 
     const endereco = {
-        cep: cepEvent, rua: ruaEvent, numero: numeroEvent, 
+        cep: cepEvent, rua: ruaEvent, numero: numeroEvent,
         bairro: bairroEvent, complemento: complementoEvent,
         cidade: cidadeEvent, uf: estadoSelecionado,
         latitude: latFinal, // Usa a latFinal (corrigida)
@@ -831,8 +831,8 @@ function atualizarEvento() {
     const fimEvento = (dataFimVal && horarioFimVal) ? `${dataFimVal}T${horarioFimVal}` : null;
 
     let ingressosParaEnviar = JSON.parse(JSON.stringify(ingressosArray));
-    ingressosParaEnviar.forEach(ing => delete ing.tempId); 
-    
+    ingressosParaEnviar.forEach(ing => delete ing.tempId);
+
     const eventoAtualizarDTO = {
         endereco: endereco,
         nomeEvent: nomeEvent,
@@ -841,22 +841,22 @@ function atualizarEvento() {
         generoEvento: generoEvento,
         descricaoEvent: descricaoEvent,
         inicioEvento: inicioEvento,
-        fimEvento: fimEvento,     
+        fimEvento: fimEvento,
         ingressos: ingressosParaEnviar
     }
-    
+
     console.log("DADOS QUE ESTÃO SENDO ENVIADOS (PUT):", eventoAtualizarDTO);
 
     const token = sessionStorage.getItem('auth-token');
     if (!token) {
         alert("Sua sessão expirou. Por favor, faça login novamente.");
         botaoSalvar.prop('disabled', false).text('Salvar Alterações');
-        return; 
+        return;
     }
 
     $.ajax({
-        url: `${API_URL_BASE}/eventos/meus-eventos/${eventoId}/editar`, 
-        type: 'PUT', 
+        url: `${API_URL_BASE}/eventos/meus-eventos/${eventoId}/editar`,
+        type: 'PUT',
         headers: {
             'Authorization': `Bearer ${token}`,
             'Content-Type': 'application/json'
@@ -864,22 +864,22 @@ function atualizarEvento() {
         data: JSON.stringify(eventoAtualizarDTO),
         dataType: 'text',
     })
-    .done(function(response) {
-        console.log("Evento atualizado:", response); 
-        alert("Evento atualizado com sucesso!");
-    })
-    .fail(function(jqXHR, textStatus, errorThrown) {
-        console.error("Erro ao atualizar evento:", textStatus, errorThrown);
-        console.error("Resposta do servidor:", jqXHR.responseText);
-        let mensagemErro = "Ocorreu um erro ao atualizar seu evento. Tente novamente.";
-        if (jqXHR.responseText) {
-            mensagemErro = jqXHR.responseText;
-        }
-        alert(mensagemErro);
-    })
-    .always(function() {
-        botaoSalvar.prop('disabled', false).text('Salvar Alterações');
-    });
+        .done(function (response) {
+            console.log("Evento atualizado:", response);
+            alert("Evento atualizado com sucesso!");
+        })
+        .fail(function (jqXHR, textStatus, errorThrown) {
+            console.error("Erro ao atualizar evento:", textStatus, errorThrown);
+            console.error("Resposta do servidor:", jqXHR.responseText);
+            let mensagemErro = "Ocorreu um erro ao atualizar seu evento. Tente novamente.";
+            if (jqXHR.responseText) {
+                mensagemErro = jqXHR.responseText;
+            }
+            alert(mensagemErro);
+        })
+        .always(function () {
+            botaoSalvar.prop('disabled', false).text('Salvar Alterações');
+        });
 }
 
 
@@ -888,11 +888,11 @@ function construirPagina() {
     let main = $('#main-content');
     if (main.length > 0) {
         main.append(
-            formatarSecaoLocalEvento(), 
-            formatarSecaoInfoInicial(), 
-            formatarSecaoDescricaoEvento(), 
-            formatarSecaoDataEvento(), 
-            formatarSecaoIngressos(), 
+            formatarSecaoLocalEvento(),
+            formatarSecaoInfoInicial(),
+            formatarSecaoDescricaoEvento(),
+            formatarSecaoDataEvento(),
+            formatarSecaoIngressos(),
             formatarBotaoSalvar()
         );
     }
@@ -922,24 +922,24 @@ async function iniciarPaginaEditar() {
 
     try {
         const response = await fetch(`${API_URL_BASE}/eventos/meus-eventos/${eventoId}`, {
-             method: 'GET',
-             headers: {
-                 'Authorization': `Bearer ${token}`, 
-             }
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+            }
         });
 
         if (!response.ok) {
             throw new Error(`Falha ao buscar dados do evento: ${response.statusText}`);
         }
 
-        const evento = await response.json(); 
-        
-        const posEvento = (evento.endereco && evento.endereco.latitude) 
+        const evento = await response.json();
+
+        const posEvento = (evento.endereco && evento.endereco.latitude)
             ? { lat: parseFloat(evento.endereco.latitude), lng: parseFloat(evento.endereco.longitude) }
-            : { lat: -19.933584, lng: -43.950435 }; 
-        
+            : { lat: -19.933584, lng: -43.950435 };
+
         await initMap(posEvento);
-        
+
         preencherFormulario(evento);
 
     } catch (error) {
@@ -951,7 +951,19 @@ async function iniciarPaginaEditar() {
 // === CONFIGURAÇÃO FINAL DO EVENT LISTENER ===
 $(document).ready(function () {
     iniciarPaginaEditar();
-    
+
     // Configurar o event listener do botão salvar UMA ÚNICA VEZ
     $('#btnSalvarIngressoModal').off('click').on('click', handleSalvarIngresso);
+
+    const btnLogout = document.getElementById("btn-logout");
+
+    if (btnLogout) {
+        btnLogout.addEventListener("click", () => {
+            // Remove o token de autenticação
+            sessionStorage.removeItem('auth-token');
+
+            // Redireciona para a tela inicial
+            window.location.href = "../index.html";
+        });
+    }
 });

@@ -22,6 +22,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnSalvar) {
     btnSalvar.addEventListener('click', atualizarDadosUsuario);
   }
+
+  const btnLogout = document.getElementById("btn-logout");
+  
+  if (btnLogout) {
+    btnLogout.addEventListener("click", () => {
+      // Remove o token de autenticação
+      sessionStorage.removeItem('auth-token');
+      
+      // Redireciona para a tela inicial
+      window.location.href = "../index.html";
+    });
+  }
 });
 
 

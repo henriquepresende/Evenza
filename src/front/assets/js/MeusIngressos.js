@@ -159,9 +159,17 @@ function gerarPDF(evento) {
 }
 
 
-//-------------------------------------- [REMOVIDO] --------------------------------------
-// A função 'carregarImagemBase64(url)' foi removida.
+//-------------------------------------- INICIALIZAÇÃO E EVENTOS --------------------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Configura o botão de Logout
+  const btnLogout = document.getElementById("btn-logout");
+  
+  if (btnLogout) {
+    btnLogout.addEventListener("click", () => {
+      sessionStorage.removeItem("auth-token"); 
+      window.location.href = "../index.html";  
+    });
+  }
 
-
-//-------------------------------------- EXECUTAR AO CARREGAR --------------------------------------
-carregarIngressos();
+  carregarIngressos();
+});

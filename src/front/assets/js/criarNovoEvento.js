@@ -246,7 +246,7 @@ function manipularArquivos(files) {
             const reader = new FileReader();
 
             reader.onload = function (e) {
-                const base64String = e.target.result; 
+                const base64String = e.target.result;
                 bannerEventBase64 = base64String;
 
                 const img = $('<img>').attr('src', base64String).css({
@@ -344,7 +344,7 @@ function formatarSecaoInfoInicial() {
 
     let rowGenero = $('<div>').addClass('row g-6 justify-content-start mb-3');
     let colGenero = $('<div>').addClass('col-4 btn-group dropend');
-    let dropdownBtnGenero = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Genero').attr('id','dropdown-genero');
+    let dropdownBtnGenero = $('<button>').addClass('btn btn-light text-start dropdown-toggle w-100').attr('type', 'button').attr('data-bs-toggle', 'dropdown').attr('aria-expanded', 'false').text('Genero').attr('id', 'dropdown-genero');
     let dropdownMenuGenero = $('<ul>').addClass('dropdown-menu');
 
     $.get("http://localhost:8080/utils/generos")
@@ -507,11 +507,11 @@ function criarCardIngresso() {
     }
 
     const valorNumerico = parseFloat(valorIngresso.replace('R$', '').replace('.', '').replace(',', '.'));
-    
-    const tempId = Date.now(); 
+
+    const tempId = Date.now();
     const ingressoDTO = {
-        tempId: tempId,      
-        idIngr: null,       
+        tempId: tempId,
+        idIngr: null,
         nomeIngr: tituloIngresso,
         quantDisponivel: parseInt(quantidadeIngresso),
         valorIngr: valorNumerico,
@@ -525,7 +525,7 @@ function criarCardIngresso() {
     const cardIngresso = $('<div>').addClass('card mb-3 col-7');
     cardIngresso.data('temp-id', tempId);
     const cardBody = $('<div>').addClass('card-body row justify-content-between align-items-start');
-    
+
 
     const cardContent = $('<div>').addClass('d-flex flex-row col-11 justify-content-between');
     const titulo = $('<h5>').addClass('card-title').text(tituloIngresso);
@@ -765,7 +765,7 @@ function enviarRequisicao() {
     // Captação dados de ingressos
     let ingressosParaEnviar = JSON.parse(JSON.stringify(ingressosArray));
     ingressosParaEnviar.forEach(ing => delete ing.tempId);
-    
+
     const eventoCriarDTO = {
         endereco: endereco,
         nomeEvent: nomeEvent,
@@ -774,7 +774,7 @@ function enviarRequisicao() {
         generoEvento: generoEvento,
         descricaoEvent: descricaoEvent,
         inicioEvento: inicioEvento,
-        fimEvento: fimEvento,     
+        fimEvento: fimEvento,
         ingressos: ingressosParaEnviar
     }
 
@@ -782,39 +782,39 @@ function enviarRequisicao() {
     if (!token) {
         alert("Sua sessão expirou. Por favor, faça login novamente.");
         botaoSalvar.prop('disabled', false).text('Salvar Evento');
-        return; 
+        return;
     }
 
     $.ajax({
-        url: API_URL, 
+        url: API_URL,
         type: 'POST',
         headers: {
             'Authorization': `Bearer ${token}`,
             'Content-Type': 'application/json'
         },
-        data: JSON.stringify(eventoCriarDTO), 
+        data: JSON.stringify(eventoCriarDTO),
     })
-    .done(function(response) {
-        console.log("Evento criado:", response);
-        alert("Evento criado com sucesso!");
-        window.location.href = "meusEventos.html" 
-    })
-    .fail(function(jqXHR, textStatus, errorThrown) {
-        // Erro (HTTP 4xx, 5xx)
-        console.error("Erro ao criar evento:", textStatus, errorThrown);
-        console.error("Resposta do servidor:", jqXHR.responseText);
-        
-        let mensagemErro = "Ocorreu um erro ao criar seu evento. Tente novamente.";
-        
-        if (jqXHR.responseText) {
-            mensagemErro = jqXHR.responseText;
-        }
-        
-        alert(mensagemErro);
-    })
-    .always(function() {
-        botaoSalvar.prop('disabled', false).text('Salvar Evento');
-    });
+        .done(function (response) {
+            console.log("Evento criado:", response);
+            alert("Evento criado com sucesso!");
+            window.location.href = "meusEventos.html"
+        })
+        .fail(function (jqXHR, textStatus, errorThrown) {
+            // Erro (HTTP 4xx, 5xx)
+            console.error("Erro ao criar evento:", textStatus, errorThrown);
+            console.error("Resposta do servidor:", jqXHR.responseText);
+
+            let mensagemErro = "Ocorreu um erro ao criar seu evento. Tente novamente.";
+
+            if (jqXHR.responseText) {
+                mensagemErro = jqXHR.responseText;
+            }
+
+            alert(mensagemErro);
+        })
+        .always(function () {
+            botaoSalvar.prop('disabled', false).text('Salvar Evento');
+        });
 
 }
 
@@ -839,4 +839,15 @@ function carregarPaginaCriarEvento() {
 $(document).ready(function () {
     carregarPaginaCriarEvento();
 
+    const btnLogout = document.getElementById("btn-logout");
+
+    if (btnLogout) {
+        btnLogout.addEventListener("click", () => {
+            // Remove o token de autenticação
+            sessionStorage.removeItem('auth-token');
+
+            // Redireciona para a tela inicial
+            window.location.href = "../index.html";
+        });
+    }
 });

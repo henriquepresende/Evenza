@@ -1,7 +1,7 @@
 // sumarioExecutivo.js
 const API_URL = 'http://localhost:8080';
 let chartInstance = null;
-let dadosViews = []; 
+let dadosViews = [];
 let dadosVendas = [];
 
 // --------------------- Funções do Modal ---------------------
@@ -59,7 +59,7 @@ function formatarContainerTitulo(evento) {
 
     let botoesDiv = $('<div>').attr('id', 'botoes').addClass('d-flex gap-2');
     let editarBtn = $('<button>').addClass('salvar btn btn-primary').attr('type', 'button').text('Editar Evento');
-    editarBtn.on('click', function() {
+    editarBtn.on('click', function () {
         if (evento && evento.idEvent) {
             window.location.href = `editarEvento.html?id=${evento.idEvent}`;
         } else {
@@ -94,16 +94,16 @@ function formatarContainerDetalhes(evento, estatisticas) {
         'Total a Receber': estatisticas?.totalAReceberFormatted ?? 'R$ 0,00'
     };
 
-    $.each(dadosEst, function(key, value) {
-        let idKey = key.toLowerCase().replace(/\s/g, '').replace('á', 'a').replace(/[^\w-]/g,'');
+    $.each(dadosEst, function (key, value) {
+        let idKey = key.toLowerCase().replace(/\s/g, '').replace('á', 'a').replace(/[^\w-]/g, '');
         let div = $('<div>').attr('id', idKey).addClass('estatistica-card p-3 bg-light rounded');
-        let h3 = $('<h3>').text(key).css({'fontSize':'14px','margin':'0 0 6px 0'});
+        let h3 = $('<h3>').text(key).css({ 'fontSize': '14px', 'margin': '0 0 6px 0' });
 
         if (key === 'Status') {
-            
+
             // 1. O container para a bola e o texto
             let conteudoStatus = $('<div>').css({
-                'display': 'flex', 
+                'display': 'flex',
                 'alignItems': 'center'
             });
 
@@ -113,7 +113,7 @@ function formatarContainerDetalhes(evento, estatisticas) {
                 'width': '12px',
                 'height': '12px',
                 'borderRadius': '50%',
-                'marginRight': '8px', 
+                'marginRight': '8px',
                 'flexShrink': '0'
             });
 
@@ -122,20 +122,20 @@ function formatarContainerDetalhes(evento, estatisticas) {
             } else if (value === 'EM_ANDAMENTO') {
                 statusBola.css('backgroundColor', 'yellow');
             } else {
-                statusBola.css('backgroundColor', 'red'); 
+                statusBola.css('backgroundColor', 'red');
             }
-            
+
             const statusTexto = value.charAt(0).toUpperCase() + value.slice(1).toLowerCase().replace('_', ' ');
-            let p = $('<p>').text(statusTexto).css({'margin':0,'fontWeight':'600'});
+            let p = $('<p>').text(statusTexto).css({ 'margin': 0, 'fontWeight': '600' });
             conteudoStatus.append(statusBola, p);
             div.append(h3, conteudoStatus);
 
         } else {
-            let p = $('<p>').text(value).css({'margin':0,'fontWeight':'600'});
+            let p = $('<p>').text(value).css({ 'margin': 0, 'fontWeight': '600' });
             div.append(h3, p);
         }
         // ----- FIM DA MODIFICAÇÃO -----
-        
+
         estatisticasDiv.append(div);
     });
     containerDetalhes.append(h2, estatisticasDiv);
@@ -159,9 +159,9 @@ async function carregarTotalVisualizacoes(eventoId, token) {
 
         if (!response.ok) {
             console.error('Não foi possível carregar o total de visualizações.');
-            return; 
+            return;
         }
-        const visualizacoesLista = await response.json(); 
+        const visualizacoesLista = await response.json();
 
         dadosViews = visualizacoesLista;
 
@@ -179,19 +179,19 @@ async function carregarTotalVisualizacoes(eventoId, token) {
 // --------------------- Gráfico ---------------------
 function formatarGrafico() {
     let graficoDiv = $('<div>').attr('id', 'grafico').addClass('mt-4');
-    
+
     let cabecalhoGrafico = $('<div>').addClass('d-flex justify-content-between align-items-center mb-2');
     let h2 = $('<h2>').text('Estatísticas');
-    
+
     let btnGroup = $('<div>').addClass('btn-group btn-group-sm').attr({
         'role': 'group',
         'aria-label': 'Alternar gráficos'
     });
-    
+
     let btnTipo = $('<button>').attr({
         'type': 'button',
         'id': 'btn-grafico-tipo'
-    }).addClass('btn btn-outline-primary active').text('Vendas por Tipo'); 
+    }).addClass('btn btn-outline-primary active').text('Vendas por Tipo');
 
     let btnVendasDia = $('<button>').attr({
         'type': 'button',
@@ -208,7 +208,7 @@ function formatarGrafico() {
     // -----------------------
 
     let canvas = $('<canvas>').attr('id', 'graficoVendas');
-    graficoDiv.append(cabecalhoGrafico, canvas); 
+    graficoDiv.append(cabecalhoGrafico, canvas);
 
     return graficoDiv;
 }
@@ -265,7 +265,7 @@ function setAtivoGraficoBtn(idBotaoAtivo) {
  */
 function desenharGraficoVendasPorTipo(ingressos) {
     setAtivoGraficoBtn('btn-grafico-tipo');
-    
+
     let labels = [];
     let data = [];
 
@@ -306,7 +306,7 @@ function desenharGraficoVendasPorTipo(ingressos) {
  */
 function desenharGraficoVendasCronologico() {
     setAtivoGraficoBtn('btn-grafico-vendas-dia');
-    
+
     const labels = dadosVendas.map(item => item.data); // Mapeia as datas
     const data = dadosVendas.map(item => item.totalVendido); // Mapeia as contagens
 
@@ -339,21 +339,21 @@ function desenharGraficoVendasCronologico() {
  */
 function desenharGraficoVisualizacoes() {
     setAtivoGraficoBtn('btn-grafico-views-dia');
-    
-    const labels = dadosViews.map(item => item.data); 
+
+    const labels = dadosViews.map(item => item.data);
     const data = dadosViews.map(item => item.contagem);
 
     const ctx = $('#graficoVendas')[0].getContext('2d');
     if (chartInstance) chartInstance.destroy();
 
     chartInstance = new Chart(ctx, {
-        type: 'line', 
+        type: 'line',
         data: {
             labels: labels,
             datasets: [{
                 label: 'Visualizações (por dia)',
                 data: data,
-                backgroundColor: 'rgba(2, 117, 216, 0.2)', 
+                backgroundColor: 'rgba(2, 117, 216, 0.2)',
                 borderColor: '#0275d8',
                 borderWidth: 2,
                 fill: true,
@@ -386,7 +386,7 @@ async function carregarDadosGraficoVendas(eventoId, token) {
             return;
         }
         // Salva a lista completa para o gráfico
-        dadosVendas = await response.json(); 
+        dadosVendas = await response.json();
 
     } catch (error) {
         console.error('Erro ao buscar dados do gráfico de vendas:', error);
@@ -411,7 +411,7 @@ async function carregarPaginaSumarioExecutivo() {
 
     // mostra loading simples enquanto busca
     const main = $('#main-content').empty();
-    const loading = $('<p>').text('Carregando sumário executivo...').attr('id','loading-sumario');
+    const loading = $('<p>').text('Carregando sumário executivo...').attr('id', 'loading-sumario');
     main.append(loading);
 
     try {
@@ -440,7 +440,7 @@ async function carregarPaginaSumarioExecutivo() {
                 totalVendido += quant * valor;
             });
         }
-        
+
         const totalAReceber = totalVendido; // (Sua lógica existente)
 
         const estatisticas = {
@@ -470,7 +470,7 @@ async function carregarPaginaSumarioExecutivo() {
         $('#btn-grafico-views-dia').on('click', desenharGraficoVisualizacoes);
 
         // 7. DISPARA AS BUSCAS DE DADOS EM SEGUNDO PLANO
-        carregarTotalVisualizacoes(eventoId, token); 
+        carregarTotalVisualizacoes(eventoId, token);
         carregarDadosGraficoVendas(eventoId, token);
 
     } catch (error) {
@@ -485,7 +485,7 @@ async function carregarPaginaSumarioExecutivo() {
 // --------------------- Exclusão do Evento ---------------------
 function configurarExclusaoEvento(eventoId) {
     // quando o usuário clicar no botão "Excluir Evento" do modal
-    $('#modalExcluirEvento .excluir').off('click').on('click', async function() {
+    $('#modalExcluirEvento .excluir').off('click').on('click', async function () {
         const token = sessionStorage.getItem('auth-token');
         if (!token) {
             alert('Sessão expirada. Faça login novamente.');
@@ -514,6 +514,18 @@ function configurarExclusaoEvento(eventoId) {
 }
 
 // --------------------- Inicialização ---------------------
-$(document).ready(function() {
+$(document).ready(function () {
     carregarPaginaSumarioExecutivo();
+
+    const btnLogout = document.getElementById("btn-logout");
+
+    if (btnLogout) {
+        btnLogout.addEventListener("click", () => {
+            // Remove o token de autenticação
+            sessionStorage.removeItem('auth-token');
+
+            // Redireciona para a tela inicial
+            window.location.href = "../index.html";
+        });
+    }
 });

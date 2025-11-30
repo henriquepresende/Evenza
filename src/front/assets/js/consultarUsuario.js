@@ -57,6 +57,18 @@ const API_URL = 'http://localhost:8080';
 document.addEventListener('DOMContentLoaded', () => {
   carregarDadosUsuario();
   // Chamada para setupUploadFoto() foi REMOVIDA daqui
+
+  const btnLogout = document.getElementById("btn-logout");
+  
+  if (btnLogout) {
+    btnLogout.addEventListener("click", () => {
+      // Remove o token de autenticação
+      sessionStorage.removeItem('auth-token');
+      
+      // Redireciona para a tela inicial
+      window.location.href = "../index.html";
+    });
+  }
 });
 
 async function carregarDadosUsuario() {
