@@ -119,11 +119,29 @@ _A sessão a seguir apresenta a descrição do produto de software desenvolvido.
 
 ## 7. Conclusão
 
-_Apresente aqui a conclusão do seu trabalho. Deve ser apresentada aqui uma discussão dos resultados obtidos no trabalho, local em que se verifica as observações pessoais de cada aluno. Essa seção poderá também apresentar sugestões de novas linhas de estudo._
+O presente trabalho alcançou plenamente o Objetivo Geral de criar o Evenza, um sistema digital robusto para a compra, venda, gestão e avaliação de ingressos para eventos. Através da implementação de funcionalidades chave Cadastro e Gestão de Usuários, Cadastro e Gestão de Eventos, Compra Eficiente de Ingressos e o diferencial da Avaliação ao Vivo  o projeto demonstrou a viabilidade de oferecer uma alternativa no mercado de eventos digitais, focada em resolver as dores identificadas pelos usuários nas plataformas existentes.
 
+7.1 Sugestões de Novas Linhas de Estudo
+
+Com base na arquitetura e nas funcionalidades desenvolvidas no Evenza, sugere-se as seguintes linhas de estudo para expandir e aprimorar o sistema:
+
+Prevenção a Fraudes com Inteligência Artificial (IA): Desenvolver um módulo de machine learning capaz de analisar padrões de compra e revenda (como IP, volume e frequência de transações) para detectar e prevenir a atuação de cambistas e a venda de ingressos falsos, um problema grave e recorrente no setor.
+
+Integração com Internet das Coisas (IoT) para Acesso Físico: Explorar a integração do QR Code do ingresso digital com dispositivos de controle de acesso físico (catracas inteligentes e leitores NFC) para otimizar a entrada em grandes eventos e coletar métricas de fluxo de público.
+
+Sistema de Recomendação Personalizada: Implementar um motor de recomendação que utilize o histórico de compras, as avaliações ao vivo e as preferências explícitas do usuário para sugerir novos eventos com maior precisão e engajamento.
+
+Expansão para Bilhetagem de Transporte Integrada: Estudar a possibilidade de integrar a compra do ingresso do evento com a bilhetagem de transporte público local, facilitando a logística do Usuário Cliente até o local do evento.
+
+Em suma, o Evenza é mais do que uma prova de conceito; é uma base funcional que demonstra o potencial da inovação centrada no usuário para redefinir a experiência de compra e gestão de eventos no ambiente digital.
+
+7.2. Considerações Finais
+
+Em última análise, o Evenza provou ser uma solução robusta e viável que cumpre seu propósito de redefinir a experiência de compra e gestão de ingressos, superando desafios comuns do mercado através de uma abordagem centrada no usuário e transparente. Os resultados alcançados, notadamente a funcionalidade de Avaliação ao Vivo, demonstram a aplicação efetiva do conhecimento técnico para solucionar problemas sociais e comerciais. O desenvolvimento deste projeto forneceu uma valiosa experiência prática à equipe, reforçando a importância de projetar sistemas com base em análises de mercado reais. Com a base funcional estabelecida, o Evenza não se limita a um trabalho acadêmico, mas se apresenta como uma plataforma com potencial de crescimento e evolução contínua através das linhas de estudo sugeridas, pavimentando o caminho para um ecossistema de eventos mais justo e interativo.
 # REFERÊNCIAS
 
-_Como um projeto de software não requer revisão bibliográfica, a inclusão das referências não é obrigatória. No entanto, caso você deseje incluir referências relacionadas às tecnologias, padrões, ou metodologias que serão usadas no seu trabalho, relacione-as de acordo com a ABNT._
+_Como um projeto de software não requer revisão bibliográfica, a inclusão das referências não é obrigatória. No entanto, caso você deseje incluir referências relacionadas às tecnologias, padrões, ou metodologias que serão usadas no seu trabalho, relacione-as de acordo com a ABNT.
+
 
 _Verifique no link abaixo como devem ser as referências no padrão ABNT:_
 
