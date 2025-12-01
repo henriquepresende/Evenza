@@ -140,11 +140,6 @@ Em suma, o Evenza é mais do que uma prova de conceito; é uma base funcional qu
 Em última análise, o Evenza provou ser uma solução robusta e viável que cumpre seu propósito de redefinir a experiência de compra e gestão de ingressos, superando desafios comuns do mercado através de uma abordagem centrada no usuário e transparente. Os resultados alcançados, notadamente a funcionalidade de Avaliação ao Vivo, demonstram a aplicação efetiva do conhecimento técnico para solucionar problemas sociais e comerciais. O desenvolvimento deste projeto forneceu uma valiosa experiência prática à equipe, reforçando a importância de projetar sistemas com base em análises de mercado reais. Com a base funcional estabelecida, o Evenza não se limita a um trabalho acadêmico, mas se apresenta como uma plataforma com potencial de crescimento e evolução contínua através das linhas de estudo sugeridas, pavimentando o caminho para um ecossistema de eventos mais justo e interativo.
 # REFERÊNCIAS
 
-_Como um projeto de software não requer revisão bibliográfica, a inclusão das referências não é obrigatória. No entanto, caso você deseje incluir referências relacionadas às tecnologias, padrões, ou metodologias que serão usadas no seu trabalho, relacione-as de acordo com a ABNT.
-
-
-_Verifique no link abaixo como devem ser as referências no padrão ABNT:_
-
 http://portal.pucminas.br/imagedb/documento/DOC_DSC_NOME_ARQUI20160217102425.pdf
 
 **[1]** - ABRAPE. ABRAPE prevê R$ 141 bilhões em consumo e forte expansão de empregos no setor de eventos, em 2025. [S. l.], 21 jan. 2025. Disponível em: https://www.abrape.com.br/abrape-preve-r-141-bilhoes-em-consumo-e-forte-expansao-de-empregos-no-setor-de-eventos-em-2025/. 
