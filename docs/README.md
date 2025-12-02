@@ -39,9 +39,9 @@ _Instituto de Informática e Ciências Exatas – Pontifícia Universidade Cató
 
 ---
 
-_**Resumo**. Escrever aqui o resumo. O resumo deve contextualizar rapidamente o trabalho, descrever seu objetivo e, ao final, 
-mostrar algum resultado relevante do trabalho (até 10 linhas)._
+O projeto Evenza é uma plataforma completa desenvolvida para o gerenciamento e venda de ingressos para eventos, visando atender tanto organizadores quanto usuários finais. Sua arquitetura é baseada em um Backend com Spring Boot (Java) e MySQL, e um Frontend web interativo.
 
+O principal objetivo é oferecer um ciclo de vida de eventos robusto, incluindo a criação e gestão de eventos e ingressos pelos organizadores (CRUD) e uma experiência de compra fluida para os usuários, com funcionalidades de carrinho, pagamento e download de ingressos. O sistema também incorpora recursos avançados, como Chat ao Vivo e Eventos ao Vivo. O desenvolvimento seguiu fases incrementais, focando desde a modelagem inicial com BPMN até a integração total front/back, resultando em uma aplicação funcional e completa para o mercado de eventos.
 ---
 
 
