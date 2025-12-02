@@ -13,6 +13,14 @@
 
 ---
 
+## Instruções de Utilização
+Pra essa parte as etapas são,
+Precisa de MySQL, Vscode e Intellij (ou executar na linha de comando) baixados
+Alterar o application.properties com seu usuario e login do mysql
+Rodar o frontend pelo liversever do vscode e o backend pelo intellij.
+
+---
+
 Professores:
 
 **Eveline Alonso Veloso**

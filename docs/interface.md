@@ -3,14 +3,7 @@
 
 _Visão geral da interação do usuário por meio das telas do sistema. Apresente as principais interfaces da plataforma._
 
-## 6.1. Tela principal do sistema
-
-_Descrição da tela principal do sistema._
-
-Tela principal do sistema
-
-
-## 6.2. Telas do processo 1 - Gestão de Usuário
+## 6.1. Telas do processo 1 - Gestão de Usuário
 
 _A tela de Login do sistema Evenza é projetada para ser intuitiva e visualmente atraente, mantendo a experiência do usuário simples e segura, alinhada com os objetivos de usabilidade da plataforma. O design utiliza uma abordagem de layout dividido, contrastando um ambiente visual imersivo com uma área de formulário limpa e direta.
 
@@ -82,7 +75,7 @@ Imagem do Perfil: Uma grande imagem circular no lado direito exibe a foto de per
 
 Botão de Ação: O botão "Excluir" aparece no canto inferior direito da tela. Embora não seja o foco principal, ele está consistentemente posicionado para permitir o encerramento da conta, reforçando o controle do usuário sobre seus dados.
 ![img_3.png](img_3.png)
-## 6.3. Telas do processo 2 - Gestão De eventos
+## 6.2. Telas do processo 2 - Gestão De eventos
 
 O Painel de Eventos é uma ferramenta analítica e de gestão. O design utiliza cartões de resumo e uma tabela organizada para transformar dados complexos em informações acionáveis. Esta tela é fundamental para o Usuário Organizador, pois permite o acompanhamento em tempo real das métricas de vendas e visualizações, cumprindo integralmente o objetivo de auxiliar na administração e otimização dos eventos.
 
@@ -330,3 +323,159 @@ Navegação: O clique no marcador do evento no mapa (ou na miniatura de informa�
 
 
 ![img_15.png](img_15.png)
+
+## 6.3. Telas do processo 3 - Compra e Venda de Ingressos
+
+A tela "Confirmar Carrinho" é o ponto de validação da compra. Seu design é projetado para minimizar erros e garantir que o Usuário Cliente tenha total ciência do que está adquirindo e do custo total envolvido. A clareza na separação entre o subtotal e a taxa de serviço reforça o compromisso da Evenza com a transparência de custos, um diferencial competitivo chave.
+
+Esta seção lista todos os ingressos adicionados pelo cliente, permitindo a confirmação da seleção antes da finalização:
+
+Detalhes do Evento: Exibe o nome do evento, a data, o horário e o local de forma resumida (Ex: "INSTITUTO INHOTIM 2025 - 18/11/2025").
+
+Ingressos Selecionados: Lista cada tipo de ingresso e quantidade (Ex: "1 x Ingresso Inteira - Lote 4").
+
+Ajuste de Itens: Deve incluir ícones ou botões para remover ou alterar a quantidade de itens, caso o cliente mude de ideia antes da confirmação final.
+
+Esta seção lista todos os ingressos adicionados pelo cliente, permitindo a confirmação da seleção antes da finalização:
+
+Detalhes do Evento: Exibe o nome do evento, a data, o horário e o local de forma resumida (Ex: "INSTITUTO INHOTIM 2025 - 18/11/2025").
+
+Ingressos Selecionados: Lista cada tipo de ingresso e quantidade (Ex: "1 x Ingresso Inteira - Lote 4").
+
+Ajuste de Itens: Deve incluir ícones ou botões para remover ou alterar a quantidade de itens, caso o cliente mude de ideia antes da confirmação final.
+
+Botão "CONFIRMAR COMPRA / PROSSEGUIR PARA O PAGAMENTO": Este é o botão de ação primário e final. Ao ser clicado, o sistema congela a transação e direciona o cliente para a tela de Seleção de Método de Pagamento e Finalização, dando início ao processo de aquisição segura e confiável.
+
+![img_16.png](img_16.png)
+
+A tela "Confirmar Dados" é um portal de segurança e compliance. Seu design é focado e direto, garantindo que o cliente revise as informações críticas antes de se comprometer financeiramente. O destaque no CPF e no E-Mail reforça a segurança da plataforma contra fraudes e assegura que o ingresso seja entregue ao titular correto, um pilar fundamental para a aquisição segura e confiável do Evenza.
+
+Embora o foco seja em dados pessoais, o valor total da compra é mantido visível para contexto e transparência:
+
+Título: "Total dos Ingressos:"
+
+Valor: Exibe o valor final total (Ex: "R$ 80,00"), servindo como um último lembrete do custo.
+
+Os campos são pré-preenchidos com os dados cadastrais do cliente logado, mas permitem a edição (exceto o CPF, se já validado) para garantir que o ingresso seja emitido corretamente:
+
+Nome: Campo de texto (Ex: "Joao Prado Campos"). É vital para a titularidade do ingresso.
+
+E-Mail: Campo de e-mail (Ex: "jpradocampos@gmail.com"). Este é o endereço para onde o ingresso digital será enviado após a confirmação do pagamento.
+
+CPF: Campo de texto formatado (Ex: "144.208.886-95"). Essencial para a segurança, emissão fiscal e cumprimento das regras de Meia-Entrada, quando aplicável.
+
+Botão "Ir para o Pagamento": Este é o botão de ação primário e final. Ao ser clicado, e após a validação bem-sucedida dos dados, o sistema avança para a Tela de Seleção de Método de Pagamento, concluindo a fase de coleta de informações e iniciando a transação financeira.
+
+
+![img_17.png](img_17.png)
+
+A modal "Confirmar Pagamento" é o último ponto de interação do Usuário Cliente antes de receber seu ingresso. O design prioriza a simplicidade e a confiabilidade, utilizando o PIX como um método rápido e seguro. O processo garante que a aquisição segura e confiável seja concluída com sucesso e que o ingresso digital seja emitido de forma imediata.
+
+Título da Modal: "Confirmar Pagamento".
+
+Instrução: Uma mensagem clara orienta o usuário sobre o próximo passo (Ex: "Realize o pagamento via PIX e clique em 'Confirmar Compra'.").
+
+O método de pagamento PIX é utilizado como exemplo para demonstrar a eficiência da plataforma:
+
+QR Code: Exibição em destaque do QR Code do PIX. Este é o elemento central da transação, que pode ser lido pelo aplicativo bancário do cliente. * Código Copia e Cola: Abaixo do QR Code, o código de pagamento (linha digitável) é exibido.
+
+Um Botão de Copiar é colocado ao lado do código para permitir que o cliente copie a chave rapidamente para o aplicativo de seu banco, facilitando a transação em dispositivos móveis. (Ex: o ícone de clipboard ao lado do código 0002012...).
+
+Botão "Confirmar Compra": Este botão é a última etapa. Crucialmente, ele só deve ser clicado pelo cliente APÓS o pagamento ter sido efetivamente realizado no aplicativo bancário.
+
+Ao ser clicado, o sistema inicia a verificação da transação junto à instituição financeira.
+
+Sucesso: Se o pagamento for confirmado, o cliente é direcionado para a tela de Confirmação de Pedido/Ingresso Emitido.
+
+Falha: Se o pagamento não for detectado ou falhar, o cliente é notificado com um erro e pode retornar para tentar um novo método de pagamento.
+
+
+![img_18.png](img_18.png)
+
+A tela "Meus Ingressos" é a prova final da transação. Seu design minimalista e direto garante que o cliente encontre rapidamente o ingresso que procura. A funcionalidade de "Baixar PDF" centraliza o acesso ao documento de entrada, reforçando a confiabilidade e a autonomia do usuário ao gerenciar seus pedidos na plataforma Evenza.
+
+O item "Meus Pedidos" está selecionado no menu lateral (fundo escuro), indicando a localização atual do cliente. Outras opções de gerenciamento de conta (Perfil, Meus Dados, Meus Eventos) permanecem acessíveis.
+
+Título: "Meus Ingressos" (ou "Meus Pedidos").
+
+Listagem de Cartões: A área central exibe os ingressos em formato de cartões visuais e organizados.
+
+Cada cartão representa uma compra confirmada e fornece todas as informações essenciais que o cliente precisa:
+
+Imagem de Miniatura: Uma pequena imagem do evento (Ex: a vista do "INSTITUTO INHOTIM 2025") para identificação visual rápida.
+
+Nome do Evento: O título principal da compra.
+
+Data e Horário: Informação crítica sobre quando e a que horas o evento ocorrerá (Ex: "18 de novembro de 2025 às 08:00").
+
+Botão "Baixar PDF": O elemento mais importante do cartão. Este botão permite ao cliente baixar o ingresso digital em formato PDF, pronto para impressão ou para apresentação digital no local do evento.
+
+O clique aciona o download do ingresso, que geralmente contém o QR Code/código de barras para validação na entrada.
+
+
+
+![img_19.png](img_19.png)
+
+## 6.4. Telas do processo 4 - Avaliação ao vivo
+
+A seção "Ao Vivo Agora" é um recurso de alto engajamento. Seu design foca na urgência e relevância do momento. Ela cumpre o objetivo de transformar o Evenza em uma plataforma que não apenas vende ingressos, mas também facilita a interação e coleta de dados em tempo real durante a execução do evento, agregando valor tanto para o Usuário Cliente (interação) quanto para o Usuário Organizador (métricas imediatas).
+
+Título: "Ao Vivo Agora" (ou similar, como na imagem de exemplo que você forneceu).
+
+Indicador de Status: Um pequeno ponto verde piscante  (ou outro indicador visual animado) sinaliza que a seção está ativa e que há conteúdo sendo atualizado em tempo real.
+
+Os eventos atualmente em andamento são exibidos em cartões visuais (cards), semelhantes aos cartões de eventos normais, mas com um destaque especial:
+
+Miniatura Visual: Imagem do evento (Ex: "INSTITUTO INHOTIM 2025").
+
+Nome e Local: Título e endereço resumido.
+
+Status "AO VIVO": Uma tag ou marcador em cor vibrante (ex: vermelho) com o texto "AO VIVO" é exibido no cartão.
+
+Engajamento em Tempo Real: O clique em um cartão de evento "Ao Vivo" leva o Usuário Cliente para uma página específica de interação.
+
+Acesso à Avaliação: Presume-se que, nessa página, o cliente possa participar da Avaliação ao Vivo, enviando feedback, notas ou comentários em tempo real sobre o evento. Isso é o que alimenta o KPI de "Média de Avaliação ao Vivo" exibido no Sumário Executivo.
+
+![img_20.png](img_20.png)
+
+A seção "Ao Vivo Agora" transcende a mera venda de ingressos, estabelecendo o Evenza como uma plataforma social de experiência em tempo real. A capacidade de Visualizar Comentários cria um senso de comunidade e validação imediata do evento, o que é crucial para o engajamento do Usuário Cliente. Para o Organizador, esta funcionalidade transforma o feedback subjetivo em dados concretos (Média de Avaliação ao Vivo), oferecendo uma métrica de sucesso imediata e valiosa. O design prioriza a fluidez da informação para garantir uma experiência de interação social dinâmica e contínua durante a execução do evento.
+
+Título: "Ao Vivo Agora" (ou similar, como na imagem de exemplo que você forneceu).
+
+Indicador de Status: Um pequeno ponto verde piscante (ou outro indicador visual animado) sinaliza que a seção está ativa e que há conteúdo sendo atualizado em tempo real.
+
+Os eventos atualmente em andamento são exibidos em cartões visuais (cards), semelhantes aos cartões de eventos normais, mas com um destaque especial:
+
+Miniatura Visual: Imagem do evento (Ex: "INSTITUTO INHOTIM 2025").
+
+Nome e Local: Título e endereço resumido.
+
+Status "AO VIVO": Uma tag ou marcador em cor vibrante (ex: vermelho) com o texto "AO VIVO" é exibido no cartão.
+
+Engajamento em Tempo Real: O clique em um cartão de evento "Ao Vivo" leva o Usuário Cliente para uma página específica de interação.
+
+Acesso à Avaliação e Envio de Feedback: Nesta página, o cliente pode participar da Avaliação ao Vivo, enviando notas e comentários sobre o evento.
+
+Visualizar Comentários de Outros Usuários: A página exibe um feed de comentários em tempo real, onde o usuário pode ver as postagens de outros participantes, incluindo:
+
+Nome do Usuário e Data: Identificação e registro temporal do comentário (Ex: "João Prado Campos 23/11/2025").
+
+Conteúdo do Comentário: A mensagem enviada (Ex: "poxa que incrível").
+
+Opção de Interação: Botão "Responder" ou "Ver X respostas"  para fomentar a conversação e a interação social entre os participantes, construindo uma comunidade em torno do evento.
+
+
+
+![img_21.png](img_21.png)
+
+A seção "Ao Vivo Agora" transcende a mera venda de ingressos, estabelecendo o Evenza como uma plataforma social de experiência em tempo real. A capacidade de Visualizar Comentários cria um senso de comunidade e validação imediata do evento, o que é crucial para o engajamento do Usuário Cliente. Para o Organizador, esta funcionalidade transforma o feedback subjetivo em dados concretos (Média de Avaliação ao Vivo), oferecendo uma métrica de sucesso imediata e valiosa. O design prioriza a fluidez da informação para garantir uma experiência de interação social dinâmica e contínua durante a execução do evento.
+
+![img_22.png](img_22.png)
+
+A seção "Ao Vivo Agora" transcende a mera venda de ingressos, estabelecendo o Evenza como uma plataforma social de experiência em tempo real. A capacidade de Visualizar Comentários cria um senso de comunidade e validação imediata do evento, o que é crucial para o engajamento do Usuário Cliente. Para o Organizador, esta funcionalidade transforma o feedback subjetivo em dados concretos (Média de Avaliação ao Vivo), oferecendo uma métrica de sucesso imediata e valiosa. O design prioriza a fluidez da informação para garantir uma experiência de interação social dinâmica e contínua durante a execução do evento.
+
+![img_23.png](img_23.png)
+
+A funcionalidade "Ao Vivo Agora" é essencial para a experiência social em tempo real do Evenza. Ao permitir a visualização e a resposta a comentários, a plataforma estimula o engajamento e a criação de uma comunidade em torno do evento. Estrategicamente, esta seção cumpre o objetivo de coletar dados concretos (Média de Avaliação ao Vivo), oferecendo ao Usuário Organizador métricas de desempenho imediatas e valiosas sobre o sucesso do seu evento. O foco é a interatividade dinâmica do cliente.
+
+![img_24.png](img_24.png)
