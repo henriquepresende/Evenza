@@ -111,7 +111,7 @@ Como o projeto é local, ao iniciar a aplicação pela primeira vez nenhum event
 
 ---
 
-# 📊 Histórico de Versões
+#  Histórico de Versões
 
 ## v1.0 – Estrutura Inicial
 - **Modelagem da solução**, BPMN de Gestão de Usuários e Análise da Situação Atual
