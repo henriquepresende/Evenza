@@ -17,7 +17,114 @@ Escreva um ou dois parágrafos resumindo o objetivo do seu projeto.
 
 ## Instruções de utilização
 
-Assim que a primeira versão do sistema estiver disponível, deverá complementar com as instruções de utilização. Descreva como instalar eventuais dependências e como executar a aplicação.
+Instruções de Utilização
+
+Esta seção explica como instalar as dependências e executar o sistema assim que a primeira versão estiver disponível.
+
+ 1. Pré-requisitos
+
+Antes de iniciar, certifique-se de ter instalados:
+
+Backend (Spring Boot)
+
+Java 17+
+
+Maven 3.9+
+
+MySQL (ou outro banco configurado no projeto)
+
+IDE recomendada: IntelliJ IDEA ou VS Code
+
+Frontend
+
+Node.js 18+
+
+NPM ou Yarn
+
+Navegador atualizado
+
+ 2. Configuração do Backend
+2.1. Clonar o repositório
+git clone https://github.com/usuario/nome-do-projeto.git
+cd nome-do-projeto/backend
+
+2.2. Configurar o banco de dados
+
+Crie um banco no MySQL (ou o usado no projeto):
+
+CREATE DATABASE eventosdb;
+
+
+Edite o arquivo application.properties ou application.yml com suas credenciais:
+
+spring.datasource.url=jdbc:mysql://localhost:3306/eventosdb
+spring.datasource.username=root
+spring.datasource.password=senha
+
+2.3. Instalar dependências do backend
+mvn clean install
+
+2.4. Executar a aplicação
+mvn spring-boot:run
+
+
+A API iniciará em:
+ http://localhost:8080
+
+ 3. Configuração do Frontend
+3.1. Acessar a pasta do front
+cd ../frontend
+
+3.2. Instalar dependências
+npm install
+
+3.3. Executar o projeto
+npm start
+
+
+O frontend abrirá em:
+ http://localhost:3000
+
+ 4. Integração Front + Back
+
+Certifique-se de que:
+
+O backend está rodando em localhost:8080
+
+O frontend consome a API usando a URL configurada, por exemplo:
+
+const API_BASE_URL = "http://localhost:8080/api/v1";
+
+ 5. Testes (opcional)
+
+Para executar os testes do backend:
+
+mvn test
+
+
+Para testes do front (caso configurado):
+
+npm test
+
+ 6. Acessando o Sistema
+
+Após executar frontend + backend:
+
+Abra http://localhost:3000
+
+Realize o login/cadastro
+
+Utilize as funcionalidades disponíveis:
+
+Criar e gerenciar eventos
+
+Criar e comprar ingressos
+
+Acessar chat ao vivo
+
+Visualizar indicadores
+
+Executar compra completa (carrinho → pagamento → download)
 
 ## Histórico de versões
 
