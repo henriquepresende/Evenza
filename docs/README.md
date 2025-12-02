@@ -1,5 +1,9 @@
 # Evenza
 
+O projeto Evenza consiste no desenvolvimento de uma plataforma completa de gerenciamento e venda de ingressos para eventos. O objetivo central é criar uma solução que atenda tanto aos organizadores de eventos (permitindo a criação, edição e gestão completa de seus eventos e ingressos) quanto aos usuários finais (oferecendo uma experiência fluida de busca, compra, gestão de carrinho e download de ingressos).
+
+A arquitetura do Evenza é baseada em uma aplicação moderna com Backend em Spring Boot (Java) e Frontend em HTML/CSS/JavaScript, integrando funcionalidades críticas como o CRUD de Usuários, a gestão detalhada de Eventos e Ingressos, um fluxo de compra seguro com carrinho e simulação de pagamento, além de recursos avançados como Chat ao Vivo e Eventos ao Vivo. O desenvolvimento seguiu um ciclo incremental (v1.0 a v1.7), focando em entregar um sistema robusto, desde a modelagem inicial com BPMN e protótipos no Figma, até a implementação completa e integrada das funcionalidades de e-commerce e comunicação.
+
 
 **João Prado Campos, joaopradocampos@gmail.com**
 
@@ -35,9 +39,9 @@ _Instituto de Informática e Ciências Exatas – Pontifícia Universidade Cató
 
 ---
 
-_**Resumo**. Escrever aqui o resumo. O resumo deve contextualizar rapidamente o trabalho, descrever seu objetivo e, ao final, 
-mostrar algum resultado relevante do trabalho (até 10 linhas)._
+O projeto Evenza é uma plataforma completa desenvolvida para o gerenciamento e venda de ingressos para eventos, visando atender tanto organizadores quanto usuários finais. Sua arquitetura é baseada em um Backend com Spring Boot (Java) e MySQL, e um Frontend web interativo.
 
+O principal objetivo é oferecer um ciclo de vida de eventos robusto, incluindo a criação e gestão de eventos e ingressos pelos organizadores (CRUD) e uma experiência de compra fluida para os usuários, com funcionalidades de carrinho, pagamento e download de ingressos. O sistema também incorpora recursos avançados, como Chat ao Vivo e Eventos ao Vivo. O desenvolvimento seguiu fases incrementais, focando desde a modelagem inicial com BPMN até a integração total front/back, resultando em uma aplicação funcional e completa para o mercado de eventos.
 ---
 
 
