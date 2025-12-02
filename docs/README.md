@@ -1,5 +1,9 @@
 # Evenza
 
+O projeto Evenza consiste no desenvolvimento de uma plataforma completa de gerenciamento e venda de ingressos para eventos. O objetivo central é criar uma solução que atenda tanto aos organizadores de eventos (permitindo a criação, edição e gestão completa de seus eventos e ingressos) quanto aos usuários finais (oferecendo uma experiência fluida de busca, compra, gestão de carrinho e download de ingressos).
+
+A arquitetura do Evenza é baseada em uma aplicação moderna com Backend em Spring Boot (Java) e Frontend em HTML/CSS/JavaScript, integrando funcionalidades críticas como o CRUD de Usuários, a gestão detalhada de Eventos e Ingressos, um fluxo de compra seguro com carrinho e simulação de pagamento, além de recursos avançados como Chat ao Vivo e Eventos ao Vivo. O desenvolvimento seguiu um ciclo incremental (v1.0 a v1.7), focando em entregar um sistema robusto, desde a modelagem inicial com BPMN e protótipos no Figma, até a implementação completa e integrada das funcionalidades de e-commerce e comunicação.
+
 
 **João Prado Campos, joaopradocampos@gmail.com**
 
