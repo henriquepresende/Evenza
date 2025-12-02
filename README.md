@@ -15,37 +15,41 @@ Escreva um ou dois parágrafos resumindo o objetivo do seu projeto.
 * Eveline Alonso Veloso
 * Juliana Amaral Baroni de Carvalho
 
-#  Instruções de Utilização
+# 📋 Instruções de Utilização
 
-1. Pré-requisitos
+Esta seção explica como instalar as dependências e executar o sistema assim que a primeira versão estiver disponível.
 
-Antes de iniciar, certifique-se de ter instalado:
+---
 
-Backend (Spring Boot)
+## ✅ 1. Pré-requisitos
 
-Java 21+
+Antes de iniciar, certifique-se de ter instalados:
 
-Maven 3.9+
+### Backend (Spring Boot)
+- **Java 21+**
+- **Maven 3.9+**
+- **MySQL** (ou outro banco configurado no projeto)
+- **IDE recomendada:** IntelliJ IDEA ou VS Code
 
-MySQL (ou outro banco configurado no projeto)
+### Frontend
+- **Liveserver** (extensão VSCode)
+- **Navegador atualizado**
 
-IDE recomendada: IntelliJ IDEA ou VS Code
+---
 
-Frontend
+## 🛠️ 2. Configuração do Backend
 
-Extensão Live Server no VS Code
-
-Navegador atualizado
-
- 2. Configuração do Backend
-2.1. Clonar o repositório
+### 2.1. Clonar o repositório
+```bash
 git clone https://github.com/usuario/nome-do-projeto.git
 cd nome-do-projeto/backend
+```
 
-2.2. Configurar o banco de dados
+### 2.2. Configurar o banco de dados
 
-Crie o arquivo application.properties dentro de src/main/resources/ e configure conforme seu ambiente local:
+Crie o arquivo `application.properties` e altere o login e senha do MySQL de acordo com seus dados locais.
 
+```properties
 spring.application.name=app
 
 # --- JPA / Hibernate ---
@@ -59,7 +63,7 @@ spring.jpa.properties.hibernate.highlight_sql=true
 logging.level.org.hibernate.SQL=DEBUG
 logging.level.org.hibernate.orm.jdbc.bind=INFO
 
-# --- DataSource  ---
+# --- DataSource ---
 spring.datasource.url=jdbc:mysql://${MYSQL_HOST:localhost}:3306/evenza?createDatabaseIfNotExist=true
 spring.datasource.username=root
 spring.datasource.password=121423
@@ -69,49 +73,47 @@ spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 spring.sql.init.mode=never
 spring.jpa.defer-datasource-initialization=true
 
-# Token de segurança da API
+# Token de segurança API
 api.security.token.secret=my-secret-key
+```
 
-2.3. Instalar dependências
+### 2.3. Instalar dependências do backend
+```bash
 mvn clean install
+```
 
-2.4. Executar o backend
+### 2.4. Executar a aplicação
+```bash
 mvn spring-boot:run
+```
+Ou executar no botão de **play** do IntelliJ.
 
+A API iniciará em:  
+👉 **http://localhost:8080**
 
-Ou clique no botão Run da sua IDE.
+---
 
-A API estará disponível em:
- http://localhost:8080
+## 🎨 3. Configuração do Frontend
 
- 3. Configuração do Frontend
-3.1. Abrir o projeto
+### 3.1. Abrir o diretório raiz do projeto no VSCode
 
-Abra a pasta raiz do projeto no VS Code.
+### 3.2. Executar o arquivo `index.html` utilizando a extensão **Live Server** do VSCode
 
-3.2. Executar o frontend
+O frontend abrirá em:  
+👉 **http://127.0.0.1:5501/**
 
-Abra o arquivo index.html e inicie com a extensão Live Server.
+---
 
-O frontend irá abrir em:
- http://127.0.0.1:5501/
+## 🚀 4. Primeiro Uso
 
- 4. Tudo pronto!
+Pronto! A aplicação estará funcional. Agora é só usar a aplicação normalmente, desde criar seu usuário até visualizar eventos e comprar ingressos.
 
-Agora você pode utilizar a aplicação normalmente:
-
-Criar um usuário
-
-Visualizar eventos
-
-Comprar ingressos
-
-Como o projeto é local, ao iniciar a aplicação pela primeira vez nenhum evento estará cadastrado, mas você pode criar novos diretamente pela interface.
+> **Observação:** Por ser uma aplicação local, ao abrir pela primeira vez não haverá eventos cadastrados. Você pode povoar a aplicação normalmente através da interface.
 ## Histórico de versões
 
 ---
 
-#  Histórico de Versões
+# 📊 Histórico de Versões
 
 ## v1.0 – Estrutura Inicial
 - **Modelagem da solução**, BPMN de Gestão de Usuários e Análise da Situação Atual
