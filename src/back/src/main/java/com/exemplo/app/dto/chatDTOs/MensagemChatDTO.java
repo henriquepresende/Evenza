@@ -6,6 +6,7 @@ public record MensagemChatDTO(
         Integer idComentario,
         Integer idEvento,
         Integer idUsuario,
+        String nomeUsuario,
         String mensagem,
         Integer idComentarioPai,
         TipoAcaoComentario acao

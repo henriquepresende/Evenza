@@ -30,18 +30,14 @@ public class ChatController {
 
     @MessageMapping("/chat/{idEvento}/enviar")
     @SendTo("/topico/eventos/{idEvento}")
-    public MensagemChatDTO processarMensagem(@DestinationVariable Integer idEvento,@Payload MensagemChatDTO mensagemChatDTO){
-        System.out.println(">>> CHEGOU NO CONTROLLER: " + mensagemChatDTO.mensagem());
-        MensagemChatDTO msgComAcao = new MensagemChatDTO(
-                null,
-                mensagemChatDTO.idEvento(),
-                mensagemChatDTO.idUsuario(),
-                mensagemChatDTO.mensagem(),
-                mensagemChatDTO.idComentarioPai(),
-                TipoAcaoComentario.ENVIAR
-        );
-        chatBufferService.adicionarAoBuffer(msgComAcao);
-        return mensagemChatDTO;
+    public MensagemChatDTO processarMensagem(
+            @DestinationVariable Integer idEvento,
+            @Payload MensagemChatDTO mensagemChatDTO
+    ){
+        MensagemChatDTO mensagemSalva = chatService.salvarComentarioDireto(mensagemChatDTO);
+
+        System.out.println("Mensagem salva com ID: " + mensagemSalva.idComentario());
+        return mensagemSalva;
     }
 
     @PutMapping("/api/chat/comentario/{id}")

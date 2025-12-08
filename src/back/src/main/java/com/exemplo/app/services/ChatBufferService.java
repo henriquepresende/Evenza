@@ -34,7 +34,7 @@ public class ChatBufferService {
         buffer.add(dto);
     }
 
-    @Scheduled(fixedRate = 60000)
+    @Scheduled(fixedRate = 2000)
     @Transactional
     public void persistirBuffer(){
         if (buffer.isEmpty()) return;
@@ -58,6 +58,7 @@ public class ChatBufferService {
                         r.setUsuario(usuario);
                         r.setTextResp(msg.mensagem());
                         r.setHorarioResp(LocalDateTime.now());
+
                         respostasParaSalvar.add(r);
                     }
                 } else {

@@ -191,10 +191,10 @@ _Atualizar os links e adicionar novos links para que a estrutura do código este
 ## Apêndice B - Apresentação final
 
 
-[Slides da apresentação final](presentations/)
+[Slides da apresentação final](presentations/slidesEvenza.pdf)
 
 
-[Vídeo da apresentação final](video/)
+[Vídeo da apresentação final](video/evenzaVideo.mp4)
 
 
 
