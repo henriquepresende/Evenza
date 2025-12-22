@@ -3,7 +3,7 @@ message: Please cite this software using these metadata.
 title: Evenza
 authors:
   - family-names: Prado Campos
-    given-names: Joao
+    given-names: João
   - family-names: Nogueira Ferreira
     given-names: Pedro Henrique
   - family-names: Cunha Maia
@@ -18,7 +18,7 @@ authors:
     given-names: Eveline 
   - name-suffix: Professora
     affiliation: PUC Minas
-    family-names: Baroni De Carvalho
+    family-names: Baroni de Carvalho
     given-names: Juliana Amaral 
 keywords:
   - Eventos
