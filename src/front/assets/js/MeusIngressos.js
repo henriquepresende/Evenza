@@ -77,7 +77,7 @@ function renderizarIngressos(ingressos) {
 
     const btn = document.createElement("button");
     btn.classList.add("download-btn");
-    btn.textContent = "Baixar PDF";
+    btn.textContent = "PDF";
     btn.addEventListener("click", () => gerarPDF({
       titulo: evento.NomeEvent,
       data: dataFormatada,
