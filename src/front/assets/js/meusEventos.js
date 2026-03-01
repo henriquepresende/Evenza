@@ -53,10 +53,11 @@ async function carregarMeusEventos() {
  * @param {Array} eventos - Lista de eventos do backend
  */
 function preencherEventos(eventos) {
-  const container = document.querySelector('.eventos-lista');
-  if (!container) return;
+  const container = document.querySelector('.container')
+  const eventosLista = document.querySelector('.eventos-lista');
+  if (!eventosLista) return;
 
-  container.innerHTML = ''; // Limpa os cards existentes
+  eventosLista.innerHTML = ''; // Limpa os cards existentes
 
   eventos.forEach(evento => {
     const card = document.createElement('a');
@@ -95,17 +96,19 @@ function preencherEventos(eventos) {
       statusBola.style.backgroundColor = 'red';
     }
 
+    const divStatus = document.createElement('div');
+    divStatus.className = 'divStatus';
     const statusTexto = document.createElement('span');
     statusTexto.classList.add('status-texto');
     statusTexto.textContent = evento.statusADM.charAt(0).toUpperCase() + evento.statusADM.slice(1).toLowerCase();
 
+    divStatus.append(statusBola,statusTexto)
     // Monta o card
     card.appendChild(img);
     card.appendChild(infoDiv);
-    card.appendChild(statusBola);
-    card.appendChild(statusTexto);
+    card.appendChild(divStatus);
 
-    container.appendChild(card);
+    eventosLista.appendChild(card);
   });
 
   // Adiciona o card de "Adicionar Evento" no final

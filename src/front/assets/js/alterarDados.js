@@ -75,7 +75,6 @@ async function carregarDadosUsuario() {
 
   } catch (error) {
     console.error('Erro ao carregar dados do usuário:', error);
-    alert('Não foi possível carregar seus dados. Tente novamente mais tarde.');
   }
 }
 
